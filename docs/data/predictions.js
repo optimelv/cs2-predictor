@@ -40363,7 +40363,7 @@ window.__STRIKESIGNAL_DATA__ = {
       }
     ],
     "fixture_provider": "pandascore",
-    "last_verified_utc": "2026-11-28T20:54:10Z",
+    "last_verified_utc": "2026-11-29T02:09:57Z",
     "sources": [
       {
         "name": "HLTV events calendar",
@@ -40388,7 +40388,7 @@ window.__STRIKESIGNAL_DATA__ = {
     ],
     "vrs": {
       "as_of": "2026-11-02",
-      "checked_at_utc": "2026-11-28T20:58:49Z",
+      "checked_at_utc": "2026-11-29T02:10:34Z",
       "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
       "scope": "global",
       "source": "Valve Regional Standings",
@@ -40772,7 +40772,7 @@ window.__STRIKESIGNAL_DATA__ = {
       "team_count": 32
     }
   ],
-  "generated_at_utc": "2026-11-28T20:59:20Z",
+  "generated_at_utc": "2026-11-29T02:10:53Z",
   "major_projection": {
     "buckets": {
       "advance": [
@@ -42332,7 +42332,7 @@ window.__STRIKESIGNAL_DATA__ = {
       "version": "bounded-elo-vrs-v1"
     },
     "contract_version": "1.0",
-    "generated_at_utc": "2026-11-28T20:59:19Z",
+    "generated_at_utc": "2026-11-29T02:10:53Z",
     "history": [],
     "monitoring": {
       "baseline_slices": [
@@ -54008,7 +54008,7 @@ window.__STRIKESIGNAL_DATA__ = {
   "updater": {
     "detail": "Live schedules, scores, and veto details refreshed from the verified event feed.",
     "live_feed_items": 108,
-    "online_results_applied": 3,
+    "online_results_applied": 0,
     "stage3_complete": true,
     "status": "live_feed_refresh"
   }
