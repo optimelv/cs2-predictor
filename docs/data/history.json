@@ -1,18 +1,150 @@
 {
   "contract_version": "1.0",
-  "generated_at_utc": "2026-11-29T02:09:57Z",
-  "through_date": "2026-11-28",
+  "generated_at_utc": "2026-11-29T10:31:27Z",
+  "through_date": "2026-11-29",
   "scope": {
     "tiers": [
       "tier_1",
       "tier_2"
     ],
-    "matches": 4495,
+    "matches": 4501,
     "maps": 2968,
     "lineup_rows": 9854,
     "source_match_ids": 976
   },
   "matches": [
+    {
+      "match_id": "pandascore:1817119",
+      "match_date": "2026-11-29",
+      "event_name": "PGL Major Singapore 2026",
+      "team1_name": "Eternal Fire",
+      "team2_name": "Lynn Vision",
+      "score1": 2,
+      "score2": 0,
+      "winner_name": "Eternal Fire",
+      "tier": "tier_1",
+      "best_of": 3,
+      "phase": "Stage 2",
+      "stage_name": "Stage 2",
+      "round_name": "Round 3",
+      "is_playoff": false,
+      "is_elimination": false,
+      "maps": [],
+      "lineups": {
+        "team1": [],
+        "team2": []
+      }
+    },
+    {
+      "match_id": "pandascore:1817118",
+      "match_date": "2026-11-29",
+      "event_name": "PGL Major Singapore 2026",
+      "team1_name": "G2",
+      "team2_name": "THE ONE",
+      "score1": 2,
+      "score2": 0,
+      "winner_name": "G2",
+      "tier": "tier_1",
+      "best_of": 3,
+      "phase": "Stage 2",
+      "stage_name": "Stage 2",
+      "round_name": "Round 3",
+      "is_playoff": false,
+      "is_elimination": false,
+      "maps": [],
+      "lineups": {
+        "team1": [],
+        "team2": []
+      }
+    },
+    {
+      "match_id": "pandascore:1817116",
+      "match_date": "2026-11-29",
+      "event_name": "PGL Major Singapore 2026",
+      "team1_name": "NAVI",
+      "team2_name": "Liquid",
+      "score1": 1,
+      "score2": 0,
+      "winner_name": "NAVI",
+      "tier": "tier_1",
+      "best_of": 1,
+      "phase": "Stage 2",
+      "stage_name": "Stage 2",
+      "round_name": "Round 3",
+      "is_playoff": false,
+      "is_elimination": false,
+      "maps": [],
+      "lineups": {
+        "team1": [],
+        "team2": []
+      }
+    },
+    {
+      "match_id": "pandascore:1817117",
+      "match_date": "2026-11-29",
+      "event_name": "PGL Major Singapore 2026",
+      "team1_name": "The MongolZ",
+      "team2_name": "FlyQuest",
+      "score1": 1,
+      "score2": 0,
+      "winner_name": "The MongolZ",
+      "tier": "tier_1",
+      "best_of": 1,
+      "phase": "Stage 2",
+      "stage_name": "Stage 2",
+      "round_name": "Round 3",
+      "is_playoff": false,
+      "is_elimination": false,
+      "maps": [],
+      "lineups": {
+        "team1": [],
+        "team2": []
+      }
+    },
+    {
+      "match_id": "pandascore:1817115",
+      "match_date": "2026-11-29",
+      "event_name": "PGL Major Singapore 2026",
+      "team1_name": "NIP",
+      "team2_name": "MIBR",
+      "score1": 1,
+      "score2": 0,
+      "winner_name": "NIP",
+      "tier": "tier_1",
+      "best_of": 1,
+      "phase": "Stage 2",
+      "stage_name": "Stage 2",
+      "round_name": "Round 3",
+      "is_playoff": false,
+      "is_elimination": false,
+      "maps": [],
+      "lineups": {
+        "team1": [],
+        "team2": []
+      }
+    },
+    {
+      "match_id": "pandascore:1817114",
+      "match_date": "2026-11-29",
+      "event_name": "PGL Major Singapore 2026",
+      "team1_name": "100 Thieves",
+      "team2_name": "Nemiga",
+      "score1": 0,
+      "score2": 1,
+      "winner_name": "Nemiga",
+      "tier": "tier_1",
+      "best_of": 1,
+      "phase": "Stage 2",
+      "stage_name": "Stage 2",
+      "round_name": "Round 3",
+      "is_playoff": false,
+      "is_elimination": false,
+      "maps": [],
+      "lineups": {
+        "team1": [],
+        "team2": []
+      }
+    },
     {
       "match_id": "pandascore:1817110",
       "match_date": "2026-11-28",
