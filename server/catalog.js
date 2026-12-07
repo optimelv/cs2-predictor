@@ -1,9 +1,13 @@
 import { collectEventResults } from "./event-results.js";
+import retainedEvents from "./retained-event-results.json" with { type: "json" };
 import eventAliases from "../docs/lib/event-aliases.json" with { type: "json" };
 import { eventIsProductEligible } from "../docs/lib/snapshot.js";
 import { compileBracketContract } from "./bracket-contract.js";
 
 const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Reviewed results no longer present in the rolling feed. Catalog-only: these
+// records must not bypass the model's provider activation cut-off.
+const eventKey = (id) => normalize(eventAliases[id] || id);
 const first = (value) => Array.isArray(value) ? value[0] : value;
 const UNRESOLVED_MATCH_GRACE_MS = 24 * 60 * 60 * 1000;
 
@@ -127,6 +131,7 @@ function rowsFor(resource, datasets, params) {
     const events = [
       ...datasets.live.events,
       ...(datasets.predictions?.coverage?.events || []),
+      ...retainedEvents,
     ].filter(eventIsProductEligible);
     const published = events.flatMap((e) =>
       [
@@ -160,7 +165,7 @@ function rowsFor(resource, datasets, params) {
   return null;
 }
 
-function eventMatches(datasets, event) {
+function eventMatches(datasets, event, retained) {
   return collectEventResults(
     event,
     [
@@ -169,17 +174,19 @@ function eventMatches(datasets, event) {
     ],
     datasets.history.matches,
     currentMatches(datasets),
+    retained?.bracket.rounds.flatMap((r) => r.matches),
   );
 }
 
 function bracketState(datasets, eventQuery) {
-  const needle = normalize(eventAliases[eventQuery] || eventQuery);
+  const needle = eventKey(eventQuery);
   const projection = datasets.predictions?.major_projection;
   let event = [
     ...datasets.live.events,
     ...(datasets.predictions?.coverage?.events || []),
+    ...retainedEvents,
   ].find((row) => {
-    const id = normalize(eventAliases[row.id] || row.id);
+    const id = eventKey(row.id);
     const name = normalize(row.name);
     return id === needle || name === needle;
   });
@@ -210,9 +217,14 @@ function bracketState(datasets, eventQuery) {
     };
   }
   if (!event) return null;
+  const retained = retainedEvents.find((row) => eventKey(row.id) === eventKey(event.id));
+  const matches = eventMatches(datasets, event, retained);
+  if (retained && !event.bracket?.rounds?.some((round) => round.matches?.length)) {
+    event = { ...event, bracket: retained.bracket };
+  }
   return compileBracketContract(
     event,
-    eventMatches(datasets, event).map(matchSummary),
+    matches.map(matchSummary),
     projection,
   );
 }
