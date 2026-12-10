@@ -134,23 +134,60 @@ assert.equal(
   "Conflicting results must not be silently collapsed",
 );
 
-const latestFinal = queryCatalog("brackets", datasets, {
-  id: "pgl-masters-bucharest-2026",
-}).data[0].matches.find(
-  (m) => m.status === "finished" && m.match_id.startsWith("pandascore:"),
-);
-const detail = queryCatalog("matches", datasets, {
-  history: "1",
-  id: latestFinal.match_id,
-  detail: "full",
-});
-assert.equal(
-  detail.data.length,
-  1,
-  "A published final must open even before the historical export catches up",
-);
-assert.equal(detail.data[0].status, "finished");
-assert.equal(detail.data[0].score1, latestFinal.score1);
+// Keep real, verified archive results accessible even when the daily feed
+// and generated coverage have dropped the event's old match rows.
+const finalId = "pandascore:1753690";
+const archiveOnly = {
+  ...datasets,
+  live: { events: [], matches: [] },
+  history: { matches: [] },
+  predictions: { coverage: { events: [], daily_matches: [] } },
+};
+for (const input of [datasets, archiveOnly]) {
+  const bucharest = queryCatalog("brackets", input, {
+    id: "pgl-masters-bucharest-2026",
+  }).data[0];
+  const final = bucharest.matches.find((match) => match.match_id === finalId);
+  assert.ok(final, "Bucharest grand final must survive live-feed expiry");
+  assert.deepEqual([final.score1, final.score2, final.winner_name], [2, 3, "FURIA"]);
+  assert.ok(
+    bucharest.lanes.some((lane) => lane.rounds.some((round) =>
+      round.matches.some((match) => match.match_id === finalId))),
+    "The final must be placed in the published bracket",
+  );
+  const placement = bucharest.matches.find((match) => match.match_id === "pandascore:1753689");
+  assert.ok(placement, "Bucharest third-place match must survive live-feed expiry");
+  assert.deepEqual([placement.score1, placement.score2, placement.winner_name], [0, 2, "MOUZ"]);
+  const detail = queryCatalog("matches", input, {
+    history: "1",
+    id: finalId,
+    detail: "full",
+  });
+  assert.equal(detail.data.length, 1, "The archived final must still open by exact ID");
+  assert.equal(detail.data[0].status, "finished");
+  assert.deepEqual([detail.data[0].score1, detail.data[0].score2], [2, 3]);
+}
+assert.equal(queryCatalog("matches", archiveOnly, { id: finalId }).data.length, 0);
+
+// Independently exercise the recent-result fallback and exact fixture link;
+// never depend on the age or provider coverage of a real tournament for this.
+const recentFinal = {
+  ...m("pandascore:recent-final", "A", "B"),
+  winner_name: "A",
+  product_tier: "tier_1",
+};
+const recentOnly = {
+  ...archiveOnly,
+  live: { matches: [], events: [{
+    id: "recent",
+    name: "Test",
+    product_tier: "tier_1",
+    bracket: { rounds: [{ name: "Grand Final", matches: [recentFinal] }] },
+  }] },
+};
+assert.equal(queryCatalog("matches", recentOnly, {
+  history: "1", detail: "full", id: recentFinal.match_id,
+}).data[0].winner_name, "A");
 const stable = compileBracketContract(
   {
     id: "slots",

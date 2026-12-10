@@ -15,7 +15,7 @@ const numeric = (v) =>
   Number.isFinite(Number(v));
 
 // Join only reviewed event identities; a similar tournament name is not evidence.
-export function collectEventResults(event, events, history, current) {
+export function collectEventResults(event, events, history, current, retained = []) {
   const related = events.filter(
     (e) =>
       canonical(e.id) === canonical(event.id) ||
@@ -27,6 +27,7 @@ export function collectEventResults(event, events, history, current) {
     names.has(key(m.event_name));
   const result = new Map();
   for (const m of [
+    ...retained.filter(belongs),
     ...history.filter(belongs),
     ...related.flatMap((e) => e.matches || []),
     ...(event.matches || []),
