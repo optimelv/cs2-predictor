@@ -1,5 +1,7 @@
 # StrikeSignal
 
+**Unfinished. Further development is currently on hold.** [Open StrikeSignal](https://cs2-predictor-ebon.vercel.app/)
+
 StrikeSignal is a CS2 match and tournament intelligence product. It combines pre-veto probabilities, map-aware reads, live series state, event-format simulations, and Valve Regional Standings in one responsive desk.
 
 ## Product surfaces
