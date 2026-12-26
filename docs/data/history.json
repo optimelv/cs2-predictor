@@ -1,6 +1,6 @@
 {
   "contract_version": "1.0",
-  "generated_at_utc": "2026-12-26T06:00:49Z",
+  "generated_at_utc": "2026-12-26T15:56:56Z",
   "through_date": "2026-12-13",
   "scope": {
     "tiers": [
@@ -2111,14 +2111,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817119",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Eternal Fire",
-        "team2_name": "Lynn Vision",
-        "recorded_at": "2026-11-29T02:11:06Z",
-        "starts_at": "2026-11-29T08:00:00Z",
-        "prob_team1": 0.3919,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -2130,7 +2122,15 @@
           "winner_name": "Eternal Fire",
           "seconds": 1846
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Eternal Fire",
+        "team2_name": "Lynn Vision",
+        "recorded_at": "2026-11-29T02:11:06Z",
+        "starts_at": "2026-11-29T08:00:00Z",
+        "prob_team1": 0.3919,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1817118",
@@ -2157,14 +2157,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817118",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "G2",
-        "team2_name": "THE ONE",
-        "recorded_at": "2026-11-29T02:11:06Z",
-        "starts_at": "2026-11-29T08:00:00Z",
-        "prob_team1": 0.7206,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -2176,7 +2168,15 @@
           "winner_name": "G2",
           "seconds": 3300
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "G2",
+        "team2_name": "THE ONE",
+        "recorded_at": "2026-11-29T02:11:06Z",
+        "starts_at": "2026-11-29T08:00:00Z",
+        "prob_team1": 0.7206,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1817116",
@@ -2203,6 +2203,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817116",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 1843
+        }
+      ],
       "forecast": {
         "team1_name": "NAVI",
         "team2_name": "Liquid",
@@ -2210,14 +2217,7 @@
         "starts_at": "2026-11-29T07:00:00Z",
         "prob_team1": 0.7845,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "NAVI",
-          "seconds": 1843
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817117",
@@ -2244,6 +2244,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817117",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "The MongolZ",
+          "seconds": 2787
+        }
+      ],
       "forecast": {
         "team1_name": "The MongolZ",
         "team2_name": "FlyQuest",
@@ -2251,14 +2258,7 @@
         "starts_at": "2026-11-29T07:00:00Z",
         "prob_team1": 0.7518,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "The MongolZ",
-          "seconds": 2787
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817115",
@@ -2285,6 +2285,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817115",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2925
+        }
+      ],
       "forecast": {
         "team1_name": "NIP",
         "team2_name": "MIBR",
@@ -2292,14 +2299,7 @@
         "starts_at": "2026-11-29T06:00:00Z",
         "prob_team1": 0.4301,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "NIP",
-          "seconds": 2925
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817114",
@@ -2326,6 +2326,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817114",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Nemiga",
+          "seconds": 3220
+        }
+      ],
       "forecast": {
         "team1_name": "100 Thieves",
         "team2_name": "Nemiga",
@@ -2333,14 +2340,7 @@
         "starts_at": "2026-11-29T06:00:00Z",
         "prob_team1": 0.3104,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Nemiga",
-          "seconds": 3220
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817120",
@@ -2367,14 +2367,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817120",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "FUT Esports",
-        "team2_name": "Astralis",
-        "recorded_at": "2026-11-29T02:11:06Z",
-        "starts_at": "2026-11-29T10:30:00Z",
-        "prob_team1": 0.2759,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -2386,7 +2378,15 @@
           "winner_name": "FUT Esports",
           "seconds": 2478
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FUT Esports",
+        "team2_name": "Astralis",
+        "recorded_at": "2026-11-29T02:11:06Z",
+        "starts_at": "2026-11-29T10:30:00Z",
+        "prob_team1": 0.2759,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1817121",
@@ -2413,14 +2413,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817121",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Imperial",
-        "team2_name": "PVISION",
-        "recorded_at": "2026-11-29T02:11:06Z",
-        "starts_at": "2026-11-29T10:30:00Z",
-        "prob_team1": 0.5262,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -2437,7 +2429,15 @@
           "winner_name": "PVISION",
           "seconds": 4027
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Imperial",
+        "team2_name": "PVISION",
+        "recorded_at": "2026-11-29T02:11:06Z",
+        "starts_at": "2026-11-29T10:30:00Z",
+        "prob_team1": 0.5262,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1817110",
@@ -2629,6 +2629,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817104",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "100 Thieves",
+          "seconds": 3235
+        }
+      ],
       "forecast": {
         "team1_name": "MIBR",
         "team2_name": "100 Thieves",
@@ -2636,14 +2643,7 @@
         "starts_at": "2026-11-28T07:00:00Z",
         "prob_team1": 0.5352,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "100 Thieves",
-          "seconds": 3235
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817102",
@@ -2703,6 +2703,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817101",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "G2",
+          "seconds": 2826
+        }
+      ],
       "forecast": {
         "team1_name": "G2",
         "team2_name": "Liquid",
@@ -2710,14 +2717,7 @@
         "starts_at": "2026-11-28T06:00:00Z",
         "prob_team1": 0.526,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "G2",
-          "seconds": 2826
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817100",
@@ -2744,6 +2744,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817100",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 3082
+        }
+      ],
       "forecast": {
         "team1_name": "THE ONE",
         "team2_name": "Eternal Fire",
@@ -2751,14 +2758,7 @@
         "starts_at": "2026-11-28T06:00:00Z",
         "prob_team1": 0.5032,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "THE ONE",
-          "seconds": 3082
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817024",
@@ -2785,6 +2785,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817024",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2513
+        }
+      ],
       "forecast": {
         "team1_name": "Nemiga",
         "team2_name": "NIP",
@@ -2792,14 +2799,7 @@
         "starts_at": "2026-11-28T05:00:00Z",
         "prob_team1": 0.7006,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "NIP",
-          "seconds": 2513
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817103",
@@ -2826,6 +2826,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817103",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Astralis",
+          "seconds": 2971
+        }
+      ],
       "forecast": {
         "team1_name": "Astralis",
         "team2_name": "Imperial",
@@ -2833,14 +2840,7 @@
         "starts_at": "2026-11-28T05:00:00Z",
         "prob_team1": 0.7084,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Astralis",
-          "seconds": 2971
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817105",
@@ -2867,6 +2867,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817105",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "The MongolZ",
+          "seconds": 3083
+        }
+      ],
       "forecast": {
         "team1_name": "The MongolZ",
         "team2_name": "Lynn Vision",
@@ -2874,14 +2881,7 @@
         "starts_at": "2026-11-28T04:00:00Z",
         "prob_team1": 0.7421,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "The MongolZ",
-          "seconds": 3083
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817025",
@@ -2908,6 +2908,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817025",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 3164
+        }
+      ],
       "forecast": {
         "team1_name": "FUT Esports",
         "team2_name": "FlyQuest",
@@ -2915,14 +2922,7 @@
         "starts_at": "2026-11-28T04:00:00Z",
         "prob_team1": 0.326,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "FUT Esports",
-          "seconds": 3164
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817113",
@@ -2949,6 +2949,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1817113",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 4581
+        }
+      ],
       "forecast": {
         "team1_name": "FlyQuest",
         "team2_name": "PVISION",
@@ -2956,14 +2963,7 @@
         "starts_at": "2026-11-28T13:15:00Z",
         "prob_team1": 0.5928,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "FlyQuest",
-          "seconds": 4581
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1817112",
@@ -3056,14 +3056,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816928",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Imperial",
-        "team2_name": "Wildcard",
-        "recorded_at": "2026-11-27T02:54:56Z",
-        "starts_at": "2026-11-27T08:30:00Z",
-        "prob_team1": 0.5055,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3080,7 +3072,15 @@
           "winner_name": "Imperial",
           "seconds": 2648
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Imperial",
+        "team2_name": "Wildcard",
+        "recorded_at": "2026-11-27T02:54:56Z",
+        "starts_at": "2026-11-27T08:30:00Z",
+        "prob_team1": 0.5055,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816927",
@@ -3107,14 +3107,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816927",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Lynn Vision",
-        "team2_name": "HEROIC",
-        "recorded_at": "2026-11-27T02:54:56Z",
-        "starts_at": "2026-11-27T06:00:00Z",
-        "prob_team1": 0.5441,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3126,7 +3118,15 @@
           "winner_name": "Lynn Vision",
           "seconds": 2775
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Lynn Vision",
+        "team2_name": "HEROIC",
+        "recorded_at": "2026-11-27T02:54:56Z",
+        "starts_at": "2026-11-27T06:00:00Z",
+        "prob_team1": 0.5441,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816929",
@@ -3153,14 +3153,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816929",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "M80",
-        "team2_name": "100 Thieves",
-        "recorded_at": "2026-11-27T02:54:56Z",
-        "starts_at": "2026-11-27T11:00:00Z",
-        "prob_team1": 0.5136,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3177,7 +3169,15 @@
           "winner_name": "100 Thieves",
           "seconds": 2193
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "M80",
+        "team2_name": "100 Thieves",
+        "recorded_at": "2026-11-27T02:54:56Z",
+        "starts_at": "2026-11-27T11:00:00Z",
+        "prob_team1": 0.5136,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816922",
@@ -3204,14 +3204,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816922",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "M80",
-        "team2_name": "Eternal Fire",
-        "recorded_at": "2026-11-26T00:27:44Z",
-        "starts_at": "2026-11-26T06:00:00Z",
-        "prob_team1": 0.6766,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3228,7 +3220,15 @@
           "winner_name": "Eternal Fire",
           "seconds": 2112
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "M80",
+        "team2_name": "Eternal Fire",
+        "recorded_at": "2026-11-26T00:27:44Z",
+        "starts_at": "2026-11-26T06:00:00Z",
+        "prob_team1": 0.6766,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816921",
@@ -3255,14 +3255,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816921",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "HEROIC",
-        "team2_name": "FaZe",
-        "recorded_at": "2026-11-26T00:27:44Z",
-        "starts_at": "2026-11-26T06:00:00Z",
-        "prob_team1": 0.3879,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3279,7 +3271,15 @@
           "winner_name": "HEROIC",
           "seconds": 2082
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "HEROIC",
+        "team2_name": "FaZe",
+        "recorded_at": "2026-11-26T00:27:44Z",
+        "starts_at": "2026-11-26T06:00:00Z",
+        "prob_team1": 0.3879,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816926",
@@ -3306,14 +3306,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816926",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Wildcard",
-        "team2_name": "Chinggis Warriors",
-        "recorded_at": "2026-11-26T09:37:39Z",
-        "starts_at": "2026-11-26T11:00:00Z",
-        "prob_team1": 0.5316,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3330,7 +3322,15 @@
           "winner_name": "Wildcard",
           "seconds": 4323
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Wildcard",
+        "team2_name": "Chinggis Warriors",
+        "recorded_at": "2026-11-26T09:37:39Z",
+        "starts_at": "2026-11-26T11:00:00Z",
+        "prob_team1": 0.5316,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816925",
@@ -3357,14 +3357,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816925",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Imperial",
-        "team2_name": "Liquid",
-        "recorded_at": "2026-11-26T09:37:39Z",
-        "starts_at": "2026-11-26T11:00:00Z",
-        "prob_team1": 0.4059,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3376,7 +3368,15 @@
           "winner_name": "Liquid",
           "seconds": 4391
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Imperial",
+        "team2_name": "Liquid",
+        "recorded_at": "2026-11-26T09:37:39Z",
+        "starts_at": "2026-11-26T11:00:00Z",
+        "prob_team1": 0.4059,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816924",
@@ -3403,14 +3403,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816924",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "100 Thieves",
-        "team2_name": "9z",
-        "recorded_at": "2026-11-26T00:27:44Z",
-        "starts_at": "2026-11-26T08:30:00Z",
-        "prob_team1": 0.3999,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3427,7 +3419,15 @@
           "winner_name": "100 Thieves",
           "seconds": 2379
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "100 Thieves",
+        "team2_name": "9z",
+        "recorded_at": "2026-11-26T00:27:44Z",
+        "starts_at": "2026-11-26T08:30:00Z",
+        "prob_team1": 0.3999,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816923",
@@ -3454,14 +3454,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816923",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Lynn Vision",
-        "team2_name": "PVISION",
-        "recorded_at": "2026-11-26T00:27:44Z",
-        "starts_at": "2026-11-26T08:30:00Z",
-        "prob_team1": 0.6813,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3473,7 +3465,15 @@
           "winner_name": "PVISION",
           "seconds": 3131
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Lynn Vision",
+        "team2_name": "PVISION",
+        "recorded_at": "2026-11-26T00:27:44Z",
+        "starts_at": "2026-11-26T08:30:00Z",
+        "prob_team1": 0.6813,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816920",
@@ -3500,14 +3500,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816920",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "NIP",
-        "team2_name": "Liquid",
-        "recorded_at": "2026-11-25T04:55:50Z",
-        "starts_at": "2026-11-25T10:30:00Z",
-        "prob_team1": 0.398,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3519,7 +3511,15 @@
           "winner_name": "NIP",
           "seconds": 2504
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NIP",
+        "team2_name": "Liquid",
+        "recorded_at": "2026-11-25T04:55:50Z",
+        "starts_at": "2026-11-25T10:30:00Z",
+        "prob_team1": 0.398,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816919",
@@ -3546,14 +3546,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816919",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "GOSH",
-        "team2_name": "Chinggis Warriors",
-        "recorded_at": "2026-11-25T04:55:50Z",
-        "starts_at": "2026-11-25T10:30:00Z",
-        "prob_team1": 0.4879,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3570,7 +3562,15 @@
           "winner_name": "Chinggis Warriors",
           "seconds": 3204
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "GOSH",
+        "team2_name": "Chinggis Warriors",
+        "recorded_at": "2026-11-25T04:55:50Z",
+        "starts_at": "2026-11-25T10:30:00Z",
+        "prob_team1": 0.4879,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816917",
@@ -3597,14 +3597,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816917",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "Imperial",
-        "team2_name": "FlyQuest",
-        "recorded_at": "2026-11-25T04:55:50Z",
-        "starts_at": "2026-11-25T08:00:00Z",
-        "prob_team1": 0.5037,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3616,7 +3608,15 @@
           "winner_name": "FlyQuest",
           "seconds": 2941
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Imperial",
+        "team2_name": "FlyQuest",
+        "recorded_at": "2026-11-25T04:55:50Z",
+        "starts_at": "2026-11-25T08:00:00Z",
+        "prob_team1": 0.5037,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816918",
@@ -3643,14 +3643,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816918",
       "event_id": "pandascore:series:11176",
-      "forecast": {
-        "team1_name": "9z",
-        "team2_name": "DENDELE CS",
-        "recorded_at": "2026-11-25T04:55:50Z",
-        "starts_at": "2026-11-25T08:00:00Z",
-        "prob_team1": 0.695,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -3662,7 +3654,15 @@
           "winner_name": "9z",
           "seconds": 2519
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "9z",
+        "team2_name": "DENDELE CS",
+        "recorded_at": "2026-11-25T04:55:50Z",
+        "starts_at": "2026-11-25T08:00:00Z",
+        "prob_team1": 0.695,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1816916",
@@ -3689,6 +3689,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816916",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "PVISION",
+          "seconds": 3659
+        }
+      ],
       "forecast": {
         "team1_name": "PVISION",
         "team2_name": "FaZe",
@@ -3696,14 +3703,7 @@
         "starts_at": "2026-11-25T07:00:00Z",
         "prob_team1": 0.3588,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "PVISION",
-          "seconds": 3659
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816915",
@@ -3730,6 +3730,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816915",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Lynn Vision",
+          "seconds": 2785
+        }
+      ],
       "forecast": {
         "team1_name": "Wildcard",
         "team2_name": "Lynn Vision",
@@ -3737,14 +3744,7 @@
         "starts_at": "2026-11-25T07:00:00Z",
         "prob_team1": 0.3989,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Lynn Vision",
-          "seconds": 2785
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816913",
@@ -3771,6 +3771,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816913",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Eternal Fire",
+          "seconds": 2415
+        }
+      ],
       "forecast": {
         "team1_name": "Eternal Fire",
         "team2_name": "100 Thieves",
@@ -3778,14 +3785,7 @@
         "starts_at": "2026-11-25T06:00:00Z",
         "prob_team1": 0.3352,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Eternal Fire",
-          "seconds": 2415
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816914",
@@ -3812,6 +3812,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816914",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "M80",
+          "seconds": 3322
+        }
+      ],
       "forecast": {
         "team1_name": "HEROIC",
         "team2_name": "M80",
@@ -3819,14 +3826,7 @@
         "starts_at": "2026-11-25T06:00:00Z",
         "prob_team1": 0.4044,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "M80",
-          "seconds": 3322
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816907",
@@ -3985,6 +3985,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789255",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 2657
+        }
+      ],
       "forecast": {
         "team1_name": "Eternal Fire",
         "team2_name": "FlyQuest",
@@ -3992,14 +3999,7 @@
         "starts_at": "2026-11-24T07:00:00Z",
         "prob_team1": 0.3936,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "FlyQuest",
-          "seconds": 2657
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789256",
@@ -4026,6 +4026,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789256",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Wildcard",
+          "seconds": 2800
+        }
+      ],
       "forecast": {
         "team1_name": "FaZe",
         "team2_name": "Wildcard",
@@ -4033,14 +4040,7 @@
         "starts_at": "2026-11-24T07:00:00Z",
         "prob_team1": 0.6584,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Wildcard",
-          "seconds": 2800
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789259",
@@ -4067,6 +4067,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789259",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "PVISION",
+          "seconds": 2113
+        }
+      ],
       "forecast": {
         "team1_name": "PVISION",
         "team2_name": "DENDELE CS",
@@ -4074,14 +4081,7 @@
         "starts_at": "2026-11-24T06:00:00Z",
         "prob_team1": 0.5,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "PVISION",
-          "seconds": 2113
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789260",
@@ -4108,6 +4108,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789260",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Liquid",
+          "seconds": 1728
+        }
+      ],
       "forecast": {
         "team1_name": "Liquid",
         "team2_name": "GOSH",
@@ -4115,14 +4122,7 @@
         "starts_at": "2026-11-24T06:00:00Z",
         "prob_team1": 0.5503,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Liquid",
-          "seconds": 1728
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789253",
@@ -4149,6 +4149,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789253",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "100 Thieves",
+          "seconds": 2586
+        }
+      ],
       "forecast": {
         "team1_name": "100 Thieves",
         "team2_name": "Chinggis Warriors",
@@ -4156,14 +4163,7 @@
         "starts_at": "2026-11-24T05:00:00Z",
         "prob_team1": 0.5874,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "100 Thieves",
-          "seconds": 2586
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789258",
@@ -4190,6 +4190,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789258",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 3077
+        }
+      ],
       "forecast": {
         "team1_name": "NIP",
         "team2_name": "M80",
@@ -4197,14 +4204,7 @@
         "starts_at": "2026-11-24T05:00:00Z",
         "prob_team1": 0.4432,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "NIP",
-          "seconds": 3077
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789257",
@@ -4231,6 +4231,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789257",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Imperial",
+          "seconds": 2380
+        }
+      ],
       "forecast": {
         "team1_name": "HEROIC",
         "team2_name": "Imperial",
@@ -4238,14 +4245,7 @@
         "starts_at": "2026-11-24T04:00:00Z",
         "prob_team1": 0.5015,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Imperial",
-          "seconds": 2380
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1789254",
@@ -4272,6 +4272,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1789254",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Lynn Vision",
+          "seconds": 3733
+        }
+      ],
       "forecast": {
         "team1_name": "9z",
         "team2_name": "Lynn Vision",
@@ -4279,14 +4286,7 @@
         "starts_at": "2026-11-24T04:00:00Z",
         "prob_team1": 0.5859,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Lynn Vision",
-          "seconds": 3733
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816912",
@@ -4313,6 +4313,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816912",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FaZe",
+          "seconds": 1913
+        }
+      ],
       "forecast": {
         "team1_name": "FaZe",
         "team2_name": "GOSH",
@@ -4320,14 +4327,7 @@
         "starts_at": "2026-11-24T12:00:00Z",
         "prob_team1": 0.6411,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "FaZe",
-          "seconds": 1913
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816911",
@@ -4354,6 +4354,13 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1816911",
       "event_id": "pandascore:series:11176",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Liquid",
+          "seconds": 2600
+        }
+      ],
       "forecast": {
         "team1_name": "Liquid",
         "team2_name": "Wildcard",
@@ -4361,14 +4368,7 @@
         "starts_at": "2026-11-24T12:00:00Z",
         "prob_team1": 0.6158,
         "model": "bounded-elo-vrs-v1"
-      },
-      "game_results": [
-        {
-          "position": 1,
-          "winner_name": "Liquid",
-          "seconds": 2600
-        }
-      ]
+      }
     },
     {
       "match_id": "pandascore:1816909",
@@ -4461,14 +4461,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762449",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Spirit",
-        "team2_name": "FURIA",
-        "recorded_at": "2026-11-15T02:45:13Z",
-        "starts_at": "2026-11-15T08:00:00Z",
-        "prob_team1": 0.5462,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4485,7 +4477,15 @@
           "winner_name": "FURIA",
           "seconds": 2645
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Spirit",
+        "team2_name": "FURIA",
+        "recorded_at": "2026-11-15T02:45:13Z",
+        "starts_at": "2026-11-15T08:00:00Z",
+        "prob_team1": 0.5462,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762448",
@@ -4512,14 +4512,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762448",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-14T06:34:19Z",
-        "starts_at": "2026-11-14T10:30:00Z",
-        "prob_team1": 0.5517,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4531,7 +4523,15 @@
           "winner_name": "FURIA",
           "seconds": 3343
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-14T06:34:19Z",
+        "starts_at": "2026-11-14T10:30:00Z",
+        "prob_team1": 0.5517,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762447",
@@ -4558,14 +4558,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762447",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Spirit",
-        "team2_name": "MOUZ",
-        "recorded_at": "2026-11-14T06:34:19Z",
-        "starts_at": "2026-11-14T08:00:00Z",
-        "prob_team1": 0.4053,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4577,7 +4569,15 @@
           "winner_name": "Spirit",
           "seconds": 3044
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Spirit",
+        "team2_name": "MOUZ",
+        "recorded_at": "2026-11-14T06:34:19Z",
+        "starts_at": "2026-11-14T08:00:00Z",
+        "prob_team1": 0.4053,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762446",
@@ -4604,14 +4604,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762446",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "G2",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-13T09:38:15Z",
-        "starts_at": "2026-11-13T10:30:00Z",
-        "prob_team1": 0.265,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4628,7 +4620,15 @@
           "winner_name": "Falcons",
           "seconds": 3061
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "G2",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-13T09:38:15Z",
+        "starts_at": "2026-11-13T10:30:00Z",
+        "prob_team1": 0.265,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762445",
@@ -4655,14 +4655,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762445",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Vitality",
-        "team2_name": "MOUZ",
-        "recorded_at": "2026-11-13T01:53:25Z",
-        "starts_at": "2026-11-13T08:00:00Z",
-        "prob_team1": 0.6032,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4674,7 +4666,15 @@
           "winner_name": "MOUZ",
           "seconds": 3780
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Vitality",
+        "team2_name": "MOUZ",
+        "recorded_at": "2026-11-13T01:53:25Z",
+        "starts_at": "2026-11-13T08:00:00Z",
+        "prob_team1": 0.6032,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:c8c0b555d618810dcb89",
@@ -4899,14 +4899,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762461",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "FUT Esports",
-        "team2_name": "MOUZ",
-        "recorded_at": "2026-11-12T03:51:51Z",
-        "starts_at": "2026-11-12T07:00:00Z",
-        "prob_team1": 0.1002,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4923,7 +4915,15 @@
           "winner_name": "MOUZ",
           "seconds": 2185
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FUT Esports",
+        "team2_name": "MOUZ",
+        "recorded_at": "2026-11-12T03:51:51Z",
+        "starts_at": "2026-11-12T07:00:00Z",
+        "prob_team1": 0.1002,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762453",
@@ -4950,14 +4950,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762453",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "Vitality",
-        "recorded_at": "2026-11-12T03:51:51Z",
-        "starts_at": "2026-11-12T04:30:00Z",
-        "prob_team1": 0.2437,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -4974,7 +4966,15 @@
           "winner_name": "FURIA",
           "seconds": 1578
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "Vitality",
+        "recorded_at": "2026-11-12T03:51:51Z",
+        "starts_at": "2026-11-12T04:30:00Z",
+        "prob_team1": 0.2437,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762452",
@@ -5001,14 +5001,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762452",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-11T22:44:31Z",
-        "starts_at": "2026-11-12T02:00:00Z",
-        "prob_team1": 0.268,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5020,7 +5012,15 @@
           "winner_name": "Falcons",
           "seconds": 2373
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-11T22:44:31Z",
+        "starts_at": "2026-11-12T02:00:00Z",
+        "prob_team1": 0.268,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762462",
@@ -5047,14 +5047,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762462",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Spirit",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-12T03:51:51Z",
-        "starts_at": "2026-11-12T09:30:00Z",
-        "prob_team1": 0.7947,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5071,7 +5063,15 @@
           "winner_name": "Spirit",
           "seconds": 2324
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Spirit",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-12T03:51:51Z",
+        "starts_at": "2026-11-12T09:30:00Z",
+        "prob_team1": 0.7947,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:f3af37421a966de020db",
@@ -5318,14 +5318,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762451",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Vitality",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-10T23:27:54Z",
-        "starts_at": "2026-11-11T04:30:00Z",
-        "prob_team1": 0.7754,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5337,7 +5329,15 @@
           "winner_name": "Vitality",
           "seconds": 2974
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Vitality",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-10T23:27:54Z",
+        "starts_at": "2026-11-11T04:30:00Z",
+        "prob_team1": 0.7754,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762450",
@@ -5364,14 +5364,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762450",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "FURIA",
-        "recorded_at": "2026-11-10T23:27:54Z",
-        "starts_at": "2026-11-11T02:00:00Z",
-        "prob_team1": 0.2488,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5383,7 +5375,15 @@
           "winner_name": "FURIA",
           "seconds": 2572
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "FURIA",
+        "recorded_at": "2026-11-10T23:27:54Z",
+        "starts_at": "2026-11-11T02:00:00Z",
+        "prob_team1": 0.2488,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762460",
@@ -5410,14 +5410,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762460",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-11T06:35:29Z",
-        "starts_at": "2026-11-11T09:30:00Z",
-        "prob_team1": 0.8716,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5434,7 +5426,15 @@
           "winner_name": "G2",
           "seconds": 2958
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-11T06:35:29Z",
+        "starts_at": "2026-11-11T09:30:00Z",
+        "prob_team1": 0.8716,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762459",
@@ -5461,14 +5461,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1762459",
       "event_id": "pandascore:series:11137",
-      "forecast": {
-        "team1_name": "Spirit",
-        "team2_name": "FUT Esports",
-        "recorded_at": "2026-11-10T23:27:54Z",
-        "starts_at": "2026-11-11T07:00:00Z",
-        "prob_team1": 0.6649,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5485,7 +5477,15 @@
           "winner_name": "Spirit",
           "seconds": 2206
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Spirit",
+        "team2_name": "FUT Esports",
+        "recorded_at": "2026-11-10T23:27:54Z",
+        "starts_at": "2026-11-11T07:00:00Z",
+        "prob_team1": 0.6649,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:e053766aedda221046e8",
@@ -5952,14 +5952,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781487",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "BetBoom",
-        "recorded_at": "2026-11-08T00:43:41Z",
-        "starts_at": "2026-11-08T04:00:00Z",
-        "prob_team1": 0.4855,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -5971,7 +5963,15 @@
           "winner_name": "NAVI",
           "seconds": 2686
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "BetBoom",
+        "recorded_at": "2026-11-08T00:43:41Z",
+        "starts_at": "2026-11-08T04:00:00Z",
+        "prob_team1": 0.4855,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:239c875a0d9a494eaf3c",
@@ -6042,14 +6042,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781486",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "The MongolZ",
-        "team2_name": "MOUZ",
-        "recorded_at": "2026-11-08T07:26:57Z",
-        "starts_at": "2026-11-08T07:30:00Z",
-        "prob_team1": 0.2656,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6066,7 +6058,15 @@
           "winner_name": "MOUZ",
           "seconds": 2474
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "The MongolZ",
+        "team2_name": "MOUZ",
+        "recorded_at": "2026-11-08T07:26:57Z",
+        "starts_at": "2026-11-08T07:30:00Z",
+        "prob_team1": 0.2656,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:6c6e8e3e6927de45c178",
@@ -6159,14 +6159,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781484",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "The MongolZ",
-        "team2_name": "NAVI",
-        "recorded_at": "2026-11-07T02:54:27Z",
-        "starts_at": "2026-11-07T06:30:00Z",
-        "prob_team1": 0.4041,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6178,7 +6170,15 @@
           "winner_name": "The MongolZ",
           "seconds": 3257
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "The MongolZ",
+        "team2_name": "NAVI",
+        "recorded_at": "2026-11-07T02:54:27Z",
+        "starts_at": "2026-11-07T06:30:00Z",
+        "prob_team1": 0.4041,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:8fe7491730c04a99e90a",
@@ -6249,14 +6249,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781485",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "BetBoom",
-        "recorded_at": "2026-11-07T02:54:27Z",
-        "starts_at": "2026-11-07T09:45:00Z",
-        "prob_team1": 0.6117,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6268,7 +6260,15 @@
           "winner_name": "MOUZ",
           "seconds": 2516
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "BetBoom",
+        "recorded_at": "2026-11-07T02:54:27Z",
+        "starts_at": "2026-11-07T09:45:00Z",
+        "prob_team1": 0.6117,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:975ff204ebfc7d2e7466",
@@ -6361,14 +6361,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781482",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "PARIVISION",
-        "team2_name": "NAVI",
-        "recorded_at": "2026-11-06T02:32:38Z",
-        "starts_at": "2026-11-06T06:30:00Z",
-        "prob_team1": 0.2878,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6385,7 +6377,15 @@
           "winner_name": "NAVI",
           "seconds": 3198
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "PARIVISION",
+        "team2_name": "NAVI",
+        "recorded_at": "2026-11-06T02:32:38Z",
+        "starts_at": "2026-11-06T06:30:00Z",
+        "prob_team1": 0.2878,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781483",
@@ -6412,14 +6412,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781483",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "BetBoom",
-        "recorded_at": "2026-11-06T02:32:38Z",
-        "starts_at": "2026-11-06T09:45:00Z",
-        "prob_team1": 0.5048,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6436,7 +6428,15 @@
           "winner_name": "BetBoom",
           "seconds": 3996
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "BetBoom",
+        "recorded_at": "2026-11-06T02:32:38Z",
+        "starts_at": "2026-11-06T09:45:00Z",
+        "prob_team1": 0.5048,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:d7362eb16822a7252050",
@@ -6617,14 +6617,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781471",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "PARIVISION",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T07:00:00Z",
-        "prob_team1": 0.8028,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6636,7 +6628,15 @@
           "winner_name": "MOUZ",
           "seconds": 3111
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "PARIVISION",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T07:00:00Z",
+        "prob_team1": 0.8028,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781467",
@@ -6663,14 +6663,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781467",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "HEROIC",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T04:30:00Z",
-        "prob_team1": 0.1456,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6682,7 +6674,15 @@
           "winner_name": "Falcons",
           "seconds": 2749
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "HEROIC",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T04:30:00Z",
+        "prob_team1": 0.1456,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781466",
@@ -6709,14 +6709,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781466",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "B8",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T04:30:00Z",
-        "prob_team1": 0.7553,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6728,7 +6720,15 @@
           "winner_name": "NAVI",
           "seconds": 3260
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "B8",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T04:30:00Z",
+        "prob_team1": 0.7553,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781475",
@@ -6755,14 +6755,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781475",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "BetBoom",
-        "team2_name": "Aurora",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T02:00:00Z",
-        "prob_team1": 0.5621,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6774,7 +6766,15 @@
           "winner_name": "BetBoom",
           "seconds": 2624
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "BetBoom",
+        "team2_name": "Aurora",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T02:00:00Z",
+        "prob_team1": 0.5621,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781474",
@@ -6801,14 +6801,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781474",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "Liquid",
-        "team2_name": "TYLOO",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T02:00:00Z",
-        "prob_team1": 0.5786,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6820,7 +6812,15 @@
           "winner_name": "Liquid",
           "seconds": 2172
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Liquid",
+        "team2_name": "TYLOO",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T02:00:00Z",
+        "prob_team1": 0.5786,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:e75dcff854de4b17b186",
@@ -6869,14 +6869,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781468",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-04T09:24:15Z",
-        "starts_at": "2026-11-04T09:30:00Z",
-        "prob_team1": 0.4895,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6893,7 +6885,15 @@
           "winner_name": "NAVI",
           "seconds": 2231
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-04T09:24:15Z",
+        "starts_at": "2026-11-04T09:30:00Z",
+        "prob_team1": 0.4895,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781463",
@@ -6920,14 +6920,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781463",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "The MongolZ",
-        "team2_name": "FURIA",
-        "recorded_at": "2026-11-04T09:24:15Z",
-        "starts_at": "2026-11-04T09:30:00Z",
-        "prob_team1": 0.3264,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -6944,7 +6936,15 @@
           "winner_name": "The MongolZ",
           "seconds": 3477
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "The MongolZ",
+        "team2_name": "FURIA",
+        "recorded_at": "2026-11-04T09:24:15Z",
+        "starts_at": "2026-11-04T09:30:00Z",
+        "prob_team1": 0.3264,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781476",
@@ -7168,14 +7168,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781472",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "TYLOO",
-        "team2_name": "9z",
-        "recorded_at": "2026-11-02T23:38:27Z",
-        "starts_at": "2026-11-03T04:30:00Z",
-        "prob_team1": 0.2861,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7187,7 +7179,15 @@
           "winner_name": "TYLOO",
           "seconds": 3590
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "TYLOO",
+        "team2_name": "9z",
+        "recorded_at": "2026-11-02T23:38:27Z",
+        "starts_at": "2026-11-03T04:30:00Z",
+        "prob_team1": 0.2861,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781473",
@@ -7214,14 +7214,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781473",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "Aurora",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-02T23:38:27Z",
-        "starts_at": "2026-11-03T02:00:00Z",
-        "prob_team1": 0.6816,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7238,7 +7230,15 @@
           "winner_name": "Aurora",
           "seconds": 4305
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Aurora",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-02T23:38:27Z",
+        "starts_at": "2026-11-03T02:00:00Z",
+        "prob_team1": 0.6816,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781470",
@@ -7265,14 +7265,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781470",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "Liquid",
-        "team2_name": "PARIVISION",
-        "recorded_at": "2026-11-02T23:38:27Z",
-        "starts_at": "2026-11-03T02:00:00Z",
-        "prob_team1": 0.3868,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7284,7 +7276,15 @@
           "winner_name": "PARIVISION",
           "seconds": 3189
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Liquid",
+        "team2_name": "PARIVISION",
+        "recorded_at": "2026-11-02T23:38:27Z",
+        "starts_at": "2026-11-03T02:00:00Z",
+        "prob_team1": 0.3868,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:2e9f8d39e618ebadce68",
@@ -7333,14 +7333,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781464",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "B8",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T09:30:00Z",
-        "prob_team1": 0.5501,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7357,7 +7349,15 @@
           "winner_name": "B8",
           "seconds": 3074
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "B8",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T09:30:00Z",
+        "prob_team1": 0.5501,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781462",
@@ -7384,14 +7384,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781462",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "NAVI",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T09:30:00Z",
-        "prob_team1": 0.5475,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7408,7 +7400,15 @@
           "winner_name": "FURIA",
           "seconds": 2869
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "NAVI",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T09:30:00Z",
+        "prob_team1": 0.5475,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781461",
@@ -7435,14 +7435,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781461",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "The MongolZ",
-        "team2_name": "HEROIC",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T08:00:00Z",
-        "prob_team1": 0.7625,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7454,7 +7446,15 @@
           "winner_name": "The MongolZ",
           "seconds": 4997
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "The MongolZ",
+        "team2_name": "HEROIC",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T08:00:00Z",
+        "prob_team1": 0.7625,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781465",
@@ -7481,14 +7481,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781465",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "FaZe",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T07:00:00Z",
-        "prob_team1": 0.2492,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7505,7 +7497,15 @@
           "winner_name": "Falcons",
           "seconds": 3110
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FaZe",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T07:00:00Z",
+        "prob_team1": 0.2492,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781469",
@@ -7532,14 +7532,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1781469",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "BetBoom",
-        "recorded_at": "2026-11-02T23:38:27Z",
-        "starts_at": "2026-11-03T04:30:00Z",
-        "prob_team1": 0.6103,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7551,7 +7543,15 @@
           "winner_name": "MOUZ",
           "seconds": 3509
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "BetBoom",
+        "recorded_at": "2026-11-02T23:38:27Z",
+        "starts_at": "2026-11-03T04:30:00Z",
+        "prob_team1": 0.6103,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:ef3c009fa37baad2e3cc",
@@ -7622,14 +7622,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761577",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "Aurora",
-        "team2_name": "Liquid",
-        "recorded_at": "2026-11-02T02:04:47Z",
-        "starts_at": "2026-11-02T04:30:00Z",
-        "prob_team1": 0.7636,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7641,7 +7633,15 @@
           "winner_name": "Liquid",
           "seconds": 2300
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Aurora",
+        "team2_name": "Liquid",
+        "recorded_at": "2026-11-02T02:04:47Z",
+        "starts_at": "2026-11-02T04:30:00Z",
+        "prob_team1": 0.7636,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399856",
@@ -7668,14 +7668,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761571",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "HEROIC",
-        "team2_name": "B8",
-        "recorded_at": "2026-11-02T01:39:12Z",
-        "starts_at": "2026-11-02T02:00:00Z",
-        "prob_team1": 0.2837,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7687,7 +7679,15 @@
           "winner_name": "HEROIC",
           "seconds": 2668
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "HEROIC",
+        "team2_name": "B8",
+        "recorded_at": "2026-11-02T01:39:12Z",
+        "starts_at": "2026-11-02T02:00:00Z",
+        "prob_team1": 0.2837,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399855",
@@ -7714,14 +7714,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761567",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "The MongolZ",
-        "recorded_at": "2026-11-02T01:39:12Z",
-        "starts_at": "2026-11-02T02:00:00Z",
-        "prob_team1": 0.5402,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7738,7 +7730,15 @@
           "winner_name": "The MongolZ",
           "seconds": 2891
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "The MongolZ",
+        "recorded_at": "2026-11-02T01:39:12Z",
+        "starts_at": "2026-11-02T02:00:00Z",
+        "prob_team1": 0.5402,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:a2eacb236f9acd75ebb6",
@@ -7787,14 +7787,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761573",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T09:30:00Z",
-        "prob_team1": 0.4127,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7806,7 +7798,15 @@
           "winner_name": "NAVI",
           "seconds": 3238
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T09:30:00Z",
+        "prob_team1": 0.4127,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399859",
@@ -7833,14 +7833,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761575",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "TYLOO",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T09:30:00Z",
-        "prob_team1": 0.8917,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7852,7 +7844,15 @@
           "winner_name": "MOUZ",
           "seconds": 2644
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "TYLOO",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T09:30:00Z",
+        "prob_team1": 0.8917,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399857",
@@ -7879,14 +7879,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761572",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "FaZe",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T07:00:00Z",
-        "prob_team1": 0.7777,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7903,7 +7895,15 @@
           "winner_name": "FURIA",
           "seconds": 2179
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "FaZe",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T07:00:00Z",
+        "prob_team1": 0.7777,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399860",
@@ -7930,14 +7930,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761576",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "9z",
-        "team2_name": "BetBoom",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T07:00:00Z",
-        "prob_team1": 0.3252,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -7954,7 +7946,15 @@
           "winner_name": "BetBoom",
           "seconds": 2680
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "9z",
+        "team2_name": "BetBoom",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T07:00:00Z",
+        "prob_team1": 0.3252,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399862",
@@ -7981,14 +7981,6 @@
       "source": "pandascore",
       "source_match_id": "pandascore:1761578",
       "event_id": "pandascore:series:11136",
-      "forecast": {
-        "team1_name": "PARIVISION",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-02T02:04:47Z",
-        "starts_at": "2026-11-02T04:30:00Z",
-        "prob_team1": 0.4192,
-        "model": "bounded-elo-vrs-v1"
-      },
       "game_results": [
         {
           "position": 1,
@@ -8005,7 +7997,15 @@
           "winner_name": "PARIVISION",
           "seconds": 2846
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "PARIVISION",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-02T02:04:47Z",
+        "starts_at": "2026-11-02T04:30:00Z",
+        "prob_team1": 0.4192,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:5fc47fc3fd6b7b814303",

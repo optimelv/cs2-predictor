@@ -1,7 +1,7 @@
 {
   "ok": true,
   "contract_version": "1.1",
-  "fetched_at_utc": "2026-12-26T06:00:49Z",
+  "fetched_at_utc": "2026-12-26T15:56:56Z",
   "poll_after_ms": 300000,
   "events": [
     {
@@ -73,6 +73,28 @@
           "series_format": "bo5",
           "stage_name": "Playoffs",
           "round_name": "Grand final",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FURIA",
+              "seconds": 2389
+            },
+            {
+              "position": 2,
+              "winner_name": "FURIA",
+              "seconds": 2269
+            },
+            {
+              "position": 3,
+              "winner_name": "NAVI",
+              "seconds": 2873
+            },
+            {
+              "position": 4,
+              "winner_name": "FURIA",
+              "seconds": 2208
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -103,6 +125,23 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "3rd place decider",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "THE ONE",
+              "seconds": 2743
+            },
+            {
+              "position": 2,
+              "winner_name": "G2",
+              "seconds": 2428
+            },
+            {
+              "position": 3,
+              "winner_name": "G2",
+              "seconds": 3327
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -133,6 +172,18 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "Semifinal 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FURIA",
+              "seconds": 2708
+            },
+            {
+              "position": 2,
+              "winner_name": "FURIA",
+              "seconds": 3250
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -163,6 +214,18 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "Semifinal 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 3134
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 2236
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -193,6 +256,23 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "Quarterfinal 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Spirit",
+              "seconds": 3156
+            },
+            {
+              "position": 2,
+              "winner_name": "FURIA",
+              "seconds": 4334
+            },
+            {
+              "position": 3,
+              "winner_name": "FURIA",
+              "seconds": 2699
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -223,6 +303,18 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "Quarterfinal 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "THE ONE",
+              "seconds": 4074
+            },
+            {
+              "position": 2,
+              "winner_name": "THE ONE",
+              "seconds": 2908
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -253,6 +345,18 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "Quarterfinal 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 3000
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 3322
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -283,6 +387,18 @@
           "series_format": "bo3",
           "stage_name": "Playoffs",
           "round_name": "Quarterfinal 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "G2",
+              "seconds": 2812
+            },
+            {
+              "position": 2,
+              "winner_name": "G2",
+              "seconds": 3102
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -313,6 +429,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "MOUZ",
+              "seconds": 2720
+            },
+            {
+              "position": 2,
+              "winner_name": "Spirit",
+              "seconds": 1895
+            },
+            {
+              "position": 3,
+              "winner_name": "Spirit",
+              "seconds": 2960
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -343,6 +476,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 2687
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 2991
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -373,6 +518,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Legacy",
+              "seconds": 2258
+            },
+            {
+              "position": 2,
+              "winner_name": "NIP",
+              "seconds": 2811
+            },
+            {
+              "position": 3,
+              "winner_name": "NIP",
+              "seconds": 4932
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -403,6 +565,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "G2",
+              "seconds": 3924
+            },
+            {
+              "position": 2,
+              "winner_name": "G2",
+              "seconds": 3462
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -433,6 +607,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Aurora",
+              "seconds": 3527
+            },
+            {
+              "position": 2,
+              "winner_name": "Falcons",
+              "seconds": 4448
+            },
+            {
+              "position": 3,
+              "winner_name": "Aurora",
+              "seconds": 3269
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -463,6 +654,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 2997
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 3317
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -493,6 +696,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "MOUZ",
+              "seconds": 2318
+            },
+            {
+              "position": 2,
+              "winner_name": "THE ONE",
+              "seconds": 2325
+            },
+            {
+              "position": 3,
+              "winner_name": "THE ONE",
+              "seconds": 3234
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -523,6 +743,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Legacy",
+              "seconds": 2383
+            },
+            {
+              "position": 2,
+              "winner_name": "Legacy",
+              "seconds": 3602
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -553,6 +785,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Vitality",
+              "seconds": 2335
+            },
+            {
+              "position": 2,
+              "winner_name": "Vitality",
+              "seconds": 2238
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -583,6 +827,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FURIA",
+              "seconds": 1933
+            },
+            {
+              "position": 2,
+              "winner_name": "FURIA",
+              "seconds": 2507
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -613,6 +869,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Aurora",
+              "seconds": 3296
+            },
+            {
+              "position": 2,
+              "winner_name": "Aurora",
+              "seconds": 2835
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -643,6 +911,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FUT Esports",
+              "seconds": 2834
+            },
+            {
+              "position": 2,
+              "winner_name": "Spirit",
+              "seconds": 2206
+            },
+            {
+              "position": 3,
+              "winner_name": "FUT Esports",
+              "seconds": 2964
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -673,6 +958,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Astralis",
+              "seconds": 1981
+            },
+            {
+              "position": 2,
+              "winner_name": "BB Team",
+              "seconds": 1926
+            },
+            {
+              "position": 3,
+              "winner_name": "BB Team",
+              "seconds": 2923
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -703,6 +1005,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NIP",
+              "seconds": 2754
+            },
+            {
+              "position": 2,
+              "winner_name": "NIP",
+              "seconds": 2539
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -733,6 +1047,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Vitality",
+              "seconds": 3242
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 3327
+            },
+            {
+              "position": 3,
+              "winner_name": "Vitality",
+              "seconds": 3640
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -763,6 +1094,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Legacy",
+              "seconds": 3510
+            },
+            {
+              "position": 2,
+              "winner_name": "G2",
+              "seconds": 3840
+            },
+            {
+              "position": 3,
+              "winner_name": "G2",
+              "seconds": 2626
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -793,6 +1141,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "MOUZ",
+              "seconds": 2952
+            },
+            {
+              "position": 2,
+              "winner_name": "Nemiga",
+              "seconds": 1888
+            },
+            {
+              "position": 3,
+              "winner_name": "MOUZ",
+              "seconds": 2765
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -823,6 +1188,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NIP",
+              "seconds": 2975
+            },
+            {
+              "position": 2,
+              "winner_name": "Aurora",
+              "seconds": 2996
+            },
+            {
+              "position": 3,
+              "winner_name": "NIP",
+              "seconds": 2384
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -853,6 +1235,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 2995
+            },
+            {
+              "position": 2,
+              "winner_name": "FURIA",
+              "seconds": 3116
+            },
+            {
+              "position": 3,
+              "winner_name": "FURIA",
+              "seconds": 1885
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -883,6 +1282,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Vitality",
+              "seconds": 3748
+            },
+            {
+              "position": 2,
+              "winner_name": "Vitality",
+              "seconds": 4008
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -913,6 +1324,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "THE ONE",
+              "seconds": 3151
+            },
+            {
+              "position": 2,
+              "winner_name": "THE ONE",
+              "seconds": 4343
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -943,6 +1366,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Legacy",
+              "seconds": 2872
+            },
+            {
+              "position": 2,
+              "winner_name": "BB Team",
+              "seconds": 2621
+            },
+            {
+              "position": 3,
+              "winner_name": "Legacy",
+              "seconds": 3229
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -973,6 +1413,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FUT Esports",
+              "seconds": 2154
+            },
+            {
+              "position": 2,
+              "winner_name": "FUT Esports",
+              "seconds": 2278
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1003,6 +1455,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "MOUZ",
+              "seconds": 2917
+            },
+            {
+              "position": 2,
+              "winner_name": "100 Thieves",
+              "seconds": 2377
+            },
+            {
+              "position": 3,
+              "winner_name": "MOUZ",
+              "seconds": 2457
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1033,6 +1502,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Spirit",
+              "seconds": 2715
+            },
+            {
+              "position": 2,
+              "winner_name": "Spirit",
+              "seconds": 3723
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1063,6 +1544,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FURIA",
+              "seconds": 3015
+            },
+            {
+              "position": 2,
+              "winner_name": "FURIA",
+              "seconds": 3356
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1093,6 +1586,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "THE ONE",
+              "seconds": 5491
+            },
+            {
+              "position": 2,
+              "winner_name": "THE ONE",
+              "seconds": 3219
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1123,6 +1628,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Vitality",
+              "seconds": 2219
+            },
+            {
+              "position": 2,
+              "winner_name": "G2",
+              "seconds": 2711
+            },
+            {
+              "position": 3,
+              "winner_name": "G2",
+              "seconds": 3469
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1153,6 +1675,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 3759
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 1839
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1183,6 +1717,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Spirit",
+              "seconds": 2029
+            },
+            {
+              "position": 2,
+              "winner_name": "Spirit",
+              "seconds": 3197
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1213,6 +1759,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FUT Esports",
+              "seconds": 2508
+            },
+            {
+              "position": 2,
+              "winner_name": "FUT Esports",
+              "seconds": 2818
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1243,6 +1801,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Falcons",
+              "seconds": 2289
+            },
+            {
+              "position": 2,
+              "winner_name": "100 Thieves",
+              "seconds": 3395
+            },
+            {
+              "position": 3,
+              "winner_name": "Falcons",
+              "seconds": 2490
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1273,6 +1848,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 3",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "BB Team",
+              "seconds": 2891
+            },
+            {
+              "position": 2,
+              "winner_name": "Nemiga",
+              "seconds": 2521
+            },
+            {
+              "position": 3,
+              "winner_name": "Nemiga",
+              "seconds": 2569
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1303,6 +1895,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "The MongolZ",
+              "seconds": 2423
+            },
+            {
+              "position": 2,
+              "winner_name": "NAVI",
+              "seconds": 4786
+            },
+            {
+              "position": 3,
+              "winner_name": "NAVI",
+              "seconds": 3137
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1333,6 +1942,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "100 Thieves",
+              "seconds": 2319
+            },
+            {
+              "position": 2,
+              "winner_name": "FlyQuest",
+              "seconds": 2987
+            },
+            {
+              "position": 3,
+              "winner_name": "100 Thieves",
+              "seconds": 1420
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1363,6 +1989,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Nemiga",
+              "seconds": 2440
+            },
+            {
+              "position": 2,
+              "winner_name": "Nemiga",
+              "seconds": 3361
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1393,6 +2031,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 2158
+            },
+            {
+              "position": 2,
+              "winner_name": "NIP",
+              "seconds": 2887
+            },
+            {
+              "position": 3,
+              "winner_name": "NIP",
+              "seconds": 3037
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1423,6 +2078,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "100 Thieves",
+              "seconds": 3746
+            },
+            {
+              "position": 2,
+              "winner_name": "100 Thieves",
+              "seconds": 4037
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1453,6 +2120,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Astralis",
+              "seconds": 3172
+            },
+            {
+              "position": 2,
+              "winner_name": "The MongolZ",
+              "seconds": 2148
+            },
+            {
+              "position": 3,
+              "winner_name": "Astralis",
+              "seconds": 2850
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1483,6 +2167,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FlyQuest",
+              "seconds": 2489
+            },
+            {
+              "position": 2,
+              "winner_name": "Eternal Fire",
+              "seconds": 3395
+            },
+            {
+              "position": 3,
+              "winner_name": "FlyQuest",
+              "seconds": 3329
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1513,6 +2214,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "MIBR",
+              "seconds": 2452
+            },
+            {
+              "position": 2,
+              "winner_name": "MIBR",
+              "seconds": 2856
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1543,6 +2256,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Nemiga",
+              "seconds": 2615
+            },
+            {
+              "position": 2,
+              "winner_name": "THE ONE",
+              "seconds": 2472
+            },
+            {
+              "position": 3,
+              "winner_name": "THE ONE",
+              "seconds": 2462
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1573,6 +2303,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FUT Esports",
+              "seconds": 3049
+            },
+            {
+              "position": 2,
+              "winner_name": "FUT Esports",
+              "seconds": 2478
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1603,6 +2345,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Imperial",
+              "seconds": 2982
+            },
+            {
+              "position": 2,
+              "winner_name": "PVISION",
+              "seconds": 2821
+            },
+            {
+              "position": 3,
+              "winner_name": "PVISION",
+              "seconds": 4027
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1633,6 +2392,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Eternal Fire",
+              "seconds": 1948
+            },
+            {
+              "position": 2,
+              "winner_name": "Eternal Fire",
+              "seconds": 1846
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1663,6 +2434,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "G2",
+              "seconds": 2534
+            },
+            {
+              "position": 2,
+              "winner_name": "G2",
+              "seconds": 3300
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1693,6 +2476,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 1843
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1723,6 +2513,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "The MongolZ",
+              "seconds": 2787
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1753,6 +2550,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NIP",
+              "seconds": 2925
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1783,6 +2587,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Nemiga",
+              "seconds": 3220
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1813,6 +2624,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FlyQuest",
+              "seconds": 4581
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1843,6 +2661,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Astralis",
+              "seconds": 3302
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1873,6 +2698,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "MIBR",
+              "seconds": 4360
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1903,6 +2735,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FUT Esports",
+              "seconds": 2794
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1933,6 +2772,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "THE ONE",
+              "seconds": 3196
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1963,6 +2809,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Liquid",
+              "seconds": 4826
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -1993,6 +2846,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "G2",
+              "seconds": 3004
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2023,6 +2883,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Nemiga",
+              "seconds": 1457
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2053,6 +2920,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "100 Thieves",
+              "seconds": 3235
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2083,6 +2957,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NAVI",
+              "seconds": 3202
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2113,6 +2994,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "G2",
+              "seconds": 2826
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2143,6 +3031,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "THE ONE",
+              "seconds": 3082
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2173,6 +3068,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NIP",
+              "seconds": 2513
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2203,6 +3105,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Astralis",
+              "seconds": 2971
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2233,6 +3142,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "The MongolZ",
+              "seconds": 3083
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2263,6 +3179,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 2",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FUT Esports",
+              "seconds": 3164
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2293,6 +3216,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "100 Thieves",
+              "seconds": 2418
+            },
+            {
+              "position": 2,
+              "winner_name": "M80",
+              "seconds": 3099
+            },
+            {
+              "position": 3,
+              "winner_name": "100 Thieves",
+              "seconds": 2193
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2323,6 +3263,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Imperial",
+              "seconds": 3461
+            },
+            {
+              "position": 2,
+              "winner_name": "Wildcard",
+              "seconds": 2880
+            },
+            {
+              "position": 3,
+              "winner_name": "Imperial",
+              "seconds": 2648
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2353,6 +3310,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 5",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Lynn Vision",
+              "seconds": 2908
+            },
+            {
+              "position": 2,
+              "winner_name": "Lynn Vision",
+              "seconds": 2775
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2383,6 +3352,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Wildcard",
+              "seconds": 2624
+            },
+            {
+              "position": 2,
+              "winner_name": "Chinggis Warriors",
+              "seconds": 2942
+            },
+            {
+              "position": 3,
+              "winner_name": "Wildcard",
+              "seconds": 4323
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2413,6 +3399,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Liquid",
+              "seconds": 2618
+            },
+            {
+              "position": 2,
+              "winner_name": "Liquid",
+              "seconds": 4391
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2443,6 +3441,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "9z",
+              "seconds": 2463
+            },
+            {
+              "position": 2,
+              "winner_name": "100 Thieves",
+              "seconds": 2419
+            },
+            {
+              "position": 3,
+              "winner_name": "100 Thieves",
+              "seconds": 2379
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2473,6 +3488,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "PVISION",
+              "seconds": 2760
+            },
+            {
+              "position": 2,
+              "winner_name": "PVISION",
+              "seconds": 3131
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2503,6 +3530,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "M80",
+              "seconds": 2775
+            },
+            {
+              "position": 2,
+              "winner_name": "Eternal Fire",
+              "seconds": 1781
+            },
+            {
+              "position": 3,
+              "winner_name": "Eternal Fire",
+              "seconds": 2112
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2533,6 +3577,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 4",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "HEROIC",
+              "seconds": 2170
+            },
+            {
+              "position": 2,
+              "winner_name": "FaZe",
+              "seconds": 2967
+            },
+            {
+              "position": 3,
+              "winner_name": "HEROIC",
+              "seconds": 2082
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2563,6 +3624,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NIP",
+              "seconds": 1830
+            },
+            {
+              "position": 2,
+              "winner_name": "NIP",
+              "seconds": 2504
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2593,6 +3666,23 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Chinggis Warriors",
+              "seconds": 2842
+            },
+            {
+              "position": 2,
+              "winner_name": "GOSH",
+              "seconds": 2347
+            },
+            {
+              "position": 3,
+              "winner_name": "Chinggis Warriors",
+              "seconds": 3204
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2623,6 +3713,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FlyQuest",
+              "seconds": 3290
+            },
+            {
+              "position": 2,
+              "winner_name": "FlyQuest",
+              "seconds": 2941
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2653,6 +3755,18 @@
           "series_format": "bo3",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "9z",
+              "seconds": 1930
+            },
+            {
+              "position": 2,
+              "winner_name": "9z",
+              "seconds": 2519
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2683,6 +3797,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "PVISION",
+              "seconds": 3659
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2713,6 +3834,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Lynn Vision",
+              "seconds": 2785
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2743,6 +3871,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Eternal Fire",
+              "seconds": 2415
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2773,6 +3908,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 3",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "M80",
+              "seconds": 3322
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2803,6 +3945,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FaZe",
+              "seconds": 1913
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2833,6 +3982,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Liquid",
+              "seconds": 2600
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2863,6 +4019,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FlyQuest",
+              "seconds": 3109
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2893,6 +4056,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Eternal Fire",
+              "seconds": 2721
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2923,6 +4093,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "Imperial",
+              "seconds": 3509
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2953,6 +4130,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "M80",
+              "seconds": 3076
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -2983,6 +4167,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "HEROIC",
+              "seconds": 1797
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -3013,6 +4204,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 2",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "NIP",
+              "seconds": 2673
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -3043,6 +4241,13 @@
           "series_format": "bo1",
           "stage_name": "Stage 1",
           "round_name": "Round 1",
+          "game_results": [
+            {
+              "position": 1,
+              "winner_name": "FlyQuest",
+              "seconds": 2657
+            }
+          ],
           "forfeit": false,
           "maps": [],
           "lineups": {},
@@ -3086,6 +4291,28 @@
                 "series_format": "bo5",
                 "stage_name": "Playoffs",
                 "round_name": "Grand final",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FURIA",
+                    "seconds": 2389
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FURIA",
+                    "seconds": 2269
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "NAVI",
+                    "seconds": 2873
+                  },
+                  {
+                    "position": 4,
+                    "winner_name": "FURIA",
+                    "seconds": 2208
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3124,6 +4351,23 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "3rd place decider",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "THE ONE",
+                    "seconds": 2743
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "G2",
+                    "seconds": 2428
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "G2",
+                    "seconds": 3327
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3162,6 +4406,18 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "Semifinal 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FURIA",
+                    "seconds": 2708
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FURIA",
+                    "seconds": 3250
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3192,6 +4448,18 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "Semifinal 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 3134
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 2236
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3230,6 +4498,23 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "Quarterfinal 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Spirit",
+                    "seconds": 3156
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FURIA",
+                    "seconds": 4334
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "FURIA",
+                    "seconds": 2699
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3260,6 +4545,18 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "Quarterfinal 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "THE ONE",
+                    "seconds": 4074
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "THE ONE",
+                    "seconds": 2908
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3290,6 +4587,18 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "Quarterfinal 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 3000
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 3322
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3320,6 +4629,18 @@
                 "series_format": "bo3",
                 "stage_name": "Playoffs",
                 "round_name": "Quarterfinal 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "G2",
+                    "seconds": 2812
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "G2",
+                    "seconds": 3102
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3358,6 +4679,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "MOUZ",
+                    "seconds": 2720
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Spirit",
+                    "seconds": 1895
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Spirit",
+                    "seconds": 2960
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3388,6 +4726,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 2687
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 2991
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3418,6 +4768,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Legacy",
+                    "seconds": 2258
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NIP",
+                    "seconds": 2811
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "NIP",
+                    "seconds": 4932
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3448,6 +4815,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "G2",
+                    "seconds": 3924
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "G2",
+                    "seconds": 3462
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3478,6 +4857,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Aurora",
+                    "seconds": 3527
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Falcons",
+                    "seconds": 4448
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Aurora",
+                    "seconds": 3269
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3508,6 +4904,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 2997
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 3317
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3538,6 +4946,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "MOUZ",
+                    "seconds": 2318
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "THE ONE",
+                    "seconds": 2325
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "THE ONE",
+                    "seconds": 3234
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3568,6 +4993,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Legacy",
+                    "seconds": 2383
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Legacy",
+                    "seconds": 3602
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3598,6 +5035,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Vitality",
+                    "seconds": 2335
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Vitality",
+                    "seconds": 2238
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3628,6 +5077,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FURIA",
+                    "seconds": 1933
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FURIA",
+                    "seconds": 2507
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3658,6 +5119,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Aurora",
+                    "seconds": 3296
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Aurora",
+                    "seconds": 2835
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3688,6 +5161,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2834
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Spirit",
+                    "seconds": 2206
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2964
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3718,6 +5208,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Astralis",
+                    "seconds": 1981
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "BB Team",
+                    "seconds": 1926
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "BB Team",
+                    "seconds": 2923
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3748,6 +5255,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NIP",
+                    "seconds": 2754
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NIP",
+                    "seconds": 2539
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3778,6 +5297,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Vitality",
+                    "seconds": 3242
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 3327
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Vitality",
+                    "seconds": 3640
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3808,6 +5344,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Legacy",
+                    "seconds": 3510
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "G2",
+                    "seconds": 3840
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "G2",
+                    "seconds": 2626
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3838,6 +5391,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "MOUZ",
+                    "seconds": 2952
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Nemiga",
+                    "seconds": 1888
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "MOUZ",
+                    "seconds": 2765
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3868,6 +5438,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NIP",
+                    "seconds": 2975
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Aurora",
+                    "seconds": 2996
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "NIP",
+                    "seconds": 2384
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3898,6 +5485,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 2995
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FURIA",
+                    "seconds": 3116
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "FURIA",
+                    "seconds": 1885
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3928,6 +5532,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Vitality",
+                    "seconds": 3748
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Vitality",
+                    "seconds": 4008
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3958,6 +5574,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "THE ONE",
+                    "seconds": 3151
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "THE ONE",
+                    "seconds": 4343
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -3988,6 +5616,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Legacy",
+                    "seconds": 2872
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "BB Team",
+                    "seconds": 2621
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Legacy",
+                    "seconds": 3229
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4018,6 +5663,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2154
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2278
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4048,6 +5705,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "MOUZ",
+                    "seconds": 2917
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "100 Thieves",
+                    "seconds": 2377
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "MOUZ",
+                    "seconds": 2457
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4078,6 +5752,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Spirit",
+                    "seconds": 2715
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Spirit",
+                    "seconds": 3723
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4108,6 +5794,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FURIA",
+                    "seconds": 3015
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FURIA",
+                    "seconds": 3356
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4138,6 +5836,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "THE ONE",
+                    "seconds": 5491
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "THE ONE",
+                    "seconds": 3219
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4168,6 +5878,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Vitality",
+                    "seconds": 2219
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "G2",
+                    "seconds": 2711
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "G2",
+                    "seconds": 3469
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4198,6 +5925,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 3759
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 1839
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4228,6 +5967,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Spirit",
+                    "seconds": 2029
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Spirit",
+                    "seconds": 3197
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4258,6 +6009,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2508
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2818
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4288,6 +6051,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Falcons",
+                    "seconds": 2289
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "100 Thieves",
+                    "seconds": 3395
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Falcons",
+                    "seconds": 2490
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4318,6 +6098,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 3",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "BB Team",
+                    "seconds": 2891
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Nemiga",
+                    "seconds": 2521
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Nemiga",
+                    "seconds": 2569
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4356,6 +6153,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "The MongolZ",
+                    "seconds": 2423
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NAVI",
+                    "seconds": 4786
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "NAVI",
+                    "seconds": 3137
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4386,6 +6200,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "100 Thieves",
+                    "seconds": 2319
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FlyQuest",
+                    "seconds": 2987
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "100 Thieves",
+                    "seconds": 1420
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4416,6 +6247,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Nemiga",
+                    "seconds": 2440
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Nemiga",
+                    "seconds": 3361
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4446,6 +6289,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 2158
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NIP",
+                    "seconds": 2887
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "NIP",
+                    "seconds": 3037
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4476,6 +6336,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "100 Thieves",
+                    "seconds": 3746
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "100 Thieves",
+                    "seconds": 4037
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4506,6 +6378,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Astralis",
+                    "seconds": 3172
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "The MongolZ",
+                    "seconds": 2148
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Astralis",
+                    "seconds": 2850
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4536,6 +6425,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FlyQuest",
+                    "seconds": 2489
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 3395
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "FlyQuest",
+                    "seconds": 3329
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4566,6 +6472,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "MIBR",
+                    "seconds": 2452
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "MIBR",
+                    "seconds": 2856
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4596,6 +6514,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Nemiga",
+                    "seconds": 2615
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "THE ONE",
+                    "seconds": 2472
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "THE ONE",
+                    "seconds": 2462
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4626,6 +6561,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FUT Esports",
+                    "seconds": 3049
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2478
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4656,6 +6603,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Imperial",
+                    "seconds": 2982
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "PVISION",
+                    "seconds": 2821
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "PVISION",
+                    "seconds": 4027
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4686,6 +6650,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 1948
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 1846
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4716,6 +6692,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "G2",
+                    "seconds": 2534
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "G2",
+                    "seconds": 3300
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4746,6 +6734,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 1843
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4776,6 +6771,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "The MongolZ",
+                    "seconds": 2787
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4806,6 +6808,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NIP",
+                    "seconds": 2925
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4836,6 +6845,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Nemiga",
+                    "seconds": 3220
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4866,6 +6882,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FlyQuest",
+                    "seconds": 4581
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4896,6 +6919,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Astralis",
+                    "seconds": 3302
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4926,6 +6956,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "MIBR",
+                    "seconds": 4360
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4956,6 +6993,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FUT Esports",
+                    "seconds": 2794
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -4986,6 +7030,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "THE ONE",
+                    "seconds": 3196
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5016,6 +7067,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Liquid",
+                    "seconds": 4826
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5046,6 +7104,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "G2",
+                    "seconds": 3004
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5076,6 +7141,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Nemiga",
+                    "seconds": 1457
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5106,6 +7178,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "100 Thieves",
+                    "seconds": 3235
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5136,6 +7215,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NAVI",
+                    "seconds": 3202
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5166,6 +7252,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "G2",
+                    "seconds": 2826
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5196,6 +7289,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "THE ONE",
+                    "seconds": 3082
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5226,6 +7326,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NIP",
+                    "seconds": 2513
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5256,6 +7363,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Astralis",
+                    "seconds": 2971
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5286,6 +7400,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "The MongolZ",
+                    "seconds": 3083
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5316,6 +7437,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 2",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FUT Esports",
+                    "seconds": 3164
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5354,6 +7482,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "100 Thieves",
+                    "seconds": 2418
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "M80",
+                    "seconds": 3099
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "100 Thieves",
+                    "seconds": 2193
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5384,6 +7529,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Imperial",
+                    "seconds": 3461
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Wildcard",
+                    "seconds": 2880
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Imperial",
+                    "seconds": 2648
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5414,6 +7576,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 5",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Lynn Vision",
+                    "seconds": 2908
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Lynn Vision",
+                    "seconds": 2775
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5444,6 +7618,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Wildcard",
+                    "seconds": 2624
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Chinggis Warriors",
+                    "seconds": 2942
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Wildcard",
+                    "seconds": 4323
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5474,6 +7665,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Liquid",
+                    "seconds": 2618
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Liquid",
+                    "seconds": 4391
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5504,6 +7707,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "9z",
+                    "seconds": 2463
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "100 Thieves",
+                    "seconds": 2419
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "100 Thieves",
+                    "seconds": 2379
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5534,6 +7754,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "PVISION",
+                    "seconds": 2760
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "PVISION",
+                    "seconds": 3131
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5564,6 +7796,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "M80",
+                    "seconds": 2775
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 1781
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 2112
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5594,6 +7843,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 4",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "HEROIC",
+                    "seconds": 2170
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FaZe",
+                    "seconds": 2967
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "HEROIC",
+                    "seconds": 2082
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5624,6 +7890,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NIP",
+                    "seconds": 1830
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "NIP",
+                    "seconds": 2504
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5654,6 +7932,23 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Chinggis Warriors",
+                    "seconds": 2842
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "GOSH",
+                    "seconds": 2347
+                  },
+                  {
+                    "position": 3,
+                    "winner_name": "Chinggis Warriors",
+                    "seconds": 3204
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5684,6 +7979,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FlyQuest",
+                    "seconds": 3290
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "FlyQuest",
+                    "seconds": 2941
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5714,6 +8021,18 @@
                 "series_format": "bo3",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "9z",
+                    "seconds": 1930
+                  },
+                  {
+                    "position": 2,
+                    "winner_name": "9z",
+                    "seconds": 2519
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5744,6 +8063,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "PVISION",
+                    "seconds": 3659
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5774,6 +8100,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Lynn Vision",
+                    "seconds": 2785
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5804,6 +8137,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 2415
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5834,6 +8174,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 3",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "M80",
+                    "seconds": 3322
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5864,6 +8211,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FaZe",
+                    "seconds": 1913
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5894,6 +8248,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Liquid",
+                    "seconds": 2600
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5924,6 +8285,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FlyQuest",
+                    "seconds": 3109
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5954,6 +8322,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Eternal Fire",
+                    "seconds": 2721
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -5984,6 +8359,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "Imperial",
+                    "seconds": 3509
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -6014,6 +8396,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "M80",
+                    "seconds": 3076
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -6044,6 +8433,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "HEROIC",
+                    "seconds": 1797
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -6074,6 +8470,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 2",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "NIP",
+                    "seconds": 2673
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -6104,6 +8507,13 @@
                 "series_format": "bo1",
                 "stage_name": "Stage 1",
                 "round_name": "Round 1",
+                "game_results": [
+                  {
+                    "position": 1,
+                    "winner_name": "FlyQuest",
+                    "seconds": 2657
+                  }
+                ],
                 "forfeit": false,
                 "maps": [],
                 "lineups": {},
@@ -6189,6 +8599,28 @@
       "series_format": "bo5",
       "stage_name": "Playoffs",
       "round_name": "Grand final",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FURIA",
+          "seconds": 2389
+        },
+        {
+          "position": 2,
+          "winner_name": "FURIA",
+          "seconds": 2269
+        },
+        {
+          "position": 3,
+          "winner_name": "NAVI",
+          "seconds": 2873
+        },
+        {
+          "position": 4,
+          "winner_name": "FURIA",
+          "seconds": 2208
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6219,6 +8651,23 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "3rd place decider",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 2743
+        },
+        {
+          "position": 2,
+          "winner_name": "G2",
+          "seconds": 2428
+        },
+        {
+          "position": 3,
+          "winner_name": "G2",
+          "seconds": 3327
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6249,6 +8698,18 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "Semifinal 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FURIA",
+          "seconds": 2708
+        },
+        {
+          "position": 2,
+          "winner_name": "FURIA",
+          "seconds": 3250
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6279,6 +8740,18 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "Semifinal 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 3134
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 2236
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6309,6 +8782,23 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "Quarterfinal 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Spirit",
+          "seconds": 3156
+        },
+        {
+          "position": 2,
+          "winner_name": "FURIA",
+          "seconds": 4334
+        },
+        {
+          "position": 3,
+          "winner_name": "FURIA",
+          "seconds": 2699
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6339,6 +8829,18 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "Quarterfinal 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 4074
+        },
+        {
+          "position": 2,
+          "winner_name": "THE ONE",
+          "seconds": 2908
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6369,6 +8871,18 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "Quarterfinal 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 3000
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 3322
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6399,6 +8913,18 @@
       "series_format": "bo3",
       "stage_name": "Playoffs",
       "round_name": "Quarterfinal 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "G2",
+          "seconds": 2812
+        },
+        {
+          "position": 2,
+          "winner_name": "G2",
+          "seconds": 3102
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6429,6 +8955,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "MOUZ",
+          "seconds": 2720
+        },
+        {
+          "position": 2,
+          "winner_name": "Spirit",
+          "seconds": 1895
+        },
+        {
+          "position": 3,
+          "winner_name": "Spirit",
+          "seconds": 2960
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6459,6 +9002,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 2687
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 2991
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6489,6 +9044,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Legacy",
+          "seconds": 2258
+        },
+        {
+          "position": 2,
+          "winner_name": "NIP",
+          "seconds": 2811
+        },
+        {
+          "position": 3,
+          "winner_name": "NIP",
+          "seconds": 4932
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6519,6 +9091,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "G2",
+          "seconds": 3924
+        },
+        {
+          "position": 2,
+          "winner_name": "G2",
+          "seconds": 3462
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6549,6 +9133,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Aurora",
+          "seconds": 3527
+        },
+        {
+          "position": 2,
+          "winner_name": "Falcons",
+          "seconds": 4448
+        },
+        {
+          "position": 3,
+          "winner_name": "Aurora",
+          "seconds": 3269
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6579,6 +9180,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 2997
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 3317
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6609,6 +9222,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "MOUZ",
+          "seconds": 2318
+        },
+        {
+          "position": 2,
+          "winner_name": "THE ONE",
+          "seconds": 2325
+        },
+        {
+          "position": 3,
+          "winner_name": "THE ONE",
+          "seconds": 3234
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6639,6 +9269,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Legacy",
+          "seconds": 2383
+        },
+        {
+          "position": 2,
+          "winner_name": "Legacy",
+          "seconds": 3602
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6669,6 +9311,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Vitality",
+          "seconds": 2335
+        },
+        {
+          "position": 2,
+          "winner_name": "Vitality",
+          "seconds": 2238
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6699,6 +9353,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FURIA",
+          "seconds": 1933
+        },
+        {
+          "position": 2,
+          "winner_name": "FURIA",
+          "seconds": 2507
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6729,6 +9395,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Aurora",
+          "seconds": 3296
+        },
+        {
+          "position": 2,
+          "winner_name": "Aurora",
+          "seconds": 2835
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6759,6 +9437,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 2834
+        },
+        {
+          "position": 2,
+          "winner_name": "Spirit",
+          "seconds": 2206
+        },
+        {
+          "position": 3,
+          "winner_name": "FUT Esports",
+          "seconds": 2964
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6789,6 +9484,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Astralis",
+          "seconds": 1981
+        },
+        {
+          "position": 2,
+          "winner_name": "BB Team",
+          "seconds": 1926
+        },
+        {
+          "position": 3,
+          "winner_name": "BB Team",
+          "seconds": 2923
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6819,6 +9531,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2754
+        },
+        {
+          "position": 2,
+          "winner_name": "NIP",
+          "seconds": 2539
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6849,6 +9573,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Vitality",
+          "seconds": 3242
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 3327
+        },
+        {
+          "position": 3,
+          "winner_name": "Vitality",
+          "seconds": 3640
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6879,6 +9620,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Legacy",
+          "seconds": 3510
+        },
+        {
+          "position": 2,
+          "winner_name": "G2",
+          "seconds": 3840
+        },
+        {
+          "position": 3,
+          "winner_name": "G2",
+          "seconds": 2626
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6909,6 +9667,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "MOUZ",
+          "seconds": 2952
+        },
+        {
+          "position": 2,
+          "winner_name": "Nemiga",
+          "seconds": 1888
+        },
+        {
+          "position": 3,
+          "winner_name": "MOUZ",
+          "seconds": 2765
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6939,6 +9714,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2975
+        },
+        {
+          "position": 2,
+          "winner_name": "Aurora",
+          "seconds": 2996
+        },
+        {
+          "position": 3,
+          "winner_name": "NIP",
+          "seconds": 2384
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6969,6 +9761,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 2995
+        },
+        {
+          "position": 2,
+          "winner_name": "FURIA",
+          "seconds": 3116
+        },
+        {
+          "position": 3,
+          "winner_name": "FURIA",
+          "seconds": 1885
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -6999,6 +9808,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Vitality",
+          "seconds": 3748
+        },
+        {
+          "position": 2,
+          "winner_name": "Vitality",
+          "seconds": 4008
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7029,6 +9850,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 3151
+        },
+        {
+          "position": 2,
+          "winner_name": "THE ONE",
+          "seconds": 4343
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7059,6 +9892,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Legacy",
+          "seconds": 2872
+        },
+        {
+          "position": 2,
+          "winner_name": "BB Team",
+          "seconds": 2621
+        },
+        {
+          "position": 3,
+          "winner_name": "Legacy",
+          "seconds": 3229
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7089,6 +9939,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 2154
+        },
+        {
+          "position": 2,
+          "winner_name": "FUT Esports",
+          "seconds": 2278
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7119,6 +9981,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "MOUZ",
+          "seconds": 2917
+        },
+        {
+          "position": 2,
+          "winner_name": "100 Thieves",
+          "seconds": 2377
+        },
+        {
+          "position": 3,
+          "winner_name": "MOUZ",
+          "seconds": 2457
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7149,6 +10028,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Spirit",
+          "seconds": 2715
+        },
+        {
+          "position": 2,
+          "winner_name": "Spirit",
+          "seconds": 3723
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7179,6 +10070,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FURIA",
+          "seconds": 3015
+        },
+        {
+          "position": 2,
+          "winner_name": "FURIA",
+          "seconds": 3356
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7209,6 +10112,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 5491
+        },
+        {
+          "position": 2,
+          "winner_name": "THE ONE",
+          "seconds": 3219
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7239,6 +10154,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Vitality",
+          "seconds": 2219
+        },
+        {
+          "position": 2,
+          "winner_name": "G2",
+          "seconds": 2711
+        },
+        {
+          "position": 3,
+          "winner_name": "G2",
+          "seconds": 3469
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7269,6 +10201,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 3759
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 1839
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7299,6 +10243,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Spirit",
+          "seconds": 2029
+        },
+        {
+          "position": 2,
+          "winner_name": "Spirit",
+          "seconds": 3197
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7329,6 +10285,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 2508
+        },
+        {
+          "position": 2,
+          "winner_name": "FUT Esports",
+          "seconds": 2818
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7359,6 +10327,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Falcons",
+          "seconds": 2289
+        },
+        {
+          "position": 2,
+          "winner_name": "100 Thieves",
+          "seconds": 3395
+        },
+        {
+          "position": 3,
+          "winner_name": "Falcons",
+          "seconds": 2490
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7389,6 +10374,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 3",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "BB Team",
+          "seconds": 2891
+        },
+        {
+          "position": 2,
+          "winner_name": "Nemiga",
+          "seconds": 2521
+        },
+        {
+          "position": 3,
+          "winner_name": "Nemiga",
+          "seconds": 2569
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7419,6 +10421,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "The MongolZ",
+          "seconds": 2423
+        },
+        {
+          "position": 2,
+          "winner_name": "NAVI",
+          "seconds": 4786
+        },
+        {
+          "position": 3,
+          "winner_name": "NAVI",
+          "seconds": 3137
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7449,6 +10468,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "100 Thieves",
+          "seconds": 2319
+        },
+        {
+          "position": 2,
+          "winner_name": "FlyQuest",
+          "seconds": 2987
+        },
+        {
+          "position": 3,
+          "winner_name": "100 Thieves",
+          "seconds": 1420
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7479,6 +10515,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Nemiga",
+          "seconds": 2440
+        },
+        {
+          "position": 2,
+          "winner_name": "Nemiga",
+          "seconds": 3361
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7509,6 +10557,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 2158
+        },
+        {
+          "position": 2,
+          "winner_name": "NIP",
+          "seconds": 2887
+        },
+        {
+          "position": 3,
+          "winner_name": "NIP",
+          "seconds": 3037
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7539,6 +10604,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "100 Thieves",
+          "seconds": 3746
+        },
+        {
+          "position": 2,
+          "winner_name": "100 Thieves",
+          "seconds": 4037
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7569,6 +10646,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Astralis",
+          "seconds": 3172
+        },
+        {
+          "position": 2,
+          "winner_name": "The MongolZ",
+          "seconds": 2148
+        },
+        {
+          "position": 3,
+          "winner_name": "Astralis",
+          "seconds": 2850
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7599,6 +10693,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 2489
+        },
+        {
+          "position": 2,
+          "winner_name": "Eternal Fire",
+          "seconds": 3395
+        },
+        {
+          "position": 3,
+          "winner_name": "FlyQuest",
+          "seconds": 3329
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7629,6 +10740,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "MIBR",
+          "seconds": 2452
+        },
+        {
+          "position": 2,
+          "winner_name": "MIBR",
+          "seconds": 2856
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7659,6 +10782,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Nemiga",
+          "seconds": 2615
+        },
+        {
+          "position": 2,
+          "winner_name": "THE ONE",
+          "seconds": 2472
+        },
+        {
+          "position": 3,
+          "winner_name": "THE ONE",
+          "seconds": 2462
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7689,6 +10829,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 3049
+        },
+        {
+          "position": 2,
+          "winner_name": "FUT Esports",
+          "seconds": 2478
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7719,6 +10871,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Imperial",
+          "seconds": 2982
+        },
+        {
+          "position": 2,
+          "winner_name": "PVISION",
+          "seconds": 2821
+        },
+        {
+          "position": 3,
+          "winner_name": "PVISION",
+          "seconds": 4027
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7749,6 +10918,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Eternal Fire",
+          "seconds": 1948
+        },
+        {
+          "position": 2,
+          "winner_name": "Eternal Fire",
+          "seconds": 1846
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7779,6 +10960,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "G2",
+          "seconds": 2534
+        },
+        {
+          "position": 2,
+          "winner_name": "G2",
+          "seconds": 3300
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7809,6 +11002,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 1843
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7839,6 +11039,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "The MongolZ",
+          "seconds": 2787
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7869,6 +11076,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2925
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7899,6 +11113,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Nemiga",
+          "seconds": 3220
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7929,6 +11150,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 4581
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7959,6 +11187,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Astralis",
+          "seconds": 3302
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -7989,6 +11224,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "MIBR",
+          "seconds": 4360
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8019,6 +11261,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 2794
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8049,6 +11298,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 3196
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8079,6 +11335,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Liquid",
+          "seconds": 4826
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8109,6 +11372,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "G2",
+          "seconds": 3004
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8139,6 +11409,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Nemiga",
+          "seconds": 1457
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8169,6 +11446,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "100 Thieves",
+          "seconds": 3235
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8199,6 +11483,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NAVI",
+          "seconds": 3202
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8229,6 +11520,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "G2",
+          "seconds": 2826
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8259,6 +11557,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "THE ONE",
+          "seconds": 3082
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8289,6 +11594,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2513
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8319,6 +11631,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Astralis",
+          "seconds": 2971
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8349,6 +11668,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "The MongolZ",
+          "seconds": 3083
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8379,6 +11705,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 2",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FUT Esports",
+          "seconds": 3164
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8409,6 +11742,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "100 Thieves",
+          "seconds": 2418
+        },
+        {
+          "position": 2,
+          "winner_name": "M80",
+          "seconds": 3099
+        },
+        {
+          "position": 3,
+          "winner_name": "100 Thieves",
+          "seconds": 2193
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8439,6 +11789,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Imperial",
+          "seconds": 3461
+        },
+        {
+          "position": 2,
+          "winner_name": "Wildcard",
+          "seconds": 2880
+        },
+        {
+          "position": 3,
+          "winner_name": "Imperial",
+          "seconds": 2648
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8469,6 +11836,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 5",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Lynn Vision",
+          "seconds": 2908
+        },
+        {
+          "position": 2,
+          "winner_name": "Lynn Vision",
+          "seconds": 2775
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8499,6 +11878,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Wildcard",
+          "seconds": 2624
+        },
+        {
+          "position": 2,
+          "winner_name": "Chinggis Warriors",
+          "seconds": 2942
+        },
+        {
+          "position": 3,
+          "winner_name": "Wildcard",
+          "seconds": 4323
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8529,6 +11925,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Liquid",
+          "seconds": 2618
+        },
+        {
+          "position": 2,
+          "winner_name": "Liquid",
+          "seconds": 4391
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8559,6 +11967,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "9z",
+          "seconds": 2463
+        },
+        {
+          "position": 2,
+          "winner_name": "100 Thieves",
+          "seconds": 2419
+        },
+        {
+          "position": 3,
+          "winner_name": "100 Thieves",
+          "seconds": 2379
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8589,6 +12014,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "PVISION",
+          "seconds": 2760
+        },
+        {
+          "position": 2,
+          "winner_name": "PVISION",
+          "seconds": 3131
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8619,6 +12056,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "M80",
+          "seconds": 2775
+        },
+        {
+          "position": 2,
+          "winner_name": "Eternal Fire",
+          "seconds": 1781
+        },
+        {
+          "position": 3,
+          "winner_name": "Eternal Fire",
+          "seconds": 2112
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8649,6 +12103,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 4",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "HEROIC",
+          "seconds": 2170
+        },
+        {
+          "position": 2,
+          "winner_name": "FaZe",
+          "seconds": 2967
+        },
+        {
+          "position": 3,
+          "winner_name": "HEROIC",
+          "seconds": 2082
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8679,6 +12150,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 1830
+        },
+        {
+          "position": 2,
+          "winner_name": "NIP",
+          "seconds": 2504
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8709,6 +12192,23 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Chinggis Warriors",
+          "seconds": 2842
+        },
+        {
+          "position": 2,
+          "winner_name": "GOSH",
+          "seconds": 2347
+        },
+        {
+          "position": 3,
+          "winner_name": "Chinggis Warriors",
+          "seconds": 3204
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8739,6 +12239,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 3290
+        },
+        {
+          "position": 2,
+          "winner_name": "FlyQuest",
+          "seconds": 2941
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8769,6 +12281,18 @@
       "series_format": "bo3",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "9z",
+          "seconds": 1930
+        },
+        {
+          "position": 2,
+          "winner_name": "9z",
+          "seconds": 2519
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8799,6 +12323,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "PVISION",
+          "seconds": 3659
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8829,6 +12360,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Lynn Vision",
+          "seconds": 2785
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8859,6 +12397,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Eternal Fire",
+          "seconds": 2415
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8889,6 +12434,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 3",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "M80",
+          "seconds": 3322
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8919,6 +12471,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FaZe",
+          "seconds": 1913
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8949,6 +12508,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Liquid",
+          "seconds": 2600
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -8979,6 +12545,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 3109
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9009,6 +12582,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Eternal Fire",
+          "seconds": 2721
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9039,6 +12619,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "Imperial",
+          "seconds": 3509
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9069,6 +12656,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "M80",
+          "seconds": 3076
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9099,6 +12693,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "HEROIC",
+          "seconds": 1797
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9129,6 +12730,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 2",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "NIP",
+          "seconds": 2673
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9159,6 +12767,13 @@
       "series_format": "bo1",
       "stage_name": "Stage 1",
       "round_name": "Round 1",
+      "game_results": [
+        {
+          "position": 1,
+          "winner_name": "FlyQuest",
+          "seconds": 2657
+        }
+      ],
       "forfeit": false,
       "maps": [],
       "lineups": {},
@@ -9170,7 +12785,7 @@
     "source": "Valve Regional Standings",
     "source_url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/standings_global_2026_12_07.md",
     "as_of": "2026-12-07",
-    "checked_at_utc": "2026-12-26T06:01:54Z",
+    "checked_at_utc": "2026-12-26T15:57:40Z",
     "scope": "global",
     "status": "official_snapshot",
     "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
@@ -9536,6 +13151,1274 @@
       }
     ]
   },
+  "team_directory": {
+    "checked_at_utc": "2026-12-26T15:36:53Z",
+    "teams": [
+      {
+        "id": 139565,
+        "name": "PVISION",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139565/250px_parivision_allmode.png",
+        "players": []
+      },
+      {
+        "id": 139564,
+        "name": "BB Team",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139564/671px_bet_boom_team_2024_allmode.png",
+        "players": []
+      },
+      {
+        "id": 139563,
+        "name": "THE ONE",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139563/456px_the_one_lightmode.png",
+        "players": []
+      },
+      {
+        "id": 139562,
+        "name": "GOSH",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139562/825px_gosh_allmode.png",
+        "players": []
+      },
+      {
+        "id": 138988,
+        "name": "DENDELE CS",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/138988/454px_dendele_cs_allmode.png",
+        "players": [
+          {
+            "id": 31864,
+            "name": "Gafolo",
+            "image_url": null
+          },
+          {
+            "id": 33530,
+            "name": "koala",
+            "image_url": null
+          },
+          {
+            "id": 36393,
+            "name": "maxxkor",
+            "image_url": null
+          },
+          {
+            "id": 40610,
+            "name": "rdnzao",
+            "image_url": null
+          },
+          {
+            "id": 44070,
+            "name": "doc",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 136955,
+        "name": "FUT Esports",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/136955/fut_esportslogo_square.png",
+        "players": [
+          {
+            "id": 25096,
+            "name": "SunPayus",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25096/sunpayus.png"
+          },
+          {
+            "id": 28291,
+            "name": "xfl0ud",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/28291/xfl0ud_9_ine.png"
+          },
+          {
+            "id": 33609,
+            "name": "lauNX",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/33609/lau_nx_nexus_gaming_2021.png"
+          },
+          {
+            "id": 41186,
+            "name": "Dem0N",
+            "image_url": null
+          },
+          {
+            "id": 41860,
+            "name": "Krabeni",
+            "image_url": null
+          },
+          {
+            "id": 50853,
+            "name": "dziugss",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 135273,
+        "name": "Wildcard",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/135273/188px_wildcard_2024_lightmode.png",
+        "players": [
+          {
+            "id": 23118,
+            "name": "mhL",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23118/mh_l_1.png"
+          },
+          {
+            "id": 25059,
+            "name": "nEMANHA",
+            "image_url": null
+          },
+          {
+            "id": 25202,
+            "name": "cxzi",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25202/600px_triumph_cxzi.png"
+          },
+          {
+            "id": 25316,
+            "name": "HexT",
+            "image_url": null
+          },
+          {
+            "id": 25333,
+            "name": "reck",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 134746,
+        "name": "FlyQuest",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/134746/fly_questlogo_square.png",
+        "players": [
+          {
+            "id": 17615,
+            "name": "jks",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17615/600px_jks___epl_s10.png"
+          },
+          {
+            "id": 17793,
+            "name": "aliStair",
+            "image_url": null
+          },
+          {
+            "id": 17806,
+            "name": "INS",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17806/600px_ins___iem_cologne_2021.png"
+          },
+          {
+            "id": 23770,
+            "name": "nettik",
+            "image_url": null
+          },
+          {
+            "id": 23785,
+            "name": "Vexite",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 134264,
+        "name": "Chinggis Warriors",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/134264/222px_cw_allmode.png",
+        "players": [
+          {
+            "id": 26732,
+            "name": "cool4st",
+            "image_url": null
+          },
+          {
+            "id": 29937,
+            "name": "ROUX",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/29937/f_xo_xi_i_hxmw_pw_x_jpsr_ta.png"
+          },
+          {
+            "id": 47247,
+            "name": "efire",
+            "image_url": null
+          },
+          {
+            "id": 62247,
+            "name": "tikuak",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 133719,
+        "name": "PARIVISION",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/133719/250px_parivision_allmode.png",
+        "players": [
+          {
+            "id": 17535,
+            "name": "HObbit",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17535/800px_hobbit_super_nova_malta.png"
+          },
+          {
+            "id": 17799,
+            "name": "Jame",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17799/600px_jame___iem_cologne_2021.png"
+          },
+          {
+            "id": 19214,
+            "name": "FL1T",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/19214/900px_fl1_t_dream_hack_open_anaheim_2020.png"
+          },
+          {
+            "id": 44335,
+            "name": "xiELO",
+            "image_url": null
+          },
+          {
+            "id": 51155,
+            "name": "zweih",
+            "image_url": null
+          },
+          {
+            "id": 58997,
+            "name": "slaxejezzz",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 133708,
+        "name": "Legacy",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/133708/593px_legacy_allmode.png",
+        "players": [
+          {
+            "id": 19665,
+            "name": "arT",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/19665/900px_ar_t_dho_anaheim_2020.png"
+          },
+          {
+            "id": 23685,
+            "name": "latto",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23685/900px_latto_clutch_season_2.png"
+          },
+          {
+            "id": 24105,
+            "name": "dumau",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24105/600px_dumau_cbcs_season_1.png"
+          },
+          {
+            "id": 24839,
+            "name": "bobz",
+            "image_url": null
+          },
+          {
+            "id": 25439,
+            "name": "try",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25439/try_liga_pro.png"
+          },
+          {
+            "id": 37982,
+            "name": "HUASOPEEK",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 133458,
+        "name": "BetBoom Team",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/133458/bet_boom_team_2024_allmode.png",
+        "players": [
+          {
+            "id": 18002,
+            "name": "Boombl4",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18002/900px_boombl4_esl_one_cologne_2019.png"
+          },
+          {
+            "id": 23697,
+            "name": "RAiLWAY",
+            "image_url": null
+          },
+          {
+            "id": 23853,
+            "name": "zorte",
+            "image_url": null
+          },
+          {
+            "id": 27887,
+            "name": "Fierce",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/27887/600px_fierce_star_series_season_6.png"
+          },
+          {
+            "id": 29326,
+            "name": "s1ren",
+            "image_url": null
+          },
+          {
+            "id": 30205,
+            "name": "d1Ledez",
+            "image_url": null
+          },
+          {
+            "id": 38432,
+            "name": "Magnojez",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 133435,
+        "name": "M80",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/133435/788px_m80_2023_allmode.png",
+        "players": [
+          {
+            "id": 20766,
+            "name": "Swisher",
+            "image_url": null
+          },
+          {
+            "id": 25137,
+            "name": "slaxz-",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25137/900px_slaxz_at_eslm_spring_2019_finals.png"
+          },
+          {
+            "id": 26372,
+            "name": "lake",
+            "image_url": null
+          },
+          {
+            "id": 28461,
+            "name": "s1n",
+            "image_url": null
+          },
+          {
+            "id": 40711,
+            "name": "JBa",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 131505,
+        "name": "Aurora Gaming",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png",
+        "players": [
+          {
+            "id": 17674,
+            "name": "XANTARES",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17674/600px_xantares_at_dreamhack_open_leipzig_2020.png"
+          },
+          {
+            "id": 17675,
+            "name": "MAJ3R",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17675/900px_maj3_r_at_dreamhack_masters_marseille_2018.png"
+          },
+          {
+            "id": 17720,
+            "name": "woxic",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17720/900px_woxic_epicenter_2019.png"
+          },
+          {
+            "id": 26600,
+            "name": "Jimpphat",
+            "image_url": null
+          },
+          {
+            "id": 27680,
+            "name": "kyxsan",
+            "image_url": null
+          },
+          {
+            "id": 36436,
+            "name": "Wicadia",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 130569,
+        "name": "HOTU",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/130569/148px_hotu_2022_lightmode.png",
+        "players": [
+          {
+            "id": 18287,
+            "name": "n0rb3r7",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18287/900px_n0rb3r7_dhs19.png"
+          },
+          {
+            "id": 28415,
+            "name": "kade0",
+            "image_url": null
+          },
+          {
+            "id": 36829,
+            "name": "mizu",
+            "image_url": null
+          },
+          {
+            "id": 42769,
+            "name": "Dwushka",
+            "image_url": null
+          },
+          {
+            "id": 52195,
+            "name": "frontales",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 130564,
+        "name": "Team Falcons",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/130564/team_falconslogo_square.png",
+        "players": [
+          {
+            "id": 17522,
+            "name": "NiKo",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17522/600px_ni_ko___iem_beijing_2019.png"
+          },
+          {
+            "id": 17524,
+            "name": "karrigan",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17524/600px_karrigan___iem_cologne_2021.png"
+          },
+          {
+            "id": 23037,
+            "name": "TeSeS",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23037/600px_te_se_s___iem_cologne_2021.png"
+          },
+          {
+            "id": 25998,
+            "name": "m0NESY",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25998/enrp_n72zs_bm.png"
+          },
+          {
+            "id": 54512,
+            "name": "Kyousuke",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/54512/600px_kyousuke_2025_team_spirit.png"
+          }
+        ]
+      },
+      {
+        "id": 129413,
+        "name": "Eternal Fire",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/129413/800px_eternal_fire_2023_allmode.png",
+        "players": [
+          {
+            "id": 19256,
+            "name": "MisteM",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/19256/600px_miste_m_atk.png"
+          },
+          {
+            "id": 29414,
+            "name": "regali",
+            "image_url": null
+          },
+          {
+            "id": 36429,
+            "name": "Soulfly",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/36429/6c6w_jp_f_dwjv8_avayo7i_ba.png"
+          },
+          {
+            "id": 37607,
+            "name": "Kvem",
+            "image_url": null
+          },
+          {
+            "id": 41168,
+            "name": "jottAAA",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 129381,
+        "name": "B8",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/129381/b8_lightmode.png",
+        "players": [
+          {
+            "id": 30924,
+            "name": "alex666",
+            "image_url": null
+          },
+          {
+            "id": 38871,
+            "name": "npl",
+            "image_url": null
+          },
+          {
+            "id": 45639,
+            "name": "kensizor",
+            "image_url": null
+          },
+          {
+            "id": 51335,
+            "name": "esenthial",
+            "image_url": null
+          },
+          {
+            "id": 62201,
+            "name": "s1zzi",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 127014,
+        "name": "Sinners",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/127014/467px_sinners_esports_allmode.png",
+        "players": [
+          {
+            "id": 25109,
+            "name": "SHOCK",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25109/shock_sinners.png"
+          },
+          {
+            "id": 25111,
+            "name": "beastik",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25111/beastik_sinners.png"
+          },
+          {
+            "id": 36286,
+            "name": "MoDo",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/36286/mo_do_nexus_gaming_2023.png"
+          },
+          {
+            "id": 48862,
+            "name": "stressarN",
+            "image_url": null
+          },
+          {
+            "id": 49146,
+            "name": "kisserek",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 126944,
+        "name": "1WIN",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/126944/1win_team_2024_allmode.png",
+        "players": [
+          {
+            "id": 18553,
+            "name": "Ax1Le",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18553/900px_ax1le___dh_sevilla_2019.png"
+          },
+          {
+            "id": 23238,
+            "name": "nafany",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23238/900px_nafany_berlin_minor.png"
+          },
+          {
+            "id": 28376,
+            "name": "fame",
+            "image_url": null
+          },
+          {
+            "id": 29413,
+            "name": "BELCHONOKK",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 126709,
+        "name": "9z",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/126709/9z_team_2024_lightmode.png",
+        "players": [
+          {
+            "id": 21430,
+            "name": "meyern",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/21430/900px_meyern_dh_open_anaheim_2020.png"
+          },
+          {
+            "id": 28854,
+            "name": "max",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/28854/600px_max_dh_dallas_19.png"
+          },
+          {
+            "id": 30395,
+            "name": "luchov",
+            "image_url": null
+          },
+          {
+            "id": 34000,
+            "name": "dgt",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/34000/600px_mvg_fran__ssj_removebg_preview.png"
+          },
+          {
+            "id": 34675,
+            "name": "history",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 126452,
+        "name": "100 Thieves",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/126452/8474.png",
+        "players": [
+          {
+            "id": 17507,
+            "name": "device",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17507/900px_device___epl_s10.png"
+          },
+          {
+            "id": 17523,
+            "name": "rain",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17523/600px_rain___iem_cologne_2021.png"
+          },
+          {
+            "id": 31430,
+            "name": "Gizmy",
+            "image_url": null
+          },
+          {
+            "id": 43270,
+            "name": "sirah",
+            "image_url": null
+          },
+          {
+            "id": 49941,
+            "name": "poiii",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 126439,
+        "name": "Lynn Vision",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/126439/800px_lynn_vision_gaming_2024_allmode.png",
+        "players": [
+          {
+            "id": 24434,
+            "name": "z4kr",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24434/mitsuha_in_wesg_2019_greater_china.png"
+          },
+          {
+            "id": 24435,
+            "name": "Westmelon",
+            "image_url": null
+          },
+          {
+            "id": 26541,
+            "name": "Starry",
+            "image_url": null
+          },
+          {
+            "id": 47577,
+            "name": "EmiliaQAQ",
+            "image_url": null
+          },
+          {
+            "id": 48423,
+            "name": "C4LLM3SU3",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 126377,
+        "name": "Imperial",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/126377/711px_imperial_esports_2025_allmode.png",
+        "players": [
+          {
+            "id": 17501,
+            "name": "boltz",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17501/boltz.png"
+          },
+          {
+            "id": 17729,
+            "name": "chelo",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17729/chelo_sltv_major.png"
+          },
+          {
+            "id": 19666,
+            "name": "VINI",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/19666/675px_vini_star_ladder_major.png"
+          },
+          {
+            "id": 23618,
+            "name": "skullz",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23618/1565895360.1543.png"
+          },
+          {
+            "id": 31845,
+            "name": "decenty",
+            "image_url": null
+          },
+          {
+            "id": 43954,
+            "name": "saadzin",
+            "image_url": null
+          },
+          {
+            "id": 48407,
+            "name": "noway",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 124530,
+        "name": "FURIA",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/124530/8297.png",
+        "players": [
+          {
+            "id": 17497,
+            "name": "FalleN",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17497/900px_falle_n_dho_anaheim_2020.png"
+          },
+          {
+            "id": 18732,
+            "name": "YEKINDAR",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18732/600px_yekindar___iem_cologne_2021.png"
+          },
+          {
+            "id": 19664,
+            "name": "yuurih",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/19664/yurrih_moche_xl_esports_2019.png"
+          },
+          {
+            "id": 19667,
+            "name": "KSCERATO",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/19667/900px_kscerato___ccf.png"
+          },
+          {
+            "id": 36730,
+            "name": "guerri",
+            "image_url": null
+          },
+          {
+            "id": 55593,
+            "name": "molodoy",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 124523,
+        "name": "Spirit",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png",
+        "players": [
+          {
+            "id": 23237,
+            "name": "sh1ro",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23237/900px_sh1ro_dream_hack_open_sevilla_2019.png"
+          },
+          {
+            "id": 23701,
+            "name": "magixx",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23701/600px_ts_magixx_2021.png"
+          },
+          {
+            "id": 30511,
+            "name": "tN1R",
+            "image_url": null
+          },
+          {
+            "id": 30516,
+            "name": "zont1x",
+            "image_url": null
+          },
+          {
+            "id": 35905,
+            "name": "donk",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 124522,
+        "name": "Nemiga",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/124522/NEMIGA.png",
+        "players": [
+          {
+            "id": 26545,
+            "name": "KaiR0N",
+            "image_url": null
+          },
+          {
+            "id": 30370,
+            "name": "Xant3r",
+            "image_url": null
+          },
+          {
+            "id": 40974,
+            "name": "khaN",
+            "image_url": null
+          },
+          {
+            "id": 46302,
+            "name": "robo",
+            "image_url": null
+          },
+          {
+            "id": 53407,
+            "name": "syph0",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3455,
+        "name": "Vitality",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3455/team_vitalitylogo_square.png",
+        "players": [
+          {
+            "id": 17515,
+            "name": "apEX",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17515/600px_ap_ex___epicenter_2019.png"
+          },
+          {
+            "id": 17663,
+            "name": "ropz",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17663/600px_ropz___iem_cologne_2021.png"
+          },
+          {
+            "id": 18452,
+            "name": "ZywOo",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18452/900px_zyw_oo_esl_one_cologne_2019.png"
+          },
+          {
+            "id": 24714,
+            "name": "mezii",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24714/original.png"
+          },
+          {
+            "id": 24881,
+            "name": "flameZ",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24881/800px_flame_z.png"
+          }
+        ]
+      },
+      {
+        "id": 3272,
+        "name": "TheMongolz",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3272/702px_the_mongol_z_2024_03_allmode.png",
+        "players": [
+          {
+            "id": 25586,
+            "name": "nin9",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25586/p38349.png"
+          },
+          {
+            "id": 29559,
+            "name": "bLitz",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/29559/600px_b_litz_at_antwerp_major_2022_apac_rmr.png"
+          },
+          {
+            "id": 30001,
+            "name": "Techno",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/30001/600px_techno4_k_at_antwerp_major_2022_apac_rmr.png"
+          },
+          {
+            "id": 40347,
+            "name": "910",
+            "image_url": null
+          },
+          {
+            "id": 49960,
+            "name": "cobrazera",
+            "image_url": null
+          },
+          {
+            "id": 66785,
+            "name": "DarkMeister",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3250,
+        "name": "MIBR",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3250/600px_mibr_2018.png",
+        "players": [
+          {
+            "id": 24723,
+            "name": "LNZ",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24723/c4_8v_6i.png"
+          },
+          {
+            "id": 25471,
+            "name": "nqz",
+            "image_url": null
+          },
+          {
+            "id": 35141,
+            "name": "insani",
+            "image_url": null
+          },
+          {
+            "id": 36610,
+            "name": "venomzera",
+            "image_url": null
+          },
+          {
+            "id": 40438,
+            "name": "tomaszin",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/40438/7a301acfe41071dc8ed2f09cc3aafd45caccbce2_full.png"
+          }
+        ]
+      },
+      {
+        "id": 3249,
+        "name": "BIG",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3249/600px_big_2020_lightmode.png",
+        "players": [
+          {
+            "id": 17683,
+            "name": "tabseN",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17683/600px_tabse_n___iem_cologne_2021.png"
+          },
+          {
+            "id": 18189,
+            "name": "faveN",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18189/600px_fave_n_dream_hack_open_leipzig_2020.png"
+          },
+          {
+            "id": 18290,
+            "name": "blameF",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18290/600px_blame_f__1_of_8_.png"
+          },
+          {
+            "id": 25135,
+            "name": "JDC",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25135/jdc.png"
+          },
+          {
+            "id": 47893,
+            "name": "gr1ks",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3246,
+        "name": "Heroic",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3246/680px_heroic_2023_allmode.png",
+        "players": [
+          {
+            "id": 17853,
+            "name": "Brollan",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17853/900px_brollan___iem_katowice_2020.png"
+          },
+          {
+            "id": 30411,
+            "name": "nilo",
+            "image_url": null
+          },
+          {
+            "id": 32942,
+            "name": "susp",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/32942/600px_susp_svenska_elitserien_spring_2022.png"
+          },
+          {
+            "id": 34929,
+            "name": "MartinezSa",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/34929/ezgif_3_aba90ee6cc.png"
+          },
+          {
+            "id": 42367,
+            "name": "Chr1zN",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3240,
+        "name": "MOUZ",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3240/208px_mouz_2021_allmode.png",
+        "players": [
+          {
+            "id": 26391,
+            "name": "torzsi",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/26391/800px_torzsi.png"
+          },
+          {
+            "id": 29789,
+            "name": "Spinx",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/29789/600px_spinx___iem_fall_2021.png"
+          },
+          {
+            "id": 29856,
+            "name": "xertioN",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/29856/mouz_nxt_xertio_n.png"
+          },
+          {
+            "id": 41223,
+            "name": "PR",
+            "image_url": null
+          },
+          {
+            "id": 56048,
+            "name": "xelex",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3228,
+        "name": "Luminosity",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3228/LUMINOSITY.png",
+        "players": [
+          {
+            "id": 23859,
+            "name": "Rainwaker",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/23859/rainwaker_header_e1582223638697.png"
+          },
+          {
+            "id": 26097,
+            "name": "afro",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/26097/p44766.png"
+          },
+          {
+            "id": 31841,
+            "name": "lux",
+            "image_url": null
+          },
+          {
+            "id": 38124,
+            "name": "Yxngstxr",
+            "image_url": null
+          },
+          {
+            "id": 38807,
+            "name": "AZUWU",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3218,
+        "name": "NIP",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
+        "players": [
+          {
+            "id": 17667,
+            "name": "Snappi",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17667/600px_snappi___iem_fall_2021.png"
+          },
+          {
+            "id": 18190,
+            "name": "stavn",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18190/600px_stavn___iem_cologne_2021.png"
+          },
+          {
+            "id": 20483,
+            "name": "sjuush",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/20483/600px_sjuush___iem_cologne_2021.png"
+          },
+          {
+            "id": 25664,
+            "name": "Krimbo",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25664/600px_krimbo_big.png"
+          },
+          {
+            "id": 33545,
+            "name": "Adamb",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/33545/501px_adamb_svenska_elitserien_spring_2022.png"
+          },
+          {
+            "id": 39674,
+            "name": "n0te",
+            "image_url": null
+          },
+          {
+            "id": 49773,
+            "name": "xKacpersky",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3217,
+        "name": "fnatic",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3217/1199px_fnatic_2020_allmode.png",
+        "players": [
+          {
+            "id": 25545,
+            "name": "fear",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25545/u_5eb3cd411344d.png"
+          },
+          {
+            "id": 44662,
+            "name": "Jambo",
+            "image_url": null
+          },
+          {
+            "id": 50003,
+            "name": "jackasmo",
+            "image_url": null
+          },
+          {
+            "id": 51210,
+            "name": "cairne",
+            "image_url": null
+          },
+          {
+            "id": 60153,
+            "name": "mazay",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3216,
+        "name": "Natus Vincere",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
+        "players": [
+          {
+            "id": 17688,
+            "name": "Aleksib",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17688/600px_aleksib_dhm_dallas_2019.png"
+          },
+          {
+            "id": 24656,
+            "name": "b1t",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24656/lw_ktqy_zn.png"
+          },
+          {
+            "id": 25384,
+            "name": "iM",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/25384/im_nexus.png"
+          },
+          {
+            "id": 29289,
+            "name": "w0nderful",
+            "image_url": null
+          },
+          {
+            "id": 44959,
+            "name": "makazze",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3213,
+        "name": "Liquid",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3213/463px_team_liquid_2024_full_lightmode.png",
+        "players": [
+          {
+            "id": 17528,
+            "name": "EliGE",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17528/eli_ge___epl_s10_finals.png"
+          },
+          {
+            "id": 17585,
+            "name": "NAF",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17585/900px_naf_iem_sydney_2019.png"
+          },
+          {
+            "id": 18338,
+            "name": "JT",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/18338/900px_jt_at_dreamhack_open_leipzig_2020.png"
+          },
+          {
+            "id": 21433,
+            "name": "malbsMd",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/21433/900px_malbs_md_epl10.png"
+          },
+          {
+            "id": 51699,
+            "name": "Jorko",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3212,
+        "name": "FaZe",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3212/285px_fa_ze_esports_october_2025_lightmode.png",
+        "players": [
+          {
+            "id": 17531,
+            "name": "Twistzz",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17531/600px_twistzz___iem_cologne_2021.png"
+          },
+          {
+            "id": 20372,
+            "name": "broky",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/20372/600px_broky___iem_cologne_2021.png"
+          },
+          {
+            "id": 20397,
+            "name": "frozen",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/20397/600px_frozen___iem_cologne_2021.png"
+          },
+          {
+            "id": 32623,
+            "name": "Neityu",
+            "image_url": null
+          },
+          {
+            "id": 43707,
+            "name": "Jcobbb",
+            "image_url": null
+          },
+          {
+            "id": 46241,
+            "name": "JBOEN",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3210,
+        "name": "G2",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3210/5995.png",
+        "players": [
+          {
+            "id": 17958,
+            "name": "huNter-",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/17958/900px_hu_nter__epl_s10_finals_odense_2019.png"
+          },
+          {
+            "id": 24880,
+            "name": "NertZ",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24880/pg_fb_tlvw_400x400.png"
+          },
+          {
+            "id": 30515,
+            "name": "r1nkle",
+            "image_url": null
+          },
+          {
+            "id": 30794,
+            "name": "HeavyGod",
+            "image_url": null
+          },
+          {
+            "id": 32951,
+            "name": "MATYS",
+            "image_url": null
+          }
+        ]
+      },
+      {
+        "id": 3209,
+        "name": "Astralis",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/3209/ASTRALIS.png",
+        "players": [
+          {
+            "id": 20513,
+            "name": "HooXi",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/20513/600px_cphf_hoo_xi_2021.png"
+          },
+          {
+            "id": 24493,
+            "name": "phzy",
+            "image_url": "https://cdn-api.pandascore.co/images/player/image/24493/phzy_at_leo_vegas_open.png"
+          },
+          {
+            "id": 28060,
+            "name": "siuhy",
+            "image_url": null
+          },
+          {
+            "id": 31329,
+            "name": "Ryu",
+            "image_url": null
+          },
+          {
+            "id": 48568,
+            "name": "cmtry",
+            "image_url": null
+          }
+        ]
+      }
+    ]
+  },
   "source": "pandascore",
   "model_eligible_since_utc": "2026-11-02T01:34:46Z",
   "source_health": {
@@ -9550,10 +14433,10 @@
       "running": 0,
       "past": 100
     },
-    "excluded_tournaments": 4,
+    "excluded_tournaments": 3,
     "access_error": null,
     "detail_coverage": "fixtures_only",
-    "last_attempt_utc": "2026-12-26T06:00:49Z"
+    "last_attempt_utc": "2026-12-26T15:56:55Z"
   },
   "product_filter": {
     "policy_version": "roman-imperium-floor-v1",

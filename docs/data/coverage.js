@@ -5,6 +5,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2657,
+          "winner_name": "FlyQuest"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1789255",
@@ -36,6 +43,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2673,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816902",
@@ -67,6 +81,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1797,
+          "winner_name": "HEROIC"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816906",
@@ -98,6 +119,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3076,
+          "winner_name": "M80"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816908",
@@ -129,6 +157,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3509,
+          "winner_name": "Imperial"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816907",
@@ -160,6 +195,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2721,
+          "winner_name": "Eternal Fire"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816910",
@@ -191,6 +233,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3109,
+          "winner_name": "FlyQuest"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816909",
@@ -222,6 +271,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2600,
+          "winner_name": "Liquid"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816911",
@@ -253,6 +309,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1913,
+          "winner_name": "FaZe"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816912",
@@ -284,6 +347,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3322,
+          "winner_name": "M80"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816914",
@@ -315,6 +385,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2415,
+          "winner_name": "Eternal Fire"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816913",
@@ -346,6 +423,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2785,
+          "winner_name": "Lynn Vision"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816915",
@@ -377,6 +461,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3659,
+          "winner_name": "PVISION"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816916",
@@ -408,6 +499,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1930,
+          "winner_name": "9z"
+        },
+        {
+          "position": 2,
+          "seconds": 2519,
+          "winner_name": "9z"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816918",
@@ -439,6 +542,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3290,
+          "winner_name": "FlyQuest"
+        },
+        {
+          "position": 2,
+          "seconds": 2941,
+          "winner_name": "FlyQuest"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816917",
@@ -470,6 +585,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2842,
+          "winner_name": "Chinggis Warriors"
+        },
+        {
+          "position": 2,
+          "seconds": 2347,
+          "winner_name": "GOSH"
+        },
+        {
+          "position": 3,
+          "seconds": 3204,
+          "winner_name": "Chinggis Warriors"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816919",
@@ -501,6 +633,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1830,
+          "winner_name": "NIP"
+        },
+        {
+          "position": 2,
+          "seconds": 2504,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816920",
@@ -532,6 +676,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2170,
+          "winner_name": "HEROIC"
+        },
+        {
+          "position": 2,
+          "seconds": 2967,
+          "winner_name": "FaZe"
+        },
+        {
+          "position": 3,
+          "seconds": 2082,
+          "winner_name": "HEROIC"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816921",
@@ -563,6 +724,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2775,
+          "winner_name": "M80"
+        },
+        {
+          "position": 2,
+          "seconds": 1781,
+          "winner_name": "Eternal Fire"
+        },
+        {
+          "position": 3,
+          "seconds": 2112,
+          "winner_name": "Eternal Fire"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816922",
@@ -594,6 +772,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2760,
+          "winner_name": "PVISION"
+        },
+        {
+          "position": 2,
+          "seconds": 3131,
+          "winner_name": "PVISION"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816923",
@@ -625,6 +815,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2463,
+          "winner_name": "9z"
+        },
+        {
+          "position": 2,
+          "seconds": 2419,
+          "winner_name": "100 Thieves"
+        },
+        {
+          "position": 3,
+          "seconds": 2379,
+          "winner_name": "100 Thieves"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816924",
@@ -656,6 +863,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2618,
+          "winner_name": "Liquid"
+        },
+        {
+          "position": 2,
+          "seconds": 4391,
+          "winner_name": "Liquid"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816925",
@@ -687,6 +906,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2624,
+          "winner_name": "Wildcard"
+        },
+        {
+          "position": 2,
+          "seconds": 2942,
+          "winner_name": "Chinggis Warriors"
+        },
+        {
+          "position": 3,
+          "seconds": 4323,
+          "winner_name": "Wildcard"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816926",
@@ -718,6 +954,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2908,
+          "winner_name": "Lynn Vision"
+        },
+        {
+          "position": 2,
+          "seconds": 2775,
+          "winner_name": "Lynn Vision"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816927",
@@ -749,6 +997,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3461,
+          "winner_name": "Imperial"
+        },
+        {
+          "position": 2,
+          "seconds": 2880,
+          "winner_name": "Wildcard"
+        },
+        {
+          "position": 3,
+          "seconds": 2648,
+          "winner_name": "Imperial"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816928",
@@ -780,6 +1045,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2418,
+          "winner_name": "100 Thieves"
+        },
+        {
+          "position": 2,
+          "seconds": 3099,
+          "winner_name": "M80"
+        },
+        {
+          "position": 3,
+          "seconds": 2193,
+          "winner_name": "100 Thieves"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1816929",
@@ -811,6 +1093,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3164,
+          "winner_name": "FUT Esports"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817025",
@@ -842,6 +1131,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3083,
+          "winner_name": "The MongolZ"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817105",
@@ -873,6 +1169,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2971,
+          "winner_name": "Astralis"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817103",
@@ -904,6 +1207,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2513,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817024",
@@ -935,6 +1245,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3082,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817100",
@@ -966,6 +1283,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2826,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817101",
@@ -997,6 +1321,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3202,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817102",
@@ -1028,6 +1359,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3235,
+          "winner_name": "100 Thieves"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817104",
@@ -1059,6 +1397,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1457,
+          "winner_name": "Nemiga"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817107",
@@ -1090,6 +1435,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3004,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817106",
@@ -1121,6 +1473,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 4826,
+          "winner_name": "Liquid"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817109",
@@ -1152,6 +1511,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3196,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817108",
@@ -1183,6 +1549,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2794,
+          "winner_name": "FUT Esports"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817110",
@@ -1214,6 +1587,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 4360,
+          "winner_name": "MIBR"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817111",
@@ -1245,6 +1625,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3302,
+          "winner_name": "Astralis"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817112",
@@ -1276,6 +1663,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 4581,
+          "winner_name": "FlyQuest"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817113",
@@ -1307,6 +1701,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3220,
+          "winner_name": "Nemiga"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817114",
@@ -1338,6 +1739,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2925,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817115",
@@ -1369,6 +1777,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2787,
+          "winner_name": "The MongolZ"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817117",
@@ -1400,6 +1815,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1843,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817116",
@@ -1431,6 +1853,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2534,
+          "winner_name": "G2"
+        },
+        {
+          "position": 2,
+          "seconds": 3300,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817118",
@@ -1462,6 +1896,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1948,
+          "winner_name": "Eternal Fire"
+        },
+        {
+          "position": 2,
+          "seconds": 1846,
+          "winner_name": "Eternal Fire"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817119",
@@ -1493,6 +1939,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2982,
+          "winner_name": "Imperial"
+        },
+        {
+          "position": 2,
+          "seconds": 2821,
+          "winner_name": "PVISION"
+        },
+        {
+          "position": 3,
+          "seconds": 4027,
+          "winner_name": "PVISION"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817121",
@@ -1524,6 +1987,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3049,
+          "winner_name": "FUT Esports"
+        },
+        {
+          "position": 2,
+          "seconds": 2478,
+          "winner_name": "FUT Esports"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817120",
@@ -1555,6 +2030,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2615,
+          "winner_name": "Nemiga"
+        },
+        {
+          "position": 2,
+          "seconds": 2472,
+          "winner_name": "THE ONE"
+        },
+        {
+          "position": 3,
+          "seconds": 2462,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817122",
@@ -1586,6 +2078,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2452,
+          "winner_name": "MIBR"
+        },
+        {
+          "position": 2,
+          "seconds": 2856,
+          "winner_name": "MIBR"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817123",
@@ -1617,6 +2121,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2489,
+          "winner_name": "FlyQuest"
+        },
+        {
+          "position": 2,
+          "seconds": 3395,
+          "winner_name": "Eternal Fire"
+        },
+        {
+          "position": 3,
+          "seconds": 3329,
+          "winner_name": "FlyQuest"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817125",
@@ -1648,6 +2169,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3172,
+          "winner_name": "Astralis"
+        },
+        {
+          "position": 2,
+          "seconds": 2148,
+          "winner_name": "The MongolZ"
+        },
+        {
+          "position": 3,
+          "seconds": 2850,
+          "winner_name": "Astralis"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817124",
@@ -1679,6 +2217,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3746,
+          "winner_name": "100 Thieves"
+        },
+        {
+          "position": 2,
+          "seconds": 4037,
+          "winner_name": "100 Thieves"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817126",
@@ -1710,6 +2260,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2158,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 2887,
+          "winner_name": "NIP"
+        },
+        {
+          "position": 3,
+          "seconds": 3037,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817127",
@@ -1741,6 +2308,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2440,
+          "winner_name": "Nemiga"
+        },
+        {
+          "position": 2,
+          "seconds": 3361,
+          "winner_name": "Nemiga"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817128",
@@ -1772,6 +2351,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2319,
+          "winner_name": "100 Thieves"
+        },
+        {
+          "position": 2,
+          "seconds": 2987,
+          "winner_name": "FlyQuest"
+        },
+        {
+          "position": 3,
+          "seconds": 1420,
+          "winner_name": "100 Thieves"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817130",
@@ -1803,6 +2399,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2423,
+          "winner_name": "The MongolZ"
+        },
+        {
+          "position": 2,
+          "seconds": 4786,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 3,
+          "seconds": 3137,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817129",
@@ -1834,6 +2447,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2891,
+          "winner_name": "BB Team"
+        },
+        {
+          "position": 2,
+          "seconds": 2521,
+          "winner_name": "Nemiga"
+        },
+        {
+          "position": 3,
+          "seconds": 2569,
+          "winner_name": "Nemiga"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817140",
@@ -1865,6 +2495,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2289,
+          "winner_name": "Falcons"
+        },
+        {
+          "position": 2,
+          "seconds": 3395,
+          "winner_name": "100 Thieves"
+        },
+        {
+          "position": 3,
+          "seconds": 2490,
+          "winner_name": "Falcons"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817143",
@@ -1896,6 +2543,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2508,
+          "winner_name": "FUT Esports"
+        },
+        {
+          "position": 2,
+          "seconds": 2818,
+          "winner_name": "FUT Esports"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817137",
@@ -1927,6 +2586,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2029,
+          "winner_name": "Spirit"
+        },
+        {
+          "position": 2,
+          "seconds": 3197,
+          "winner_name": "Spirit"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817141",
@@ -1958,6 +2629,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3759,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 1839,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817142",
@@ -1989,6 +2672,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2219,
+          "winner_name": "Vitality"
+        },
+        {
+          "position": 2,
+          "seconds": 2711,
+          "winner_name": "G2"
+        },
+        {
+          "position": 3,
+          "seconds": 3469,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817136",
@@ -2020,6 +2720,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 5491,
+          "winner_name": "THE ONE"
+        },
+        {
+          "position": 2,
+          "seconds": 3219,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817139",
@@ -2051,6 +2763,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3015,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 2,
+          "seconds": 3356,
+          "winner_name": "FURIA"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817138",
@@ -2082,6 +2806,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2715,
+          "winner_name": "Spirit"
+        },
+        {
+          "position": 2,
+          "seconds": 3723,
+          "winner_name": "Spirit"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817154",
@@ -2113,6 +2849,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2917,
+          "winner_name": "MOUZ"
+        },
+        {
+          "position": 2,
+          "seconds": 2377,
+          "winner_name": "100 Thieves"
+        },
+        {
+          "position": 3,
+          "seconds": 2457,
+          "winner_name": "MOUZ"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817144",
@@ -2144,6 +2897,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2154,
+          "winner_name": "FUT Esports"
+        },
+        {
+          "position": 2,
+          "seconds": 2278,
+          "winner_name": "FUT Esports"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817155",
@@ -2175,6 +2940,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2872,
+          "winner_name": "Legacy"
+        },
+        {
+          "position": 2,
+          "seconds": 2621,
+          "winner_name": "BB Team"
+        },
+        {
+          "position": 3,
+          "seconds": 3229,
+          "winner_name": "Legacy"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817146",
@@ -2206,6 +2988,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3151,
+          "winner_name": "THE ONE"
+        },
+        {
+          "position": 2,
+          "seconds": 4343,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817156",
@@ -2237,6 +3031,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3748,
+          "winner_name": "Vitality"
+        },
+        {
+          "position": 2,
+          "seconds": 4008,
+          "winner_name": "Vitality"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817145",
@@ -2268,6 +3074,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2995,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 3116,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 3,
+          "seconds": 1885,
+          "winner_name": "FURIA"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817150",
@@ -2299,6 +3122,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2975,
+          "winner_name": "NIP"
+        },
+        {
+          "position": 2,
+          "seconds": 2996,
+          "winner_name": "Aurora"
+        },
+        {
+          "position": 3,
+          "seconds": 2384,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817147",
@@ -2330,6 +3170,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2952,
+          "winner_name": "MOUZ"
+        },
+        {
+          "position": 2,
+          "seconds": 1888,
+          "winner_name": "Nemiga"
+        },
+        {
+          "position": 3,
+          "seconds": 2765,
+          "winner_name": "MOUZ"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817162",
@@ -2361,6 +3218,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3510,
+          "winner_name": "Legacy"
+        },
+        {
+          "position": 2,
+          "seconds": 3840,
+          "winner_name": "G2"
+        },
+        {
+          "position": 3,
+          "seconds": 2626,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817159",
@@ -2392,6 +3266,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3242,
+          "winner_name": "Vitality"
+        },
+        {
+          "position": 2,
+          "seconds": 3327,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 3,
+          "seconds": 3640,
+          "winner_name": "Vitality"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817160",
@@ -2423,6 +3314,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2754,
+          "winner_name": "NIP"
+        },
+        {
+          "position": 2,
+          "seconds": 2539,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817161",
@@ -2454,6 +3357,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1981,
+          "winner_name": "Astralis"
+        },
+        {
+          "position": 2,
+          "seconds": 1926,
+          "winner_name": "BB Team"
+        },
+        {
+          "position": 3,
+          "seconds": 2923,
+          "winner_name": "BB Team"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817163",
@@ -2485,6 +3405,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2834,
+          "winner_name": "FUT Esports"
+        },
+        {
+          "position": 2,
+          "seconds": 2206,
+          "winner_name": "Spirit"
+        },
+        {
+          "position": 3,
+          "seconds": 2964,
+          "winner_name": "FUT Esports"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817157",
@@ -2516,6 +3453,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3296,
+          "winner_name": "Aurora"
+        },
+        {
+          "position": 2,
+          "seconds": 2835,
+          "winner_name": "Aurora"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817164",
@@ -2547,6 +3496,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 1933,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 2,
+          "seconds": 2507,
+          "winner_name": "FURIA"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817158",
@@ -2578,6 +3539,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2335,
+          "winner_name": "Vitality"
+        },
+        {
+          "position": 2,
+          "seconds": 2238,
+          "winner_name": "Vitality"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817167",
@@ -2609,6 +3582,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2383,
+          "winner_name": "Legacy"
+        },
+        {
+          "position": 2,
+          "seconds": 3602,
+          "winner_name": "Legacy"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817168",
@@ -2640,6 +3625,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2318,
+          "winner_name": "MOUZ"
+        },
+        {
+          "position": 2,
+          "seconds": 2325,
+          "winner_name": "THE ONE"
+        },
+        {
+          "position": 3,
+          "seconds": 3234,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817170",
@@ -2671,6 +3673,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2997,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 3317,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817166",
@@ -2702,6 +3716,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3527,
+          "winner_name": "Aurora"
+        },
+        {
+          "position": 2,
+          "seconds": 4448,
+          "winner_name": "Falcons"
+        },
+        {
+          "position": 3,
+          "seconds": 3269,
+          "winner_name": "Aurora"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817169",
@@ -2733,6 +3764,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3924,
+          "winner_name": "G2"
+        },
+        {
+          "position": 2,
+          "seconds": 3462,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817165",
@@ -2764,6 +3807,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2258,
+          "winner_name": "Legacy"
+        },
+        {
+          "position": 2,
+          "seconds": 2811,
+          "winner_name": "NIP"
+        },
+        {
+          "position": 3,
+          "seconds": 4932,
+          "winner_name": "NIP"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817171",
@@ -2795,6 +3855,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2687,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 2991,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817172",
@@ -2826,6 +3898,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2720,
+          "winner_name": "MOUZ"
+        },
+        {
+          "position": 2,
+          "seconds": 1895,
+          "winner_name": "Spirit"
+        },
+        {
+          "position": 3,
+          "seconds": 2960,
+          "winner_name": "Spirit"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817173",
@@ -2857,6 +3946,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2812,
+          "winner_name": "G2"
+        },
+        {
+          "position": 2,
+          "seconds": 3102,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817176",
@@ -2888,6 +3989,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3000,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 3322,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817177",
@@ -2919,6 +4032,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 4074,
+          "winner_name": "THE ONE"
+        },
+        {
+          "position": 2,
+          "seconds": 2908,
+          "winner_name": "THE ONE"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817175",
@@ -2950,6 +4075,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3156,
+          "winner_name": "Spirit"
+        },
+        {
+          "position": 2,
+          "seconds": 4334,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 3,
+          "seconds": 2699,
+          "winner_name": "FURIA"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817174",
@@ -2981,6 +4123,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 3134,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 2,
+          "seconds": 2236,
+          "winner_name": "NAVI"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817179",
@@ -3012,6 +4166,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2708,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 2,
+          "seconds": 3250,
+          "winner_name": "FURIA"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817178",
@@ -3043,6 +4209,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2743,
+          "winner_name": "THE ONE"
+        },
+        {
+          "position": 2,
+          "seconds": 2428,
+          "winner_name": "G2"
+        },
+        {
+          "position": 3,
+          "seconds": 3327,
+          "winner_name": "G2"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817180",
@@ -3074,6 +4257,28 @@ window.__STRIKESIGNAL_COVERAGE__ = {
       "event_id": "pandascore:series:11176",
       "event_name": "PGL Major Singapore 2026",
       "forfeit": false,
+      "game_results": [
+        {
+          "position": 1,
+          "seconds": 2389,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 2,
+          "seconds": 2269,
+          "winner_name": "FURIA"
+        },
+        {
+          "position": 3,
+          "seconds": 2873,
+          "winner_name": "NAVI"
+        },
+        {
+          "position": 4,
+          "seconds": 2208,
+          "winner_name": "FURIA"
+        }
+      ],
       "lineups": {},
       "maps": [],
       "match_id": "pandascore:1817185",
@@ -6596,6 +7801,28 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2389,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2269,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2873,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 4,
+                    "seconds": 2208,
+                    "winner_name": "FURIA"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817185",
@@ -6634,6 +7861,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2743,
+                    "winner_name": "THE ONE"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2428,
+                    "winner_name": "G2"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3327,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817180",
@@ -6672,6 +7916,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2708,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3250,
+                    "winner_name": "FURIA"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817178",
@@ -6702,6 +7958,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3134,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2236,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817179",
@@ -6740,6 +8008,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3156,
+                    "winner_name": "Spirit"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4334,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2699,
+                    "winner_name": "FURIA"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817174",
@@ -6770,6 +8055,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 4074,
+                    "winner_name": "THE ONE"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2908,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817175",
@@ -6800,6 +8097,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3000,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3322,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817177",
@@ -6830,6 +8139,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2812,
+                    "winner_name": "G2"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3102,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817176",
@@ -6868,6 +8189,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2720,
+                    "winner_name": "MOUZ"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 1895,
+                    "winner_name": "Spirit"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2960,
+                    "winner_name": "Spirit"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817173",
@@ -6898,6 +8236,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2687,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2991,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817172",
@@ -6928,6 +8278,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2258,
+                    "winner_name": "Legacy"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2811,
+                    "winner_name": "NIP"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 4932,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817171",
@@ -6958,6 +8325,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3924,
+                    "winner_name": "G2"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3462,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817165",
@@ -6988,6 +8367,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3527,
+                    "winner_name": "Aurora"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4448,
+                    "winner_name": "Falcons"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3269,
+                    "winner_name": "Aurora"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817169",
@@ -7018,6 +8414,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2997,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3317,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817166",
@@ -7048,6 +8456,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2318,
+                    "winner_name": "MOUZ"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2325,
+                    "winner_name": "THE ONE"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3234,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817170",
@@ -7078,6 +8503,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2383,
+                    "winner_name": "Legacy"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3602,
+                    "winner_name": "Legacy"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817168",
@@ -7108,6 +8545,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2335,
+                    "winner_name": "Vitality"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2238,
+                    "winner_name": "Vitality"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817167",
@@ -7138,6 +8587,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1933,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2507,
+                    "winner_name": "FURIA"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817158",
@@ -7168,6 +8629,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3296,
+                    "winner_name": "Aurora"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2835,
+                    "winner_name": "Aurora"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817164",
@@ -7198,6 +8671,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2834,
+                    "winner_name": "FUT Esports"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2206,
+                    "winner_name": "Spirit"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2964,
+                    "winner_name": "FUT Esports"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817157",
@@ -7228,6 +8718,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1981,
+                    "winner_name": "Astralis"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 1926,
+                    "winner_name": "BB Team"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2923,
+                    "winner_name": "BB Team"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817163",
@@ -7258,6 +8765,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2754,
+                    "winner_name": "NIP"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2539,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817161",
@@ -7288,6 +8807,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3242,
+                    "winner_name": "Vitality"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3327,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3640,
+                    "winner_name": "Vitality"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817160",
@@ -7318,6 +8854,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3510,
+                    "winner_name": "Legacy"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3840,
+                    "winner_name": "G2"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2626,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817159",
@@ -7348,6 +8901,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2952,
+                    "winner_name": "MOUZ"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 1888,
+                    "winner_name": "Nemiga"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2765,
+                    "winner_name": "MOUZ"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817162",
@@ -7378,6 +8948,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2975,
+                    "winner_name": "NIP"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2996,
+                    "winner_name": "Aurora"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2384,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817147",
@@ -7408,6 +8995,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2995,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3116,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 1885,
+                    "winner_name": "FURIA"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817150",
@@ -7438,6 +9042,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3748,
+                    "winner_name": "Vitality"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4008,
+                    "winner_name": "Vitality"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817145",
@@ -7468,6 +9084,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3151,
+                    "winner_name": "THE ONE"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4343,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817156",
@@ -7498,6 +9126,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2872,
+                    "winner_name": "Legacy"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2621,
+                    "winner_name": "BB Team"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3229,
+                    "winner_name": "Legacy"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817146",
@@ -7528,6 +9173,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2154,
+                    "winner_name": "FUT Esports"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2278,
+                    "winner_name": "FUT Esports"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817155",
@@ -7558,6 +9215,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2917,
+                    "winner_name": "MOUZ"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2377,
+                    "winner_name": "100 Thieves"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2457,
+                    "winner_name": "MOUZ"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817144",
@@ -7588,6 +9262,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2715,
+                    "winner_name": "Spirit"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3723,
+                    "winner_name": "Spirit"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817154",
@@ -7618,6 +9304,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3015,
+                    "winner_name": "FURIA"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3356,
+                    "winner_name": "FURIA"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817138",
@@ -7648,6 +9346,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 5491,
+                    "winner_name": "THE ONE"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3219,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817139",
@@ -7678,6 +9388,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2219,
+                    "winner_name": "Vitality"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2711,
+                    "winner_name": "G2"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3469,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817136",
@@ -7708,6 +9435,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3759,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 1839,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817142",
@@ -7738,6 +9477,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2029,
+                    "winner_name": "Spirit"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3197,
+                    "winner_name": "Spirit"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817141",
@@ -7768,6 +9519,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2508,
+                    "winner_name": "FUT Esports"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2818,
+                    "winner_name": "FUT Esports"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817137",
@@ -7798,6 +9561,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2289,
+                    "winner_name": "Falcons"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3395,
+                    "winner_name": "100 Thieves"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2490,
+                    "winner_name": "Falcons"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817143",
@@ -7828,6 +9608,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2891,
+                    "winner_name": "BB Team"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2521,
+                    "winner_name": "Nemiga"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2569,
+                    "winner_name": "Nemiga"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817140",
@@ -7866,6 +9663,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2423,
+                    "winner_name": "The MongolZ"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4786,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3137,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817129",
@@ -7896,6 +9710,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2319,
+                    "winner_name": "100 Thieves"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2987,
+                    "winner_name": "FlyQuest"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 1420,
+                    "winner_name": "100 Thieves"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817130",
@@ -7926,6 +9757,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2440,
+                    "winner_name": "Nemiga"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3361,
+                    "winner_name": "Nemiga"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817128",
@@ -7956,6 +9799,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2158,
+                    "winner_name": "NAVI"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2887,
+                    "winner_name": "NIP"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3037,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817127",
@@ -7986,6 +9846,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3746,
+                    "winner_name": "100 Thieves"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4037,
+                    "winner_name": "100 Thieves"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817126",
@@ -8016,6 +9888,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3172,
+                    "winner_name": "Astralis"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2148,
+                    "winner_name": "The MongolZ"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2850,
+                    "winner_name": "Astralis"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817124",
@@ -8046,6 +9935,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2489,
+                    "winner_name": "FlyQuest"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3395,
+                    "winner_name": "Eternal Fire"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3329,
+                    "winner_name": "FlyQuest"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817125",
@@ -8076,6 +9982,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2452,
+                    "winner_name": "MIBR"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2856,
+                    "winner_name": "MIBR"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817123",
@@ -8106,6 +10024,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2615,
+                    "winner_name": "Nemiga"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2472,
+                    "winner_name": "THE ONE"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2462,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817122",
@@ -8136,6 +10071,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3049,
+                    "winner_name": "FUT Esports"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2478,
+                    "winner_name": "FUT Esports"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817120",
@@ -8166,6 +10113,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2982,
+                    "winner_name": "Imperial"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2821,
+                    "winner_name": "PVISION"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 4027,
+                    "winner_name": "PVISION"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817121",
@@ -8196,6 +10160,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1948,
+                    "winner_name": "Eternal Fire"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 1846,
+                    "winner_name": "Eternal Fire"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817119",
@@ -8226,6 +10202,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2534,
+                    "winner_name": "G2"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3300,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817118",
@@ -8256,6 +10244,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1843,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817116",
@@ -8286,6 +10281,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2787,
+                    "winner_name": "The MongolZ"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817117",
@@ -8316,6 +10318,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2925,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817115",
@@ -8346,6 +10355,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3220,
+                    "winner_name": "Nemiga"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817114",
@@ -8376,6 +10392,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 4581,
+                    "winner_name": "FlyQuest"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817113",
@@ -8406,6 +10429,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3302,
+                    "winner_name": "Astralis"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817112",
@@ -8436,6 +10466,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 4360,
+                    "winner_name": "MIBR"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817111",
@@ -8466,6 +10503,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2794,
+                    "winner_name": "FUT Esports"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817110",
@@ -8496,6 +10540,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3196,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817108",
@@ -8526,6 +10577,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 4826,
+                    "winner_name": "Liquid"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817109",
@@ -8556,6 +10614,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3004,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817106",
@@ -8586,6 +10651,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1457,
+                    "winner_name": "Nemiga"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817107",
@@ -8616,6 +10688,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3235,
+                    "winner_name": "100 Thieves"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817104",
@@ -8646,6 +10725,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3202,
+                    "winner_name": "NAVI"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817102",
@@ -8676,6 +10762,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2826,
+                    "winner_name": "G2"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817101",
@@ -8706,6 +10799,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3082,
+                    "winner_name": "THE ONE"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817100",
@@ -8736,6 +10836,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2513,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817024",
@@ -8766,6 +10873,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2971,
+                    "winner_name": "Astralis"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817103",
@@ -8796,6 +10910,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3083,
+                    "winner_name": "The MongolZ"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817105",
@@ -8826,6 +10947,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3164,
+                    "winner_name": "FUT Esports"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1817025",
@@ -8864,6 +10992,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2418,
+                    "winner_name": "100 Thieves"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3099,
+                    "winner_name": "M80"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2193,
+                    "winner_name": "100 Thieves"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816929",
@@ -8894,6 +11039,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3461,
+                    "winner_name": "Imperial"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2880,
+                    "winner_name": "Wildcard"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2648,
+                    "winner_name": "Imperial"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816928",
@@ -8924,6 +11086,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2908,
+                    "winner_name": "Lynn Vision"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2775,
+                    "winner_name": "Lynn Vision"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816927",
@@ -8954,6 +11128,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2624,
+                    "winner_name": "Wildcard"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2942,
+                    "winner_name": "Chinggis Warriors"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 4323,
+                    "winner_name": "Wildcard"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816926",
@@ -8984,6 +11175,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2618,
+                    "winner_name": "Liquid"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 4391,
+                    "winner_name": "Liquid"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816925",
@@ -9014,6 +11217,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2463,
+                    "winner_name": "9z"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2419,
+                    "winner_name": "100 Thieves"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2379,
+                    "winner_name": "100 Thieves"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816924",
@@ -9044,6 +11264,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2760,
+                    "winner_name": "PVISION"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 3131,
+                    "winner_name": "PVISION"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816923",
@@ -9074,6 +11306,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2775,
+                    "winner_name": "M80"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 1781,
+                    "winner_name": "Eternal Fire"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2112,
+                    "winner_name": "Eternal Fire"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816922",
@@ -9104,6 +11353,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2170,
+                    "winner_name": "HEROIC"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2967,
+                    "winner_name": "FaZe"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 2082,
+                    "winner_name": "HEROIC"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816921",
@@ -9134,6 +11400,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1830,
+                    "winner_name": "NIP"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2504,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816920",
@@ -9164,6 +11442,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2842,
+                    "winner_name": "Chinggis Warriors"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2347,
+                    "winner_name": "GOSH"
+                  },
+                  {
+                    "position": 3,
+                    "seconds": 3204,
+                    "winner_name": "Chinggis Warriors"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816919",
@@ -9194,6 +11489,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3290,
+                    "winner_name": "FlyQuest"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2941,
+                    "winner_name": "FlyQuest"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816917",
@@ -9224,6 +11531,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1930,
+                    "winner_name": "9z"
+                  },
+                  {
+                    "position": 2,
+                    "seconds": 2519,
+                    "winner_name": "9z"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816918",
@@ -9254,6 +11573,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3659,
+                    "winner_name": "PVISION"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816916",
@@ -9284,6 +11610,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2785,
+                    "winner_name": "Lynn Vision"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816915",
@@ -9314,6 +11647,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2415,
+                    "winner_name": "Eternal Fire"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816913",
@@ -9344,6 +11684,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3322,
+                    "winner_name": "M80"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816914",
@@ -9374,6 +11721,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1913,
+                    "winner_name": "FaZe"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816912",
@@ -9404,6 +11758,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2600,
+                    "winner_name": "Liquid"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816911",
@@ -9434,6 +11795,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3109,
+                    "winner_name": "FlyQuest"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816909",
@@ -9464,6 +11832,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2721,
+                    "winner_name": "Eternal Fire"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816910",
@@ -9494,6 +11869,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3509,
+                    "winner_name": "Imperial"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816907",
@@ -9524,6 +11906,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 3076,
+                    "winner_name": "M80"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816908",
@@ -9554,6 +11943,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 1797,
+                    "winner_name": "HEROIC"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816906",
@@ -9584,6 +11980,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2673,
+                    "winner_name": "NIP"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1816902",
@@ -9614,6 +12017,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
                 "event_id": "pandascore:series:11176",
                 "event_name": "PGL Major Singapore 2026",
                 "forfeit": false,
+                "game_results": [
+                  {
+                    "position": 1,
+                    "seconds": 2657,
+                    "winner_name": "FlyQuest"
+                  }
+                ],
                 "lineups": {},
                 "maps": [],
                 "match_id": "pandascore:1789255",
@@ -9857,6 +12267,28 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2389,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 2,
+              "seconds": 2269,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 3,
+              "seconds": 2873,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 4,
+              "seconds": 2208,
+              "winner_name": "FURIA"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817185",
@@ -9887,6 +12319,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2743,
+              "winner_name": "THE ONE"
+            },
+            {
+              "position": 2,
+              "seconds": 2428,
+              "winner_name": "G2"
+            },
+            {
+              "position": 3,
+              "seconds": 3327,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817180",
@@ -9917,6 +12366,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2708,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 2,
+              "seconds": 3250,
+              "winner_name": "FURIA"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817178",
@@ -9947,6 +12408,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3134,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 2236,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817179",
@@ -9977,6 +12450,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3156,
+              "winner_name": "Spirit"
+            },
+            {
+              "position": 2,
+              "seconds": 4334,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 3,
+              "seconds": 2699,
+              "winner_name": "FURIA"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817174",
@@ -10007,6 +12497,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 4074,
+              "winner_name": "THE ONE"
+            },
+            {
+              "position": 2,
+              "seconds": 2908,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817175",
@@ -10037,6 +12539,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3000,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 3322,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817177",
@@ -10067,6 +12581,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2812,
+              "winner_name": "G2"
+            },
+            {
+              "position": 2,
+              "seconds": 3102,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817176",
@@ -10097,6 +12623,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2720,
+              "winner_name": "MOUZ"
+            },
+            {
+              "position": 2,
+              "seconds": 1895,
+              "winner_name": "Spirit"
+            },
+            {
+              "position": 3,
+              "seconds": 2960,
+              "winner_name": "Spirit"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817173",
@@ -10127,6 +12670,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2687,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 2991,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817172",
@@ -10157,6 +12712,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2258,
+              "winner_name": "Legacy"
+            },
+            {
+              "position": 2,
+              "seconds": 2811,
+              "winner_name": "NIP"
+            },
+            {
+              "position": 3,
+              "seconds": 4932,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817171",
@@ -10187,6 +12759,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3924,
+              "winner_name": "G2"
+            },
+            {
+              "position": 2,
+              "seconds": 3462,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817165",
@@ -10217,6 +12801,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3527,
+              "winner_name": "Aurora"
+            },
+            {
+              "position": 2,
+              "seconds": 4448,
+              "winner_name": "Falcons"
+            },
+            {
+              "position": 3,
+              "seconds": 3269,
+              "winner_name": "Aurora"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817169",
@@ -10247,6 +12848,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2997,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 3317,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817166",
@@ -10277,6 +12890,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2318,
+              "winner_name": "MOUZ"
+            },
+            {
+              "position": 2,
+              "seconds": 2325,
+              "winner_name": "THE ONE"
+            },
+            {
+              "position": 3,
+              "seconds": 3234,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817170",
@@ -10307,6 +12937,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2383,
+              "winner_name": "Legacy"
+            },
+            {
+              "position": 2,
+              "seconds": 3602,
+              "winner_name": "Legacy"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817168",
@@ -10337,6 +12979,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2335,
+              "winner_name": "Vitality"
+            },
+            {
+              "position": 2,
+              "seconds": 2238,
+              "winner_name": "Vitality"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817167",
@@ -10367,6 +13021,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1933,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 2,
+              "seconds": 2507,
+              "winner_name": "FURIA"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817158",
@@ -10397,6 +13063,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3296,
+              "winner_name": "Aurora"
+            },
+            {
+              "position": 2,
+              "seconds": 2835,
+              "winner_name": "Aurora"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817164",
@@ -10427,6 +13105,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2834,
+              "winner_name": "FUT Esports"
+            },
+            {
+              "position": 2,
+              "seconds": 2206,
+              "winner_name": "Spirit"
+            },
+            {
+              "position": 3,
+              "seconds": 2964,
+              "winner_name": "FUT Esports"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817157",
@@ -10457,6 +13152,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1981,
+              "winner_name": "Astralis"
+            },
+            {
+              "position": 2,
+              "seconds": 1926,
+              "winner_name": "BB Team"
+            },
+            {
+              "position": 3,
+              "seconds": 2923,
+              "winner_name": "BB Team"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817163",
@@ -10487,6 +13199,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2754,
+              "winner_name": "NIP"
+            },
+            {
+              "position": 2,
+              "seconds": 2539,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817161",
@@ -10517,6 +13241,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3242,
+              "winner_name": "Vitality"
+            },
+            {
+              "position": 2,
+              "seconds": 3327,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 3,
+              "seconds": 3640,
+              "winner_name": "Vitality"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817160",
@@ -10547,6 +13288,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3510,
+              "winner_name": "Legacy"
+            },
+            {
+              "position": 2,
+              "seconds": 3840,
+              "winner_name": "G2"
+            },
+            {
+              "position": 3,
+              "seconds": 2626,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817159",
@@ -10577,6 +13335,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2952,
+              "winner_name": "MOUZ"
+            },
+            {
+              "position": 2,
+              "seconds": 1888,
+              "winner_name": "Nemiga"
+            },
+            {
+              "position": 3,
+              "seconds": 2765,
+              "winner_name": "MOUZ"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817162",
@@ -10607,6 +13382,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2975,
+              "winner_name": "NIP"
+            },
+            {
+              "position": 2,
+              "seconds": 2996,
+              "winner_name": "Aurora"
+            },
+            {
+              "position": 3,
+              "seconds": 2384,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817147",
@@ -10637,6 +13429,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2995,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 3116,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 3,
+              "seconds": 1885,
+              "winner_name": "FURIA"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817150",
@@ -10667,6 +13476,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3748,
+              "winner_name": "Vitality"
+            },
+            {
+              "position": 2,
+              "seconds": 4008,
+              "winner_name": "Vitality"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817145",
@@ -10697,6 +13518,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3151,
+              "winner_name": "THE ONE"
+            },
+            {
+              "position": 2,
+              "seconds": 4343,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817156",
@@ -10727,6 +13560,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2872,
+              "winner_name": "Legacy"
+            },
+            {
+              "position": 2,
+              "seconds": 2621,
+              "winner_name": "BB Team"
+            },
+            {
+              "position": 3,
+              "seconds": 3229,
+              "winner_name": "Legacy"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817146",
@@ -10757,6 +13607,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2154,
+              "winner_name": "FUT Esports"
+            },
+            {
+              "position": 2,
+              "seconds": 2278,
+              "winner_name": "FUT Esports"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817155",
@@ -10787,6 +13649,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2917,
+              "winner_name": "MOUZ"
+            },
+            {
+              "position": 2,
+              "seconds": 2377,
+              "winner_name": "100 Thieves"
+            },
+            {
+              "position": 3,
+              "seconds": 2457,
+              "winner_name": "MOUZ"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817144",
@@ -10817,6 +13696,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2715,
+              "winner_name": "Spirit"
+            },
+            {
+              "position": 2,
+              "seconds": 3723,
+              "winner_name": "Spirit"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817154",
@@ -10847,6 +13738,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3015,
+              "winner_name": "FURIA"
+            },
+            {
+              "position": 2,
+              "seconds": 3356,
+              "winner_name": "FURIA"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817138",
@@ -10877,6 +13780,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 5491,
+              "winner_name": "THE ONE"
+            },
+            {
+              "position": 2,
+              "seconds": 3219,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817139",
@@ -10907,6 +13822,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2219,
+              "winner_name": "Vitality"
+            },
+            {
+              "position": 2,
+              "seconds": 2711,
+              "winner_name": "G2"
+            },
+            {
+              "position": 3,
+              "seconds": 3469,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817136",
@@ -10937,6 +13869,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3759,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 1839,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817142",
@@ -10967,6 +13911,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2029,
+              "winner_name": "Spirit"
+            },
+            {
+              "position": 2,
+              "seconds": 3197,
+              "winner_name": "Spirit"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817141",
@@ -10997,6 +13953,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2508,
+              "winner_name": "FUT Esports"
+            },
+            {
+              "position": 2,
+              "seconds": 2818,
+              "winner_name": "FUT Esports"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817137",
@@ -11027,6 +13995,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2289,
+              "winner_name": "Falcons"
+            },
+            {
+              "position": 2,
+              "seconds": 3395,
+              "winner_name": "100 Thieves"
+            },
+            {
+              "position": 3,
+              "seconds": 2490,
+              "winner_name": "Falcons"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817143",
@@ -11057,6 +14042,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2891,
+              "winner_name": "BB Team"
+            },
+            {
+              "position": 2,
+              "seconds": 2521,
+              "winner_name": "Nemiga"
+            },
+            {
+              "position": 3,
+              "seconds": 2569,
+              "winner_name": "Nemiga"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817140",
@@ -11087,6 +14089,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2423,
+              "winner_name": "The MongolZ"
+            },
+            {
+              "position": 2,
+              "seconds": 4786,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 3,
+              "seconds": 3137,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817129",
@@ -11117,6 +14136,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2319,
+              "winner_name": "100 Thieves"
+            },
+            {
+              "position": 2,
+              "seconds": 2987,
+              "winner_name": "FlyQuest"
+            },
+            {
+              "position": 3,
+              "seconds": 1420,
+              "winner_name": "100 Thieves"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817130",
@@ -11147,6 +14183,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2440,
+              "winner_name": "Nemiga"
+            },
+            {
+              "position": 2,
+              "seconds": 3361,
+              "winner_name": "Nemiga"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817128",
@@ -11177,6 +14225,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2158,
+              "winner_name": "NAVI"
+            },
+            {
+              "position": 2,
+              "seconds": 2887,
+              "winner_name": "NIP"
+            },
+            {
+              "position": 3,
+              "seconds": 3037,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817127",
@@ -11207,6 +14272,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3746,
+              "winner_name": "100 Thieves"
+            },
+            {
+              "position": 2,
+              "seconds": 4037,
+              "winner_name": "100 Thieves"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817126",
@@ -11237,6 +14314,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3172,
+              "winner_name": "Astralis"
+            },
+            {
+              "position": 2,
+              "seconds": 2148,
+              "winner_name": "The MongolZ"
+            },
+            {
+              "position": 3,
+              "seconds": 2850,
+              "winner_name": "Astralis"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817124",
@@ -11267,6 +14361,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2489,
+              "winner_name": "FlyQuest"
+            },
+            {
+              "position": 2,
+              "seconds": 3395,
+              "winner_name": "Eternal Fire"
+            },
+            {
+              "position": 3,
+              "seconds": 3329,
+              "winner_name": "FlyQuest"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817125",
@@ -11297,6 +14408,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2452,
+              "winner_name": "MIBR"
+            },
+            {
+              "position": 2,
+              "seconds": 2856,
+              "winner_name": "MIBR"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817123",
@@ -11327,6 +14450,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2615,
+              "winner_name": "Nemiga"
+            },
+            {
+              "position": 2,
+              "seconds": 2472,
+              "winner_name": "THE ONE"
+            },
+            {
+              "position": 3,
+              "seconds": 2462,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817122",
@@ -11357,6 +14497,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3049,
+              "winner_name": "FUT Esports"
+            },
+            {
+              "position": 2,
+              "seconds": 2478,
+              "winner_name": "FUT Esports"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817120",
@@ -11387,6 +14539,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2982,
+              "winner_name": "Imperial"
+            },
+            {
+              "position": 2,
+              "seconds": 2821,
+              "winner_name": "PVISION"
+            },
+            {
+              "position": 3,
+              "seconds": 4027,
+              "winner_name": "PVISION"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817121",
@@ -11417,6 +14586,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1948,
+              "winner_name": "Eternal Fire"
+            },
+            {
+              "position": 2,
+              "seconds": 1846,
+              "winner_name": "Eternal Fire"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817119",
@@ -11447,6 +14628,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2534,
+              "winner_name": "G2"
+            },
+            {
+              "position": 2,
+              "seconds": 3300,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817118",
@@ -11477,6 +14670,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1843,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817116",
@@ -11507,6 +14707,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2787,
+              "winner_name": "The MongolZ"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817117",
@@ -11537,6 +14744,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2925,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817115",
@@ -11567,6 +14781,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3220,
+              "winner_name": "Nemiga"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817114",
@@ -11597,6 +14818,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 4581,
+              "winner_name": "FlyQuest"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817113",
@@ -11627,6 +14855,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3302,
+              "winner_name": "Astralis"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817112",
@@ -11657,6 +14892,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 4360,
+              "winner_name": "MIBR"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817111",
@@ -11687,6 +14929,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2794,
+              "winner_name": "FUT Esports"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817110",
@@ -11717,6 +14966,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3196,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817108",
@@ -11747,6 +15003,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 4826,
+              "winner_name": "Liquid"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817109",
@@ -11777,6 +15040,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3004,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817106",
@@ -11807,6 +15077,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1457,
+              "winner_name": "Nemiga"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817107",
@@ -11837,6 +15114,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3235,
+              "winner_name": "100 Thieves"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817104",
@@ -11867,6 +15151,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3202,
+              "winner_name": "NAVI"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817102",
@@ -11897,6 +15188,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2826,
+              "winner_name": "G2"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817101",
@@ -11927,6 +15225,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3082,
+              "winner_name": "THE ONE"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817100",
@@ -11957,6 +15262,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2513,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817024",
@@ -11987,6 +15299,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2971,
+              "winner_name": "Astralis"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817103",
@@ -12017,6 +15336,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3083,
+              "winner_name": "The MongolZ"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817105",
@@ -12047,6 +15373,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3164,
+              "winner_name": "FUT Esports"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1817025",
@@ -12077,6 +15410,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2418,
+              "winner_name": "100 Thieves"
+            },
+            {
+              "position": 2,
+              "seconds": 3099,
+              "winner_name": "M80"
+            },
+            {
+              "position": 3,
+              "seconds": 2193,
+              "winner_name": "100 Thieves"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816929",
@@ -12107,6 +15457,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3461,
+              "winner_name": "Imperial"
+            },
+            {
+              "position": 2,
+              "seconds": 2880,
+              "winner_name": "Wildcard"
+            },
+            {
+              "position": 3,
+              "seconds": 2648,
+              "winner_name": "Imperial"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816928",
@@ -12137,6 +15504,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2908,
+              "winner_name": "Lynn Vision"
+            },
+            {
+              "position": 2,
+              "seconds": 2775,
+              "winner_name": "Lynn Vision"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816927",
@@ -12167,6 +15546,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2624,
+              "winner_name": "Wildcard"
+            },
+            {
+              "position": 2,
+              "seconds": 2942,
+              "winner_name": "Chinggis Warriors"
+            },
+            {
+              "position": 3,
+              "seconds": 4323,
+              "winner_name": "Wildcard"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816926",
@@ -12197,6 +15593,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2618,
+              "winner_name": "Liquid"
+            },
+            {
+              "position": 2,
+              "seconds": 4391,
+              "winner_name": "Liquid"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816925",
@@ -12227,6 +15635,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2463,
+              "winner_name": "9z"
+            },
+            {
+              "position": 2,
+              "seconds": 2419,
+              "winner_name": "100 Thieves"
+            },
+            {
+              "position": 3,
+              "seconds": 2379,
+              "winner_name": "100 Thieves"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816924",
@@ -12257,6 +15682,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2760,
+              "winner_name": "PVISION"
+            },
+            {
+              "position": 2,
+              "seconds": 3131,
+              "winner_name": "PVISION"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816923",
@@ -12287,6 +15724,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2775,
+              "winner_name": "M80"
+            },
+            {
+              "position": 2,
+              "seconds": 1781,
+              "winner_name": "Eternal Fire"
+            },
+            {
+              "position": 3,
+              "seconds": 2112,
+              "winner_name": "Eternal Fire"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816922",
@@ -12317,6 +15771,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2170,
+              "winner_name": "HEROIC"
+            },
+            {
+              "position": 2,
+              "seconds": 2967,
+              "winner_name": "FaZe"
+            },
+            {
+              "position": 3,
+              "seconds": 2082,
+              "winner_name": "HEROIC"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816921",
@@ -12347,6 +15818,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1830,
+              "winner_name": "NIP"
+            },
+            {
+              "position": 2,
+              "seconds": 2504,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816920",
@@ -12377,6 +15860,23 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2842,
+              "winner_name": "Chinggis Warriors"
+            },
+            {
+              "position": 2,
+              "seconds": 2347,
+              "winner_name": "GOSH"
+            },
+            {
+              "position": 3,
+              "seconds": 3204,
+              "winner_name": "Chinggis Warriors"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816919",
@@ -12407,6 +15907,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3290,
+              "winner_name": "FlyQuest"
+            },
+            {
+              "position": 2,
+              "seconds": 2941,
+              "winner_name": "FlyQuest"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816917",
@@ -12437,6 +15949,18 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1930,
+              "winner_name": "9z"
+            },
+            {
+              "position": 2,
+              "seconds": 2519,
+              "winner_name": "9z"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816918",
@@ -12467,6 +15991,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3659,
+              "winner_name": "PVISION"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816916",
@@ -12497,6 +16028,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2785,
+              "winner_name": "Lynn Vision"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816915",
@@ -12527,6 +16065,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2415,
+              "winner_name": "Eternal Fire"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816913",
@@ -12557,6 +16102,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3322,
+              "winner_name": "M80"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816914",
@@ -12587,6 +16139,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1913,
+              "winner_name": "FaZe"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816912",
@@ -12617,6 +16176,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2600,
+              "winner_name": "Liquid"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816911",
@@ -12647,6 +16213,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3109,
+              "winner_name": "FlyQuest"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816909",
@@ -12677,6 +16250,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2721,
+              "winner_name": "Eternal Fire"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816910",
@@ -12707,6 +16287,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3509,
+              "winner_name": "Imperial"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816907",
@@ -12737,6 +16324,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 3076,
+              "winner_name": "M80"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816908",
@@ -12767,6 +16361,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 1797,
+              "winner_name": "HEROIC"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816906",
@@ -12797,6 +16398,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2673,
+              "winner_name": "NIP"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1816902",
@@ -12827,6 +16435,13 @@ window.__STRIKESIGNAL_COVERAGE__ = {
           "event_id": "pandascore:series:11176",
           "event_name": "PGL Major Singapore 2026",
           "forfeit": false,
+          "game_results": [
+            {
+              "position": 1,
+              "seconds": 2657,
+              "winner_name": "FlyQuest"
+            }
+          ],
           "lineups": {},
           "maps": [],
           "match_id": "pandascore:1789255",
@@ -42653,7 +46268,7 @@ window.__STRIKESIGNAL_COVERAGE__ = {
     }
   ],
   "fixture_provider": "pandascore",
-  "last_verified_utc": "2026-12-26T06:00:49Z",
+  "last_verified_utc": "2026-12-26T15:56:56Z",
   "sources": [
     {
       "name": "HLTV events calendar",
@@ -42678,7 +46293,7 @@ window.__STRIKESIGNAL_COVERAGE__ = {
   ],
   "vrs": {
     "as_of": "2026-12-07",
-    "checked_at_utc": "2026-12-26T06:01:54Z",
+    "checked_at_utc": "2026-12-26T15:57:40Z",
     "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
     "scope": "global",
     "source": "Valve Regional Standings",
