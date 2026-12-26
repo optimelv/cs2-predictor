@@ -1,3 +1,4 @@
+import { organization } from "../docs/lib/club-aliases.js";
 import { collectEventResults } from "./event-results.js";
 import eventAliases from "../docs/lib/event-aliases.json" with { type: "json" };
 import { eventIsProductEligible } from "../docs/lib/snapshot.js";
@@ -225,7 +226,7 @@ function bracketState(datasets, eventQuery) {
 
 function filteredRows(resource, rows, params) {
   const query = normalize(params.q);
-  const team = normalize(params.team);
+  const team = organization(params.team);
   const event = normalize(params.event);
   const status = normalize(params.status);
   const region = normalize(params.region);
@@ -235,7 +236,7 @@ function filteredRows(resource, rows, params) {
       const rowId = String(row.match_id || row.id || row.player_id || "");
       if (rowId !== id) return false;
     }
-    if (team && ![row.team_name, row.team1_name, row.team2_name].some((value) => normalize(value) === team)) return false;
+    if (team && ![row.team_name, row.team1_name, row.team2_name].some((value) => organization(value) === team)) return false;
     if (event && ![row.event_id, row.event_name, row.id, row.name].some((value) => {
       const normalized = normalize(value);
       const words = new Set(normalized.split(" ").filter(Boolean));

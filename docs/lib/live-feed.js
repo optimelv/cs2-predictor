@@ -59,3 +59,31 @@ export function filterProductLiveSnapshot(snapshot = {}) {
     },
   };
 }
+
+export function requireUsableFeed(feed) {
+  if (!feed.matches?.length) throw new Error("No eligible fixtures or results");
+  if (feed.source !== "pandascore") return feed;
+  const cutoff = Date.parse(feed.model_eligible_since_utc);
+  const fetched = Date.parse(feed.fetched_at_utc);
+  if (!Number.isFinite(cutoff) || !Number.isFinite(fetched) || cutoff > fetched) throw new Error("Invalid activation time");
+  const sourceIds = new Set(), ids = new Set();
+  for (const m of feed.matches) {
+    if (m.source !== feed.source || !Number.isSafeInteger(m.pandascore_match_id) || m.pandascore_match_id < 1
+        || m.source_match_id !== "pandascore:" + m.pandascore_match_id
+        || (m.match_id !== m.source_match_id && !/^hltv:\d+$/.test(m.match_id))
+        || sourceIds.has(m.source_match_id) || ids.has(m.match_id)
+        || ![m.team1_name,m.team2_name].every(t => typeof t === "string" && t.trim())
+        || m.team1_name === m.team2_name || !["upcoming","postponed","cancelled","live","finished"].includes(m.status)) {
+      throw new Error("Invalid or duplicate fixture identity");
+    }
+    sourceIds.add(m.source_match_id);
+    ids.add(m.match_id);
+    if (m.status === "finished" && (
+        !/(Z|[+-]\d\d:\d\d)$/.test(m.starts_at) || !Number.isFinite(Date.parse(m.starts_at)) || Date.parse(m.starts_at) > fetched
+        || ![m.score1,m.score2].every(n => Number.isSafeInteger(n) && n >= 0)
+        || m.score1 === m.score2 || m.winner_name !== (m.score1 > m.score2 ? m.team1_name : m.team2_name))) {
+      throw new Error("Unverified final score or timestamp");
+    }
+  }
+  return feed;
+}

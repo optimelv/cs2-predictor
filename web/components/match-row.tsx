@@ -57,9 +57,9 @@ export function MatchRow({
             <Team name={name} data={data} />
             <strong>
               {done
-                ? (number(i === 0 ? m.score1 : m.score2) ?? "—")
+                ? (number(i === 0 ? m.score1 : m.score2) ?? "N/A")
                 : p === null
-                  ? "—"
+                  ? "N/A"
                   : percent(i === 0 ? p : 1 - p)}
             </strong>
           </div>
@@ -73,7 +73,10 @@ export function MatchRow({
         )}
         <span>{m.event_name}</span>
         <span>
-          {m.series_format ? m.series_format.toUpperCase() + " · " : ""}
+          {m.series_format
+            ? m.series_format.toUpperCase() +
+              (done && !m.round_name && !m.stage_name && !archive ? "" : ", ")
+            : ""}
           {done
             ? m.round_name || m.stage_name || (archive ? "Archived result" : "")
             : p === null

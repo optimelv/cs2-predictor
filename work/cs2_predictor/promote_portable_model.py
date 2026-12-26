@@ -292,30 +292,48 @@ def append_live_training_rows(
     captured = 0
     for item in matches:
         match_id = str(item.get("match_id") or item.get("id") or "")
-        if (not match_id.startswith("hltv:") or match_id in prematch or match_id in already_applied
+        provider = live.get("source") == "pandascore"
+        if provider:
+            if (item.get("source") != "pandascore" or type(item.get("pandascore_match_id")) is not int
+                    or item.get("source_match_id") != f"pandascore:{item['pandascore_match_id']}"
+                    or match_id != item["source_match_id"] and not match_id.startswith("hltv:")):
+                continue
+        if ((not provider and not match_id.startswith("hltv:")) or match_id in prematch or match_id in already_applied
                 or str(item.get("status") or "").casefold() != "upcoming"
                 or not item.get("team1_name") or not item.get("team2_name") or live_product_tier(item) is None):
             continue
         try:
             started = datetime.fromisoformat(str(item["starts_at"]).replace("Z", "+00:00"))
+            if provider:
+                activation = datetime.fromisoformat(live["model_eligible_since_utc"].replace("Z", "+00:00"))
+                if activation.tzinfo is None or activation > observed or started < activation:
+                    continue
         except (KeyError, ValueError, TypeError):
             continue
         if started.tzinfo is None or (started - feature_observed).total_seconds() < PREMATCH_MIN_LEAD_SECONDS:
             continue
         prematch[match_id] = feature_row(item, match_id, started)
+        if provider:
+            prematch[match_id]["source_match_id"] = item["source_match_id"]
         captured += 1
     if captured:
         write_online_rows(prematch_path, sorted(prematch.values(), key=lambda row: (row["match_timestamp"], row["match_id"])))
 
     finished = {str(item.get("match_id") or item.get("id") or ""): item for item in matches if str(item.get("status") or "").casefold() in {"finished", "completed", "final", "ended"}}
     if result_archive_path:
-        finished.update({str(item.get("match_id") or ""): item for item in load_online_rows(result_archive_path) if item.get("status") == "finished"})
+        active_ids = {item.get("match_id") for item in matches}
+        for item in load_online_rows(result_archive_path):
+            if item.get("status") == "finished" and item.get("match_id") not in active_ids:
+                finished.setdefault(str(item.get("match_id") or ""), item)
     appended = 0
     for item in sorted(finished.values(), key=lambda row: str(row.get("starts_at") or "")):
         match_id = str(item.get("match_id") or item.get("id") or "")
         saved = prematch.get(match_id)
         score1 = safe_int(item.get("score1"), None)
         score2 = safe_int(item.get("score2"), None)
+        if saved and saved.get("source_match_id") and (saved["source_match_id"] != item.get("source_match_id")
+                or item.get("forfeit") or item.get("winner_name") != item.get("team1_name" if (score1 or 0) > (score2 or 0) else "team2_name")):
+            continue
         if (not saved or match_id in existing_ids or str(item.get("status") or "").casefold() not in {"finished", "completed", "final", "ended"}
                 or score1 is None or score2 is None or score1 == score2
                 or saved["team1_name"].casefold() != str(item.get("team1_name") or "").casefold()

@@ -34,7 +34,7 @@ function renderMatch(match) {
   const state=statusLabel(match);
   const final=state==="Final";
   const probability=["Final","Cancelled","Postponed"].includes(state)?NaN:Number(match.prob_team1);
-  const score=value=>Number.isInteger(value)&&value>=0?String(value):"—";
+  const score=value=>Number.isInteger(value)&&value>=0?String(value):"N/A";
   const hasPrediction = Number.isFinite(probability) && probability > 0 && probability < 1;
   const team1Share = hasPrediction ? probability : 0.5;
   const team2Share = 1 - team1Share;
@@ -47,11 +47,11 @@ function renderMatch(match) {
   card.className = `embed-card is-ready is-${String(match.status || "upcoming").toLowerCase()}`;
   card.innerHTML = `
     <header><a class="brand" href="../"><i></i><strong>StrikeSignal</strong></a><span>${escapeHtml(state)}</span></header>
-    <section class="event-line"><span>${escapeHtml(match.event_name || "CS2 circuit")}</span><b>${escapeHtml(String(match.series_format || "Series").toUpperCase())} · ${escapeHtml(match.stage_name || "Series")}</b></section>
+    <section class="event-line"><span>${escapeHtml(match.event_name || "CS2 circuit")}</span><b>${escapeHtml(String(match.series_format || "Series").toUpperCase())}, ${escapeHtml(match.stage_name || "Series")}</b></section>
     <section class="matchup">
-      <article>${teamLogo(match.team1_name)}<strong>${escapeHtml(match.team1_name)}</strong><b>${final?score(match.score1):hasPrediction ? percent(team1Share) : "—"}</b></article>
+      <article>${teamLogo(match.team1_name)}<strong>${escapeHtml(match.team1_name)}</strong><b>${final?score(match.score1):hasPrediction ? percent(team1Share) : "N/A"}</b></article>
       <div><span>${final?(match.winner_name?"Winner":"Series status"):"Model pick"}</span><strong>${escapeHtml(winner)}</strong><b>${final?"":confidence == null ? "Awaiting verified inputs" : `${percent(confidence)} confidence`}</b></div>
-      <article>${teamLogo(match.team2_name)}<strong>${escapeHtml(match.team2_name)}</strong><b>${final?score(match.score2):hasPrediction ? percent(team2Share) : "—"}</b></article>
+      <article>${teamLogo(match.team2_name)}<strong>${escapeHtml(match.team2_name)}</strong><b>${final?score(match.score2):hasPrediction ? percent(team2Share) : "N/A"}</b></article>
     </section>
     ${hasPrediction?`<div class="probability-track" style="--team-one:${Math.round(team1Share*100)}%"><i></i></div>`:""}
     <footer><span>${maps.length ? maps.map((map) => `<b>${escapeHtml(map)}</b>`).join("") :final?"Series result":"Maps update with the veto"}</span><a href="${escapeHtml(roomUrl.toString())}">Full match room <b>↗</b></a></footer>`;

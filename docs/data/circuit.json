@@ -1,0 +1,1958 @@
+{
+  "checked_at_utc": "2026-12-26T15:24:43.036873+00:00",
+  "teams": [
+    {
+      "id": 139565,
+      "name": "PVISION",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139565/250px_parivision_allmode.png",
+      "players": []
+    },
+    {
+      "id": 139564,
+      "name": "BB Team",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139564/671px_bet_boom_team_2024_allmode.png",
+      "players": []
+    },
+    {
+      "id": 139563,
+      "name": "THE ONE",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139563/456px_the_one_lightmode.png",
+      "players": []
+    },
+    {
+      "id": 139562,
+      "name": "GOSH",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139562/825px_gosh_allmode.png",
+      "players": []
+    },
+    {
+      "id": 138988,
+      "name": "DENDELE CS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/138988/454px_dendele_cs_allmode.png",
+      "players": [
+        {
+          "id": 31864,
+          "name": "Gafolo",
+          "image_url": null
+        },
+        {
+          "id": 33530,
+          "name": "koala",
+          "image_url": null
+        },
+        {
+          "id": 36393,
+          "name": "maxxkor",
+          "image_url": null
+        },
+        {
+          "id": 40610,
+          "name": "rdnzao",
+          "image_url": null
+        },
+        {
+          "id": 44070,
+          "name": "doc",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 136955,
+      "name": "FUT Esports",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/136955/fut_esportslogo_square.png",
+      "players": [
+        {
+          "id": 25096,
+          "name": "SunPayus",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25096/sunpayus.png"
+        },
+        {
+          "id": 28291,
+          "name": "xfl0ud",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/28291/xfl0ud_9_ine.png"
+        },
+        {
+          "id": 33609,
+          "name": "lauNX",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/33609/lau_nx_nexus_gaming_2021.png"
+        },
+        {
+          "id": 41186,
+          "name": "Dem0N",
+          "image_url": null
+        },
+        {
+          "id": 41860,
+          "name": "Krabeni",
+          "image_url": null
+        },
+        {
+          "id": 50853,
+          "name": "dziugss",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 135273,
+      "name": "Wildcard",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135273/188px_wildcard_2024_lightmode.png",
+      "players": [
+        {
+          "id": 23118,
+          "name": "mhL",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23118/mh_l_1.png"
+        },
+        {
+          "id": 25059,
+          "name": "nEMANHA",
+          "image_url": null
+        },
+        {
+          "id": 25202,
+          "name": "cxzi",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25202/600px_triumph_cxzi.png"
+        },
+        {
+          "id": 25316,
+          "name": "HexT",
+          "image_url": null
+        },
+        {
+          "id": 25333,
+          "name": "reck",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 134746,
+      "name": "FlyQuest",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/134746/fly_questlogo_square.png",
+      "players": [
+        {
+          "id": 17615,
+          "name": "jks",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17615/600px_jks___epl_s10.png"
+        },
+        {
+          "id": 17793,
+          "name": "aliStair",
+          "image_url": null
+        },
+        {
+          "id": 17806,
+          "name": "INS",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17806/600px_ins___iem_cologne_2021.png"
+        },
+        {
+          "id": 23770,
+          "name": "nettik",
+          "image_url": null
+        },
+        {
+          "id": 23785,
+          "name": "Vexite",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 134264,
+      "name": "Chinggis Warriors",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/134264/222px_cw_allmode.png",
+      "players": [
+        {
+          "id": 26732,
+          "name": "cool4st",
+          "image_url": null
+        },
+        {
+          "id": 29937,
+          "name": "ROUX",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/29937/f_xo_xi_i_hxmw_pw_x_jpsr_ta.png"
+        },
+        {
+          "id": 47247,
+          "name": "efire",
+          "image_url": null
+        },
+        {
+          "id": 62247,
+          "name": "tikuak",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 133708,
+      "name": "Legacy",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133708/593px_legacy_allmode.png",
+      "players": [
+        {
+          "id": 19665,
+          "name": "arT",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/19665/900px_ar_t_dho_anaheim_2020.png"
+        },
+        {
+          "id": 23685,
+          "name": "latto",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23685/900px_latto_clutch_season_2.png"
+        },
+        {
+          "id": 24105,
+          "name": "dumau",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24105/600px_dumau_cbcs_season_1.png"
+        },
+        {
+          "id": 24839,
+          "name": "bobz",
+          "image_url": null
+        },
+        {
+          "id": 25439,
+          "name": "try",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25439/try_liga_pro.png"
+        },
+        {
+          "id": 37982,
+          "name": "HUASOPEEK",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 133458,
+      "name": "BetBoom Team",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133458/bet_boom_team_2024_allmode.png",
+      "players": [
+        {
+          "id": 18002,
+          "name": "Boombl4",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18002/900px_boombl4_esl_one_cologne_2019.png"
+        },
+        {
+          "id": 23697,
+          "name": "RAiLWAY",
+          "image_url": null
+        },
+        {
+          "id": 23853,
+          "name": "zorte",
+          "image_url": null
+        },
+        {
+          "id": 27887,
+          "name": "Fierce",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/27887/600px_fierce_star_series_season_6.png"
+        },
+        {
+          "id": 29326,
+          "name": "s1ren",
+          "image_url": null
+        },
+        {
+          "id": 30205,
+          "name": "d1Ledez",
+          "image_url": null
+        },
+        {
+          "id": 38432,
+          "name": "Magnojez",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 133435,
+      "name": "M80",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133435/788px_m80_2023_allmode.png",
+      "players": [
+        {
+          "id": 20766,
+          "name": "Swisher",
+          "image_url": null
+        },
+        {
+          "id": 25137,
+          "name": "slaxz-",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25137/900px_slaxz_at_eslm_spring_2019_finals.png"
+        },
+        {
+          "id": 26372,
+          "name": "lake",
+          "image_url": null
+        },
+        {
+          "id": 28461,
+          "name": "s1n",
+          "image_url": null
+        },
+        {
+          "id": 40711,
+          "name": "JBa",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 131505,
+      "name": "Aurora Gaming",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png",
+      "players": [
+        {
+          "id": 17674,
+          "name": "XANTARES",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17674/600px_xantares_at_dreamhack_open_leipzig_2020.png"
+        },
+        {
+          "id": 17675,
+          "name": "MAJ3R",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17675/900px_maj3_r_at_dreamhack_masters_marseille_2018.png"
+        },
+        {
+          "id": 17720,
+          "name": "woxic",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17720/900px_woxic_epicenter_2019.png"
+        },
+        {
+          "id": 26600,
+          "name": "Jimpphat",
+          "image_url": null
+        },
+        {
+          "id": 27680,
+          "name": "kyxsan",
+          "image_url": null
+        },
+        {
+          "id": 36436,
+          "name": "Wicadia",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 130564,
+      "name": "Team Falcons",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/130564/team_falconslogo_square.png",
+      "players": [
+        {
+          "id": 17522,
+          "name": "NiKo",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17522/600px_ni_ko___iem_beijing_2019.png"
+        },
+        {
+          "id": 17524,
+          "name": "karrigan",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17524/600px_karrigan___iem_cologne_2021.png"
+        },
+        {
+          "id": 23037,
+          "name": "TeSeS",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23037/600px_te_se_s___iem_cologne_2021.png"
+        },
+        {
+          "id": 25998,
+          "name": "m0NESY",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25998/enrp_n72zs_bm.png"
+        },
+        {
+          "id": 54512,
+          "name": "Kyousuke",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/54512/600px_kyousuke_2025_team_spirit.png"
+        }
+      ]
+    },
+    {
+      "id": 129413,
+      "name": "Eternal Fire",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/129413/800px_eternal_fire_2023_allmode.png",
+      "players": [
+        {
+          "id": 19256,
+          "name": "MisteM",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/19256/600px_miste_m_atk.png"
+        },
+        {
+          "id": 29414,
+          "name": "regali",
+          "image_url": null
+        },
+        {
+          "id": 36429,
+          "name": "Soulfly",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/36429/6c6w_jp_f_dwjv8_avayo7i_ba.png"
+        },
+        {
+          "id": 37607,
+          "name": "Kvem",
+          "image_url": null
+        },
+        {
+          "id": 41168,
+          "name": "jottAAA",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 126709,
+      "name": "9z",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126709/9z_team_2024_lightmode.png",
+      "players": [
+        {
+          "id": 21430,
+          "name": "meyern",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/21430/900px_meyern_dh_open_anaheim_2020.png"
+        },
+        {
+          "id": 28854,
+          "name": "max",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/28854/600px_max_dh_dallas_19.png"
+        },
+        {
+          "id": 30395,
+          "name": "luchov",
+          "image_url": null
+        },
+        {
+          "id": 34000,
+          "name": "dgt",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/34000/600px_mvg_fran__ssj_removebg_preview.png"
+        },
+        {
+          "id": 34675,
+          "name": "history",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 126452,
+      "name": "100 Thieves",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126452/8474.png",
+      "players": [
+        {
+          "id": 17507,
+          "name": "device",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17507/900px_device___epl_s10.png"
+        },
+        {
+          "id": 17523,
+          "name": "rain",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17523/600px_rain___iem_cologne_2021.png"
+        },
+        {
+          "id": 31430,
+          "name": "Gizmy",
+          "image_url": null
+        },
+        {
+          "id": 43270,
+          "name": "sirah",
+          "image_url": null
+        },
+        {
+          "id": 49941,
+          "name": "poiii",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 126439,
+      "name": "Lynn Vision",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126439/800px_lynn_vision_gaming_2024_allmode.png",
+      "players": [
+        {
+          "id": 24434,
+          "name": "z4kr",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24434/mitsuha_in_wesg_2019_greater_china.png"
+        },
+        {
+          "id": 24435,
+          "name": "Westmelon",
+          "image_url": null
+        },
+        {
+          "id": 26541,
+          "name": "Starry",
+          "image_url": null
+        },
+        {
+          "id": 47577,
+          "name": "EmiliaQAQ",
+          "image_url": null
+        },
+        {
+          "id": 48423,
+          "name": "C4LLM3SU3",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 126377,
+      "name": "Imperial",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126377/711px_imperial_esports_2025_allmode.png",
+      "players": [
+        {
+          "id": 17501,
+          "name": "boltz",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17501/boltz.png"
+        },
+        {
+          "id": 17729,
+          "name": "chelo",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17729/chelo_sltv_major.png"
+        },
+        {
+          "id": 19666,
+          "name": "VINI",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/19666/675px_vini_star_ladder_major.png"
+        },
+        {
+          "id": 23618,
+          "name": "skullz",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23618/1565895360.1543.png"
+        },
+        {
+          "id": 31845,
+          "name": "decenty",
+          "image_url": null
+        },
+        {
+          "id": 43954,
+          "name": "saadzin",
+          "image_url": null
+        },
+        {
+          "id": 48407,
+          "name": "noway",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 124530,
+      "name": "FURIA",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/124530/8297.png",
+      "players": [
+        {
+          "id": 17497,
+          "name": "FalleN",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17497/900px_falle_n_dho_anaheim_2020.png"
+        },
+        {
+          "id": 18732,
+          "name": "YEKINDAR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18732/600px_yekindar___iem_cologne_2021.png"
+        },
+        {
+          "id": 19664,
+          "name": "yuurih",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/19664/yurrih_moche_xl_esports_2019.png"
+        },
+        {
+          "id": 19667,
+          "name": "KSCERATO",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/19667/900px_kscerato___ccf.png"
+        },
+        {
+          "id": 36730,
+          "name": "guerri",
+          "image_url": null
+        },
+        {
+          "id": 55593,
+          "name": "molodoy",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 124523,
+      "name": "Spirit",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png",
+      "players": [
+        {
+          "id": 23237,
+          "name": "sh1ro",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23237/900px_sh1ro_dream_hack_open_sevilla_2019.png"
+        },
+        {
+          "id": 23701,
+          "name": "magixx",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23701/600px_ts_magixx_2021.png"
+        },
+        {
+          "id": 30511,
+          "name": "tN1R",
+          "image_url": null
+        },
+        {
+          "id": 30516,
+          "name": "zont1x",
+          "image_url": null
+        },
+        {
+          "id": 35905,
+          "name": "donk",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 124522,
+      "name": "Nemiga",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/124522/NEMIGA.png",
+      "players": [
+        {
+          "id": 26545,
+          "name": "KaiR0N",
+          "image_url": null
+        },
+        {
+          "id": 30370,
+          "name": "Xant3r",
+          "image_url": null
+        },
+        {
+          "id": 40974,
+          "name": "khaN",
+          "image_url": null
+        },
+        {
+          "id": 46302,
+          "name": "robo",
+          "image_url": null
+        },
+        {
+          "id": 53407,
+          "name": "syph0",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3455,
+      "name": "Vitality",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3455/team_vitalitylogo_square.png",
+      "players": [
+        {
+          "id": 17515,
+          "name": "apEX",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17515/600px_ap_ex___epicenter_2019.png"
+        },
+        {
+          "id": 17663,
+          "name": "ropz",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17663/600px_ropz___iem_cologne_2021.png"
+        },
+        {
+          "id": 18452,
+          "name": "ZywOo",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18452/900px_zyw_oo_esl_one_cologne_2019.png"
+        },
+        {
+          "id": 24714,
+          "name": "mezii",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24714/original.png"
+        },
+        {
+          "id": 24881,
+          "name": "flameZ",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24881/800px_flame_z.png"
+        }
+      ]
+    },
+    {
+      "id": 3272,
+      "name": "TheMongolz",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3272/702px_the_mongol_z_2024_03_allmode.png",
+      "players": [
+        {
+          "id": 25586,
+          "name": "nin9",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25586/p38349.png"
+        },
+        {
+          "id": 29559,
+          "name": "bLitz",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/29559/600px_b_litz_at_antwerp_major_2022_apac_rmr.png"
+        },
+        {
+          "id": 30001,
+          "name": "Techno",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/30001/600px_techno4_k_at_antwerp_major_2022_apac_rmr.png"
+        },
+        {
+          "id": 40347,
+          "name": "910",
+          "image_url": null
+        },
+        {
+          "id": 49960,
+          "name": "cobrazera",
+          "image_url": null
+        },
+        {
+          "id": 66785,
+          "name": "DarkMeister",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3250,
+      "name": "MIBR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3250/600px_mibr_2018.png",
+      "players": [
+        {
+          "id": 24723,
+          "name": "LNZ",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24723/c4_8v_6i.png"
+        },
+        {
+          "id": 25471,
+          "name": "nqz",
+          "image_url": null
+        },
+        {
+          "id": 35141,
+          "name": "insani",
+          "image_url": null
+        },
+        {
+          "id": 36610,
+          "name": "venomzera",
+          "image_url": null
+        },
+        {
+          "id": 40438,
+          "name": "tomaszin",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/40438/7a301acfe41071dc8ed2f09cc3aafd45caccbce2_full.png"
+        }
+      ]
+    },
+    {
+      "id": 3246,
+      "name": "Heroic",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3246/680px_heroic_2023_allmode.png",
+      "players": [
+        {
+          "id": 17853,
+          "name": "Brollan",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17853/900px_brollan___iem_katowice_2020.png"
+        },
+        {
+          "id": 30411,
+          "name": "nilo",
+          "image_url": null
+        },
+        {
+          "id": 32942,
+          "name": "susp",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/32942/600px_susp_svenska_elitserien_spring_2022.png"
+        },
+        {
+          "id": 34929,
+          "name": "MartinezSa",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/34929/ezgif_3_aba90ee6cc.png"
+        },
+        {
+          "id": 42367,
+          "name": "Chr1zN",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3240,
+      "name": "MOUZ",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3240/208px_mouz_2021_allmode.png",
+      "players": [
+        {
+          "id": 26391,
+          "name": "torzsi",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/26391/800px_torzsi.png"
+        },
+        {
+          "id": 29789,
+          "name": "Spinx",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/29789/600px_spinx___iem_fall_2021.png"
+        },
+        {
+          "id": 29856,
+          "name": "xertioN",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/29856/mouz_nxt_xertio_n.png"
+        },
+        {
+          "id": 41223,
+          "name": "PR",
+          "image_url": null
+        },
+        {
+          "id": 56048,
+          "name": "xelex",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3218,
+      "name": "NIP",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
+      "players": [
+        {
+          "id": 17667,
+          "name": "Snappi",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17667/600px_snappi___iem_fall_2021.png"
+        },
+        {
+          "id": 18190,
+          "name": "stavn",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18190/600px_stavn___iem_cologne_2021.png"
+        },
+        {
+          "id": 20483,
+          "name": "sjuush",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/20483/600px_sjuush___iem_cologne_2021.png"
+        },
+        {
+          "id": 25664,
+          "name": "Krimbo",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25664/600px_krimbo_big.png"
+        },
+        {
+          "id": 33545,
+          "name": "Adamb",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/33545/501px_adamb_svenska_elitserien_spring_2022.png"
+        },
+        {
+          "id": 39674,
+          "name": "n0te",
+          "image_url": null
+        },
+        {
+          "id": 49773,
+          "name": "xKacpersky",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3216,
+      "name": "Natus Vincere",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
+      "players": [
+        {
+          "id": 17688,
+          "name": "Aleksib",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17688/600px_aleksib_dhm_dallas_2019.png"
+        },
+        {
+          "id": 24656,
+          "name": "b1t",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24656/lw_ktqy_zn.png"
+        },
+        {
+          "id": 25384,
+          "name": "iM",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25384/im_nexus.png"
+        },
+        {
+          "id": 29289,
+          "name": "w0nderful",
+          "image_url": null
+        },
+        {
+          "id": 44959,
+          "name": "makazze",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3213,
+      "name": "Liquid",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3213/463px_team_liquid_2024_full_lightmode.png",
+      "players": [
+        {
+          "id": 17528,
+          "name": "EliGE",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17528/eli_ge___epl_s10_finals.png"
+        },
+        {
+          "id": 17585,
+          "name": "NAF",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17585/900px_naf_iem_sydney_2019.png"
+        },
+        {
+          "id": 18338,
+          "name": "JT",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18338/900px_jt_at_dreamhack_open_leipzig_2020.png"
+        },
+        {
+          "id": 21433,
+          "name": "malbsMd",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/21433/900px_malbs_md_epl10.png"
+        },
+        {
+          "id": 51699,
+          "name": "Jorko",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3212,
+      "name": "FaZe",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3212/285px_fa_ze_esports_october_2025_lightmode.png",
+      "players": [
+        {
+          "id": 17531,
+          "name": "Twistzz",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17531/600px_twistzz___iem_cologne_2021.png"
+        },
+        {
+          "id": 20372,
+          "name": "broky",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/20372/600px_broky___iem_cologne_2021.png"
+        },
+        {
+          "id": 20397,
+          "name": "frozen",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/20397/600px_frozen___iem_cologne_2021.png"
+        },
+        {
+          "id": 32623,
+          "name": "Neityu",
+          "image_url": null
+        },
+        {
+          "id": 43707,
+          "name": "Jcobbb",
+          "image_url": null
+        },
+        {
+          "id": 46241,
+          "name": "JBOEN",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3210,
+      "name": "G2",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3210/5995.png",
+      "players": [
+        {
+          "id": 17958,
+          "name": "huNter-",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17958/900px_hu_nter__epl_s10_finals_odense_2019.png"
+        },
+        {
+          "id": 24880,
+          "name": "NertZ",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24880/pg_fb_tlvw_400x400.png"
+        },
+        {
+          "id": 30515,
+          "name": "r1nkle",
+          "image_url": null
+        },
+        {
+          "id": 30794,
+          "name": "HeavyGod",
+          "image_url": null
+        },
+        {
+          "id": 32951,
+          "name": "MATYS",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3209,
+      "name": "Astralis",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3209/ASTRALIS.png",
+      "players": [
+        {
+          "id": 20513,
+          "name": "HooXi",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/20513/600px_cphf_hoo_xi_2021.png"
+        },
+        {
+          "id": 24493,
+          "name": "phzy",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/24493/phzy_at_leo_vegas_open.png"
+        },
+        {
+          "id": 28060,
+          "name": "siuhy",
+          "image_url": null
+        },
+        {
+          "id": 31329,
+          "name": "Ryu",
+          "image_url": null
+        },
+        {
+          "id": 48568,
+          "name": "cmtry",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 126944,
+      "name": "1WIN",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126944/1win_team_2024_allmode.png",
+      "players": [
+        {
+          "id": 18553,
+          "name": "Ax1Le",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18553/900px_ax1le___dh_sevilla_2019.png"
+        },
+        {
+          "id": 23238,
+          "name": "nafany",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23238/900px_nafany_berlin_minor.png"
+        },
+        {
+          "id": 28376,
+          "name": "fame",
+          "image_url": null
+        },
+        {
+          "id": 29413,
+          "name": "BELCHONOKK",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3217,
+      "name": "fnatic",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3217/1199px_fnatic_2020_allmode.png",
+      "players": [
+        {
+          "id": 25545,
+          "name": "fear",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25545/u_5eb3cd411344d.png"
+        },
+        {
+          "id": 44662,
+          "name": "Jambo",
+          "image_url": null
+        },
+        {
+          "id": 50003,
+          "name": "jackasmo",
+          "image_url": null
+        },
+        {
+          "id": 51210,
+          "name": "cairne",
+          "image_url": null
+        },
+        {
+          "id": 60153,
+          "name": "mazay",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 133719,
+      "name": "PARIVISION",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133719/250px_parivision_allmode.png",
+      "players": [
+        {
+          "id": 17535,
+          "name": "HObbit",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17535/800px_hobbit_super_nova_malta.png"
+        },
+        {
+          "id": 17799,
+          "name": "Jame",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17799/600px_jame___iem_cologne_2021.png"
+        },
+        {
+          "id": 19214,
+          "name": "FL1T",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/19214/900px_fl1_t_dream_hack_open_anaheim_2020.png"
+        },
+        {
+          "id": 44335,
+          "name": "xiELO",
+          "image_url": null
+        },
+        {
+          "id": 51155,
+          "name": "zweih",
+          "image_url": null
+        },
+        {
+          "id": 58997,
+          "name": "slaxejezzz",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 129381,
+      "name": "B8",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/129381/b8_lightmode.png",
+      "players": [
+        {
+          "id": 30924,
+          "name": "alex666",
+          "image_url": null
+        },
+        {
+          "id": 38871,
+          "name": "npl",
+          "image_url": null
+        },
+        {
+          "id": 45639,
+          "name": "kensizor",
+          "image_url": null
+        },
+        {
+          "id": 51335,
+          "name": "esenthial",
+          "image_url": null
+        },
+        {
+          "id": 62201,
+          "name": "s1zzi",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3249,
+      "name": "BIG",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3249/600px_big_2020_lightmode.png",
+      "players": [
+        {
+          "id": 17683,
+          "name": "tabseN",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/17683/600px_tabse_n___iem_cologne_2021.png"
+        },
+        {
+          "id": 18189,
+          "name": "faveN",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18189/600px_fave_n_dream_hack_open_leipzig_2020.png"
+        },
+        {
+          "id": 18290,
+          "name": "blameF",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18290/600px_blame_f__1_of_8_.png"
+        },
+        {
+          "id": 25135,
+          "name": "JDC",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25135/jdc.png"
+        },
+        {
+          "id": 47893,
+          "name": "gr1ks",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 130569,
+      "name": "HOTU",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/130569/148px_hotu_2022_lightmode.png",
+      "players": [
+        {
+          "id": 18287,
+          "name": "n0rb3r7",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/18287/900px_n0rb3r7_dhs19.png"
+        },
+        {
+          "id": 28415,
+          "name": "kade0",
+          "image_url": null
+        },
+        {
+          "id": 36829,
+          "name": "mizu",
+          "image_url": null
+        },
+        {
+          "id": 42769,
+          "name": "Dwushka",
+          "image_url": null
+        },
+        {
+          "id": 52195,
+          "name": "frontales",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 127014,
+      "name": "Sinners",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/127014/467px_sinners_esports_allmode.png",
+      "players": [
+        {
+          "id": 25109,
+          "name": "SHOCK",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25109/shock_sinners.png"
+        },
+        {
+          "id": 25111,
+          "name": "beastik",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25111/beastik_sinners.png"
+        },
+        {
+          "id": 36286,
+          "name": "MoDo",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/36286/mo_do_nexus_gaming_2023.png"
+        },
+        {
+          "id": 48862,
+          "name": "stressarN",
+          "image_url": null
+        },
+        {
+          "id": 49146,
+          "name": "kisserek",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "id": 3228,
+      "name": "Luminosity",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3228/LUMINOSITY.png",
+      "players": [
+        {
+          "id": 23859,
+          "name": "Rainwaker",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/23859/rainwaker_header_e1582223638697.png"
+        },
+        {
+          "id": 26097,
+          "name": "afro",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/26097/p44766.png"
+        },
+        {
+          "id": 31841,
+          "name": "lux",
+          "image_url": null
+        },
+        {
+          "id": 38124,
+          "name": "Yxngstxr",
+          "image_url": null
+        },
+        {
+          "id": 38807,
+          "name": "AZUWU",
+          "image_url": null
+        }
+      ]
+    }
+  ],
+  "forecasts": {
+    "pandascore:1817115": {
+      "team1_name": "NIP",
+      "team2_name": "MIBR",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T06:00:00Z",
+      "prob_team1": 0.4301,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817114": {
+      "team1_name": "100 Thieves",
+      "team2_name": "Nemiga",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T06:00:00Z",
+      "prob_team1": 0.3104,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817117": {
+      "team1_name": "The MongolZ",
+      "team2_name": "FlyQuest",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T07:00:00Z",
+      "prob_team1": 0.7518,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817116": {
+      "team1_name": "NAVI",
+      "team2_name": "Liquid",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T07:00:00Z",
+      "prob_team1": 0.7845,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817119": {
+      "team1_name": "Eternal Fire",
+      "team2_name": "Lynn Vision",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T08:00:00Z",
+      "prob_team1": 0.3919,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817118": {
+      "team1_name": "G2",
+      "team2_name": "THE ONE",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T08:00:00Z",
+      "prob_team1": 0.7206,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817121": {
+      "team1_name": "Imperial",
+      "team2_name": "PVISION",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T10:30:00Z",
+      "prob_team1": 0.5262,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817120": {
+      "team1_name": "FUT Esports",
+      "team2_name": "Astralis",
+      "recorded_at": "2026-11-29T02:11:06Z",
+      "starts_at": "2026-11-29T10:30:00Z",
+      "prob_team1": 0.2759,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817113": {
+      "team1_name": "FlyQuest",
+      "team2_name": "PVISION",
+      "recorded_at": "2026-11-28T13:08:02Z",
+      "starts_at": "2026-11-28T13:15:00Z",
+      "prob_team1": 0.5928,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817105": {
+      "team1_name": "The MongolZ",
+      "team2_name": "Lynn Vision",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T04:00:00Z",
+      "prob_team1": 0.7421,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817025": {
+      "team1_name": "FUT Esports",
+      "team2_name": "FlyQuest",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T04:00:00Z",
+      "prob_team1": 0.326,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817103": {
+      "team1_name": "Astralis",
+      "team2_name": "Imperial",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T05:00:00Z",
+      "prob_team1": 0.7084,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817024": {
+      "team1_name": "Nemiga",
+      "team2_name": "NIP",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T05:00:00Z",
+      "prob_team1": 0.7006,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817101": {
+      "team1_name": "G2",
+      "team2_name": "Liquid",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T06:00:00Z",
+      "prob_team1": 0.526,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817100": {
+      "team1_name": "THE ONE",
+      "team2_name": "Eternal Fire",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T06:00:00Z",
+      "prob_team1": 0.5032,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817104": {
+      "team1_name": "MIBR",
+      "team2_name": "100 Thieves",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T07:00:00Z",
+      "prob_team1": 0.5352,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1817102": {
+      "team1_name": "NAVI",
+      "team2_name": "PARIVISION",
+      "recorded_at": "2026-11-28T03:57:27Z",
+      "starts_at": "2026-11-28T07:00:00Z",
+      "prob_team1": 0.7341,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816927": {
+      "team1_name": "Lynn Vision",
+      "team2_name": "HEROIC",
+      "recorded_at": "2026-11-27T02:54:56Z",
+      "starts_at": "2026-11-27T06:00:00Z",
+      "prob_team1": 0.5441,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816928": {
+      "team1_name": "Imperial",
+      "team2_name": "Wildcard",
+      "recorded_at": "2026-11-27T02:54:56Z",
+      "starts_at": "2026-11-27T08:30:00Z",
+      "prob_team1": 0.5055,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816929": {
+      "team1_name": "M80",
+      "team2_name": "100 Thieves",
+      "recorded_at": "2026-11-27T02:54:56Z",
+      "starts_at": "2026-11-27T11:00:00Z",
+      "prob_team1": 0.5136,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816926": {
+      "team1_name": "Wildcard",
+      "team2_name": "Chinggis Warriors",
+      "recorded_at": "2026-11-26T09:37:39Z",
+      "starts_at": "2026-11-26T11:00:00Z",
+      "prob_team1": 0.5316,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816925": {
+      "team1_name": "Imperial",
+      "team2_name": "Liquid",
+      "recorded_at": "2026-11-26T09:37:39Z",
+      "starts_at": "2026-11-26T11:00:00Z",
+      "prob_team1": 0.4059,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816922": {
+      "team1_name": "M80",
+      "team2_name": "Eternal Fire",
+      "recorded_at": "2026-11-26T00:27:44Z",
+      "starts_at": "2026-11-26T06:00:00Z",
+      "prob_team1": 0.6766,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816921": {
+      "team1_name": "HEROIC",
+      "team2_name": "FaZe",
+      "recorded_at": "2026-11-26T00:27:44Z",
+      "starts_at": "2026-11-26T06:00:00Z",
+      "prob_team1": 0.3879,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816924": {
+      "team1_name": "100 Thieves",
+      "team2_name": "9z",
+      "recorded_at": "2026-11-26T00:27:44Z",
+      "starts_at": "2026-11-26T08:30:00Z",
+      "prob_team1": 0.3999,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816923": {
+      "team1_name": "Lynn Vision",
+      "team2_name": "PVISION",
+      "recorded_at": "2026-11-26T00:27:44Z",
+      "starts_at": "2026-11-26T08:30:00Z",
+      "prob_team1": 0.6813,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816914": {
+      "team1_name": "HEROIC",
+      "team2_name": "M80",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T06:00:00Z",
+      "prob_team1": 0.4044,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816913": {
+      "team1_name": "Eternal Fire",
+      "team2_name": "100 Thieves",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T06:00:00Z",
+      "prob_team1": 0.3352,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816916": {
+      "team1_name": "PVISION",
+      "team2_name": "FaZe",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T07:00:00Z",
+      "prob_team1": 0.3588,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816915": {
+      "team1_name": "Wildcard",
+      "team2_name": "Lynn Vision",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T07:00:00Z",
+      "prob_team1": 0.3989,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816918": {
+      "team1_name": "9z",
+      "team2_name": "DENDELE CS",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T08:00:00Z",
+      "prob_team1": 0.695,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816917": {
+      "team1_name": "Imperial",
+      "team2_name": "FlyQuest",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T08:00:00Z",
+      "prob_team1": 0.5037,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816920": {
+      "team1_name": "NIP",
+      "team2_name": "Liquid",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T10:30:00Z",
+      "prob_team1": 0.398,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816919": {
+      "team1_name": "GOSH",
+      "team2_name": "Chinggis Warriors",
+      "recorded_at": "2026-11-25T04:55:50Z",
+      "starts_at": "2026-11-25T10:30:00Z",
+      "prob_team1": 0.4879,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816912": {
+      "team1_name": "FaZe",
+      "team2_name": "GOSH",
+      "recorded_at": "2026-11-24T11:01:15Z",
+      "starts_at": "2026-11-24T12:00:00Z",
+      "prob_team1": 0.6411,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1816911": {
+      "team1_name": "Liquid",
+      "team2_name": "Wildcard",
+      "recorded_at": "2026-11-24T11:01:15Z",
+      "starts_at": "2026-11-24T12:00:00Z",
+      "prob_team1": 0.6158,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789257": {
+      "team1_name": "HEROIC",
+      "team2_name": "Imperial",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T04:00:00Z",
+      "prob_team1": 0.5015,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789254": {
+      "team1_name": "9z",
+      "team2_name": "Lynn Vision",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T04:00:00Z",
+      "prob_team1": 0.5859,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789258": {
+      "team1_name": "NIP",
+      "team2_name": "M80",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T05:00:00Z",
+      "prob_team1": 0.4432,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789253": {
+      "team1_name": "100 Thieves",
+      "team2_name": "Chinggis Warriors",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T05:00:00Z",
+      "prob_team1": 0.5874,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789260": {
+      "team1_name": "Liquid",
+      "team2_name": "GOSH",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T06:00:00Z",
+      "prob_team1": 0.5503,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789259": {
+      "team1_name": "PVISION",
+      "team2_name": "DENDELE CS",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T06:00:00Z",
+      "prob_team1": 0.5,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789256": {
+      "team1_name": "FaZe",
+      "team2_name": "Wildcard",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T07:00:00Z",
+      "prob_team1": 0.6584,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1789255": {
+      "team1_name": "Eternal Fire",
+      "team2_name": "FlyQuest",
+      "recorded_at": "2026-11-24T00:58:08Z",
+      "starts_at": "2026-11-24T07:00:00Z",
+      "prob_team1": 0.3936,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762449": {
+      "team1_name": "Spirit",
+      "team2_name": "FURIA",
+      "recorded_at": "2026-11-15T02:45:13Z",
+      "starts_at": "2026-11-15T08:00:00Z",
+      "prob_team1": 0.5462,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762447": {
+      "team1_name": "Spirit",
+      "team2_name": "MOUZ",
+      "recorded_at": "2026-11-14T06:34:19Z",
+      "starts_at": "2026-11-14T08:00:00Z",
+      "prob_team1": 0.4053,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762448": {
+      "team1_name": "FURIA",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-14T06:34:19Z",
+      "starts_at": "2026-11-14T10:30:00Z",
+      "prob_team1": 0.5517,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762446": {
+      "team1_name": "G2",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-13T09:38:15Z",
+      "starts_at": "2026-11-13T10:30:00Z",
+      "prob_team1": 0.265,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762445": {
+      "team1_name": "Vitality",
+      "team2_name": "MOUZ",
+      "recorded_at": "2026-11-13T01:53:25Z",
+      "starts_at": "2026-11-13T08:00:00Z",
+      "prob_team1": 0.6032,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762453": {
+      "team1_name": "FURIA",
+      "team2_name": "Vitality",
+      "recorded_at": "2026-11-12T03:51:51Z",
+      "starts_at": "2026-11-12T04:30:00Z",
+      "prob_team1": 0.2437,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762461": {
+      "team1_name": "FUT Esports",
+      "team2_name": "MOUZ",
+      "recorded_at": "2026-11-12T03:51:51Z",
+      "starts_at": "2026-11-12T07:00:00Z",
+      "prob_team1": 0.1002,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762462": {
+      "team1_name": "Spirit",
+      "team2_name": "G2",
+      "recorded_at": "2026-11-12T03:51:51Z",
+      "starts_at": "2026-11-12T09:30:00Z",
+      "prob_team1": 0.7947,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762452": {
+      "team1_name": "Legacy",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-11T22:44:31Z",
+      "starts_at": "2026-11-12T02:00:00Z",
+      "prob_team1": 0.268,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762460": {
+      "team1_name": "MOUZ",
+      "team2_name": "G2",
+      "recorded_at": "2026-11-11T06:35:29Z",
+      "starts_at": "2026-11-11T09:30:00Z",
+      "prob_team1": 0.8716,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762450": {
+      "team1_name": "Legacy",
+      "team2_name": "FURIA",
+      "recorded_at": "2026-11-10T23:27:54Z",
+      "starts_at": "2026-11-11T02:00:00Z",
+      "prob_team1": 0.2488,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762451": {
+      "team1_name": "Vitality",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-10T23:27:54Z",
+      "starts_at": "2026-11-11T04:30:00Z",
+      "prob_team1": 0.7754,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1762459": {
+      "team1_name": "Spirit",
+      "team2_name": "FUT Esports",
+      "recorded_at": "2026-11-10T23:27:54Z",
+      "starts_at": "2026-11-11T07:00:00Z",
+      "prob_team1": 0.6649,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781486": {
+      "team1_name": "The MongolZ",
+      "team2_name": "MOUZ",
+      "recorded_at": "2026-11-08T07:26:57Z",
+      "starts_at": "2026-11-08T07:30:00Z",
+      "prob_team1": 0.2656,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781487": {
+      "team1_name": "NAVI",
+      "team2_name": "BetBoom",
+      "recorded_at": "2026-11-08T00:43:41Z",
+      "starts_at": "2026-11-08T04:00:00Z",
+      "prob_team1": 0.4855,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781484": {
+      "team1_name": "The MongolZ",
+      "team2_name": "NAVI",
+      "recorded_at": "2026-11-07T02:54:27Z",
+      "starts_at": "2026-11-07T06:30:00Z",
+      "prob_team1": 0.4041,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781485": {
+      "team1_name": "MOUZ",
+      "team2_name": "BetBoom",
+      "recorded_at": "2026-11-07T02:54:27Z",
+      "starts_at": "2026-11-07T09:45:00Z",
+      "prob_team1": 0.6117,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781482": {
+      "team1_name": "PARIVISION",
+      "team2_name": "NAVI",
+      "recorded_at": "2026-11-06T02:32:38Z",
+      "starts_at": "2026-11-06T06:30:00Z",
+      "prob_team1": 0.2878,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781483": {
+      "team1_name": "FURIA",
+      "team2_name": "BetBoom",
+      "recorded_at": "2026-11-06T02:32:38Z",
+      "starts_at": "2026-11-06T09:45:00Z",
+      "prob_team1": 0.5048,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781468": {
+      "team1_name": "NAVI",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-04T09:24:15Z",
+      "starts_at": "2026-11-04T09:30:00Z",
+      "prob_team1": 0.4895,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781463": {
+      "team1_name": "The MongolZ",
+      "team2_name": "FURIA",
+      "recorded_at": "2026-11-04T09:24:15Z",
+      "starts_at": "2026-11-04T09:30:00Z",
+      "prob_team1": 0.3264,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781475": {
+      "team1_name": "BetBoom",
+      "team2_name": "Aurora",
+      "recorded_at": "2026-11-04T01:27:25Z",
+      "starts_at": "2026-11-04T02:00:00Z",
+      "prob_team1": 0.5621,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781474": {
+      "team1_name": "Liquid",
+      "team2_name": "TYLOO",
+      "recorded_at": "2026-11-04T01:27:25Z",
+      "starts_at": "2026-11-04T02:00:00Z",
+      "prob_team1": 0.5786,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781467": {
+      "team1_name": "HEROIC",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-04T01:27:25Z",
+      "starts_at": "2026-11-04T04:30:00Z",
+      "prob_team1": 0.1456,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781466": {
+      "team1_name": "NAVI",
+      "team2_name": "B8",
+      "recorded_at": "2026-11-04T01:27:25Z",
+      "starts_at": "2026-11-04T04:30:00Z",
+      "prob_team1": 0.7553,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781471": {
+      "team1_name": "MOUZ",
+      "team2_name": "PARIVISION",
+      "recorded_at": "2026-11-04T01:27:25Z",
+      "starts_at": "2026-11-04T07:00:00Z",
+      "prob_team1": 0.8028,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781465": {
+      "team1_name": "FaZe",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-03T06:55:16Z",
+      "starts_at": "2026-11-03T07:00:00Z",
+      "prob_team1": 0.2492,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781461": {
+      "team1_name": "The MongolZ",
+      "team2_name": "HEROIC",
+      "recorded_at": "2026-11-03T06:55:16Z",
+      "starts_at": "2026-11-03T08:00:00Z",
+      "prob_team1": 0.7625,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781464": {
+      "team1_name": "Legacy",
+      "team2_name": "B8",
+      "recorded_at": "2026-11-03T06:55:16Z",
+      "starts_at": "2026-11-03T09:30:00Z",
+      "prob_team1": 0.5501,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781462": {
+      "team1_name": "FURIA",
+      "team2_name": "NAVI",
+      "recorded_at": "2026-11-03T06:55:16Z",
+      "starts_at": "2026-11-03T09:30:00Z",
+      "prob_team1": 0.5475,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781473": {
+      "team1_name": "Aurora",
+      "team2_name": "G2",
+      "recorded_at": "2026-11-02T23:38:27Z",
+      "starts_at": "2026-11-03T02:00:00Z",
+      "prob_team1": 0.6816,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781470": {
+      "team1_name": "Liquid",
+      "team2_name": "PARIVISION",
+      "recorded_at": "2026-11-02T23:38:27Z",
+      "starts_at": "2026-11-03T02:00:00Z",
+      "prob_team1": 0.3868,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781472": {
+      "team1_name": "TYLOO",
+      "team2_name": "9z",
+      "recorded_at": "2026-11-02T23:38:27Z",
+      "starts_at": "2026-11-03T04:30:00Z",
+      "prob_team1": 0.2861,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1781469": {
+      "team1_name": "MOUZ",
+      "team2_name": "BetBoom",
+      "recorded_at": "2026-11-02T23:38:27Z",
+      "starts_at": "2026-11-03T04:30:00Z",
+      "prob_team1": 0.6103,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399860": {
+      "team1_name": "9z",
+      "team2_name": "BetBoom",
+      "recorded_at": "2026-11-02T06:16:44Z",
+      "starts_at": "2026-11-02T07:00:00Z",
+      "prob_team1": 0.3252,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399857": {
+      "team1_name": "FURIA",
+      "team2_name": "FaZe",
+      "recorded_at": "2026-11-02T06:16:44Z",
+      "starts_at": "2026-11-02T07:00:00Z",
+      "prob_team1": 0.7777,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399859": {
+      "team1_name": "MOUZ",
+      "team2_name": "TYLOO",
+      "recorded_at": "2026-11-02T06:16:44Z",
+      "starts_at": "2026-11-02T09:30:00Z",
+      "prob_team1": 0.8917,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "pandascore:1761573": {
+      "team1_name": "NAVI",
+      "team2_name": "Falcons",
+      "recorded_at": "2026-11-02T06:16:44Z",
+      "starts_at": "2026-11-02T09:30:00Z",
+      "prob_team1": 0.4127,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399862": {
+      "team1_name": "PARIVISION",
+      "team2_name": "G2",
+      "recorded_at": "2026-11-02T02:04:47Z",
+      "starts_at": "2026-11-02T04:30:00Z",
+      "prob_team1": 0.4192,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399861": {
+      "team1_name": "Aurora",
+      "team2_name": "Liquid",
+      "recorded_at": "2026-11-02T02:04:47Z",
+      "starts_at": "2026-11-02T04:30:00Z",
+      "prob_team1": 0.7636,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399856": {
+      "team1_name": "HEROIC",
+      "team2_name": "B8",
+      "recorded_at": "2026-11-02T01:39:12Z",
+      "starts_at": "2026-11-02T02:00:00Z",
+      "prob_team1": 0.2837,
+      "model": "bounded-elo-vrs-v1"
+    },
+    "hltv:2399855": {
+      "team1_name": "Legacy",
+      "team2_name": "The MongolZ",
+      "recorded_at": "2026-11-02T01:39:12Z",
+      "starts_at": "2026-11-02T02:00:00Z",
+      "prob_team1": 0.5402,
+      "model": "bounded-elo-vrs-v1"
+    }
+  }
+}

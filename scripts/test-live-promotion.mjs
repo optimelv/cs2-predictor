@@ -64,3 +64,40 @@ const providerResult = {match_id:"pandascore:1",status:"finished",event_name:"IE
 assert.throws(()=>historyRowsFromLive({source:"pandascore",matches:[providerResult]}),/activation/);
 assert.equal(historyRowsFromLive({source:"pandascore",model_eligible_since_utc:"2026-11-02T00:00:00Z",matches:[providerResult]}).length,0);
 assert.equal(historyRowsFromLive({source:"pandascore",model_eligible_since_utc:"2026-11-01T00:00:00Z",matches:[providerResult]}).length,1);
+
+import { rememberForecasts, attachForecast, combine } from "./circuit-data.mjs";
+import { mergeHistoryMatches as updateArchive } from "../docs/lib/history.js";
+
+{
+  const home = { match_id: "pandascore:34", team1_name: "Alpha", team2_name: "Beta", status:"upcoming", prob_team1:0.6, starts_at:"2026-12-01T10:00:00Z", tier:"tier_1" };
+  const journal = {};
+  const capture = (changes, stamp) => rememberForecasts(journal, {
+    generated_at_utc: "2026-12-01T09:00:00Z", upcoming_predictions: [{...home,...changes}]
+  },stamp);
+  const stamp = "2026-12-01T09:01:00Z";
+  capture({},home.starts_at);
+  capture({status:"live"},stamp);
+  capture({prob_team1:null},stamp);
+  capture({},"2026-12-01T08:30:00Z");
+  assert.deepEqual(journal,{});
+  capture({},stamp);
+  capture({},"2026-12-01T09:12:00Z");
+  const saved = journal[home.match_id];
+  assert.equal(saved.recorded_at, stamp);
+  for(const changes of [{team1_name:"Other"},{starts_at:stamp},{forfeit:true}]) {
+    const row={...home,...changes};
+    attachForecast(row,saved);
+    assert.equal(row.forecast,undefined);
+  }
+  const done = {...home,status:"finished",score1:2,score2:0,winner_name:"Alpha",maps:[{map_name:"Dust2"}],game_results:[{},{}],lineups:{team1:["a"]},match_date:"2026-12-01"};
+  attachForecast(done,saved);
+  assert.equal(done.forecast.prob_team1,0.6);
+  const savedArchive={contract_version:"1.0",matches:[done]};
+  const revised = (delta) => updateArchive(savedArchive,[{...home,maps:[],score1:2,score2:0,...delta}]).matches[0];
+  assert.equal(revised({}).maps.length,1);
+  assert.equal(revised({score2:1}).maps.length,0);
+  assert.equal(revised({score2:1}).game_results,undefined);
+  assert.equal(revised({team2_name:"Other"}).forecast,undefined);
+  assert.equal(revised({team1_name:"Other"}).lineups.team1.length,0);
+  assert.throws(()=>combine({matches:[],source:"pandascore"},{matches:[{}],source:"other"}), /activation mismatch/);
+}

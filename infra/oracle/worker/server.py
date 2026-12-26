@@ -987,7 +987,14 @@ def player_profile_payload(path: Path | None = None) -> dict[str, Any]:
 
 
 def archived_result(match: dict[str, Any]) -> dict[str, Any] | None:
-    if match.get("status") != "finished" or not str(match.get("match_id", "")).startswith("hltv:"):
+    panda = match.get("source") == "pandascore"
+    if panda and (type(match.get("pandascore_match_id")) is not int
+                  or match.get("source_match_id") != f"pandascore:{match['pandascore_match_id']}"
+                  or match.get("product_tier") not in {"tier_1", "tier_2"}
+                  or match.get("match_id") != match["source_match_id"] and not str(match.get("match_id")).startswith("hltv:")
+                  or any(type(match.get(k)) is not int for k in ("score1", "score2"))):
+        return None
+    if match.get("status") != "finished" or not (panda or str(match.get("match_id", "")).startswith("hltv:")):
         return None
     try:
         stamp = datetime.fromisoformat(str(match.get("starts_at", "")).replace("Z", "+00:00"))
@@ -997,6 +1004,10 @@ def archived_result(match: dict[str, Any]) -> dict[str, Any] | None:
     if stamp.tzinfo is None or stamp.year < 2024 or stamp > datetime.now(timezone.utc) + timedelta(minutes=5) or min(score1, score2) < 0 or not match.get("team1_name") or not match.get("team2_name") or (score1 == score2 and match.get("winner_name")):
         return None
     item = {key: match.get(key) for key in ("match_id", "hltv_match_id", "source_url", "event_id", "event_name", "product_tier", "team1_name", "team2_name", "starts_at", "series_format", "status", "score1", "score2", "winner_name")}
+    if panda:
+        if score1 == score2 or match.get("winner_name") != match["team1_name" if score1 > score2 else "team2_name"]:
+            return None
+        item.update({key: match[key] for key in ("source", "source_match_id", "pandascore_match_id", "stage_name", "round_name", "source_modified_at_utc", "game_results", "forfeit") if match.get(key)})
     item.update({key: match[key] for key in ("maps", "map_results", "lineups", "player_stats", "veto_text", "event_url", "detail_fetched_at_utc") if match.get(key)})
     return item
 
@@ -1008,9 +1019,16 @@ def record_results(matches: list[dict[str, Any]], path: Path | None = None) -> i
             item = archived_result(match)
             if item is None:
                 continue
-            previous = connection.execute("SELECT payload FROM observed_results WHERE match_id=?", (item["match_id"],)).fetchone()
+            storage_id = item.get("source_match_id", item["match_id"])
+            previous = connection.execute("SELECT payload FROM observed_results WHERE match_id=?", (storage_id,)).fetchone()
             if previous:
                 old = json.loads(previous[0])
+                if item.get("source") == "pandascore":
+                    if (old.get("source_modified_at_utc") or "") > (item.get("source_modified_at_utc") or ""):
+                        continue
+                    item["match_id"] = old["match_id"]
+                    if any(old.get(k) != item.get(k) for k in ("team1_name","team2_name","score1","score2")):
+                        old.pop("game_results", None)
                 # Keep richer detail and never replace a verified timestamp with
                 # a later envelope timestamp or a partial source card.
                 item = {**old, **{key: value for key, value in item.items() if value is not None and value != ""}}
@@ -1018,7 +1036,7 @@ def record_results(matches: list[dict[str, Any]], path: Path | None = None) -> i
                 inserted += 1
             connection.execute(
                 "INSERT OR REPLACE INTO observed_results(match_id,starts_at,last_seen_utc,payload) VALUES (?,?,?,?)",
-                (item["match_id"], item["starts_at"], utc_now(), json.dumps(item, ensure_ascii=False, sort_keys=True)),
+                (storage_id, item["starts_at"], utc_now(), json.dumps(item, ensure_ascii=False, sort_keys=True)),
             )
     return inserted
 
@@ -1028,7 +1046,10 @@ def archive_payload(path: Path | None = None) -> dict[str, Any]:
         rows = [json.loads(row[0]) for row in connection.execute("SELECT payload FROM observed_results ORDER BY starts_at, match_id")]
         meta = dict(connection.execute("SELECT key,value FROM archive_meta"))
         pages = [dict(offset=row[0], oldest_utc=row[1], newest_utc=row[2], result_count=row[3]) for row in connection.execute("SELECT offset,oldest_utc,newest_utc,result_count FROM backfill_pages ORDER BY offset")]
-    return {"ok": True, "source": "HLTV via Oracle Scrapling", "backfill_complete": meta.get("backfill_complete") == "true", "backfill_offset": int(meta.get("backfill_offset", "75")), "backfill_pages": pages, "matches": rows}
+    return {"ok": True, "source": "HLTV via Oracle Scrapling", "backfill_complete": meta.get("backfill_complete") == "true", "backfill_offset": int(meta.get("backfill_offset", "75")), "backfill_pages": pages,
+            "matches": [r for r in rows if r.get("source") != "pandascore"],
+            "pandascore": {"source": "pandascore", "model_eligible_since_utc": meta.get("pandascore_started_utc"),
+                           "matches": [r for r in rows if r.get("source") == "pandascore"]}}
 
 
 def validate_backfill_page(rows: list[dict[str, Any]], offset: int) -> list[str]:
@@ -1112,6 +1133,12 @@ async def refresh() -> None:
     state["last_attempt_utc"] = utc_now()
     try:
         snapshot = await fetch_snapshot()
+        previous = state.get("snapshot") or {}
+        if FIXTURE_PROVIDER == "pandascore" and (snapshot.get("source") != "pandascore" or not snapshot.get("matches")
+                or not pandascore.stamp(snapshot.get("model_eligible_since_utc"))
+                or not pandascore.stamp(snapshot.get("fetched_at_utc"))
+                or snapshot["fetched_at_utc"] < (previous.get("fetched_at_utc") or "")):
+            raise ValueError("PandaScore snapshot missing or regressing")
         save_snapshot(snapshot)
         state["snapshot"] = snapshot
         state["last_error"] = (snapshot.get("source_health") or {}).get("access_error")
@@ -1168,7 +1195,7 @@ async def health(_: web.Request) -> web.Response:
         fresh = -300 <= age <= max(900, POLL_SECONDS * 3)
     except (ValueError, TypeError):
         fresh = False
-    healthy = fresh and state["last_error"] is None
+    healthy = fresh and state["last_error"] is None and not state.get("result_archive_error")
     return web.json_response({
         "ok": healthy,
         "backend": "pandascore-rest" if FIXTURE_PROVIDER == "pandascore" else FETCH_BACKEND,

@@ -61,7 +61,7 @@ export function Series({
               : null,
           ]
             .filter(Boolean)
-            .join(" · ")}
+            .join(", ")}
         </p>
       )}
       <div className="series-meta">
@@ -77,13 +77,13 @@ export function Series({
       <div className="series-team" data-winner={winner === first || undefined}>
         <Team name={first} data={data} />
         <span className="score">
-          {done && match.score1 != null ? match.score1 : "—"}
+          {done && match.score1 != null ? match.score1 : "N/A"}
         </span>
       </div>
       <div className="series-team" data-winner={winner === second || undefined}>
         <Team name={second} data={data} />
         <span className="score">
-          {done && match.score2 != null ? match.score2 : "—"}
+          {done && match.score2 != null ? match.score2 : "N/A"}
         </span>
       </div>
       {!formatGuide && (
@@ -102,9 +102,9 @@ export function Series({
               ? dateLabel(match.starts_at) +
                 (timeLabel(match.starts_at) === "Time pending"
                   ? ""
-                  : " · " + timeLabel(match.starts_at))
+                  : " at " + timeLabel(match.starts_at))
               : match.match_date
-                ? dateLabel(match.match_date) + " · Time not recorded"
+                ? dateLabel(match.match_date) + ", time not recorded"
                 : "Start time unavailable"}
           </p>
           <p>

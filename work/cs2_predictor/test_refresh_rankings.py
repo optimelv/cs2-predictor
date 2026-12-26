@@ -1,13 +1,30 @@
 import copy
 import unittest
 
-from .refresh_rankings import apply_rankings
+from datetime import datetime, timezone
+from unittest.mock import Mock
+from subprocess import CalledProcessError
+from .refresh_rankings import apply_rankings, refresh
 
 
 class RefreshRankingsTests(unittest.TestCase):
     def rows(self):
         return [{"rank": i, "points": 2000-i, "team_name": f"Team {i}",
                  "roster_names": "a, b, c, d, e", "ranking_date": "2026-10-05"} for i in range(1, 31)]
+
+    def test_optional_standings_outage_preserves_verified_time(self):
+        payload = {}
+        apply_rankings(payload,self.rows(),"https://github.com/ValveSoftware/source","2026-10-14T07:00:00Z")
+        source = Mock()
+        source.list_standing_files.side_effect = CalledProcessError(22,"curl")
+        now = datetime(2026,12,10,tzinfo=timezone.utc)
+        before = copy.deepcopy(payload)
+        self.assertEqual(refresh(payload,source,now)[1],0)
+        self.assertEqual(payload,before)
+        source.list_standing_files.assert_called_once_with([2026])
+        payload["coverage"]["vrs"]["teams"].pop()
+        with self.assertRaises(ValueError):
+            refresh(payload,source,now)
 
     def test_current_inputs_update_without_changing_elo_or_historical_features(self):
         payload = {"model_state": {"teams": [{"team_name": "Team 1", "elo": 1700, "vrs_rank": 10},

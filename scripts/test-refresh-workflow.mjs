@@ -84,6 +84,13 @@ try {
     }
     assert.equal(passed, accepted, `${name} source timestamp should ${accepted ? "pass" : "fail"} the production gate`);
   }
+  const older = join(fixtureDir, "older.json");
+  const board = { ok: true, source:"pandascore", model_eligible_since_utc:"2026-01-01T00:00:00Z", contract_version:"1.1",matches:[{}], fetched_at_utc:new Date(now).toISOString() };
+  await writeFile(file, JSON.stringify(board));
+  for (const change of [{fetched_at_utc:new Date(now-60_000).toISOString()},{source:"other"},{model_eligible_since_utc:null}]) {
+    await writeFile(older, JSON.stringify({...board,...change}));
+    assert.throws(()=>execFileSync("python3",["-",older,file],{input:gate,stdio:"pipe"}));
+  }
   // Execute acquisition with a healthy cached endpoint and an unavailable health probe.
   const cachedSnapshot = join(fixtureDir, "cached-snapshot.json");
   const outputs = join(fixtureDir, "github-output");
@@ -105,7 +112,7 @@ done
 [ "\${FAIL_CACHE:-false}" != true ] || exit 22
 cp "$SNAPSHOT_FIXTURE" "$output"
 `, { mode: 0o755 });
-  const acquisition = workflow.slice(position('snapshot_path="$RUNNER_TEMP/live-snapshot.json"'), workflow.indexOf("      - name: Validate freshness"));
+  const acquisition = workflow.slice(position('snapshot_path="$RUNNER_TEMP/live-snapshot.json"'), position("      - name: Report a missing feed"));
   execFileSync("bash", ["-c", acquisition], { env: { ...process.env, PATH: `${fixtureDir}:${process.env.PATH}`, RUNNER_TEMP: fixtureDir, GITHUB_OUTPUT: outputs, SNAPSHOT_FIXTURE: cachedSnapshot }, stdio: "pipe" });
   assert.match(await readFile(outputs, "utf8"), /source=oracle/, "A temporary source-health failure must not discard the worker's verified snapshot or skip its profile cache");
   assert.match(await readFile(outputs, "utf8"), /available=true/);

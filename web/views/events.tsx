@@ -138,7 +138,7 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
             {event.end_date &&
               event.end_date !== event.start_date &&
               event.start_date && <> – {dateLabel(event.end_date)}</>}
-            {event.location && <> · {event.location}</>}
+            {event.location && <> {event.location}</>}
           </p>
         </div>
         <Follow kind="events" id={event.id} name={event.name} />
@@ -153,7 +153,7 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
           <span>Known teams</span>
         </div>
         <div>
-          <strong>{tree.lanes.length ? tree.lanes.length : "—"}</strong>
+          <strong>{tree.lanes.length ? tree.lanes.length : "N/A"}</strong>
           <span>
             {tree.lanes.length === 1 ? "Draw section" : "Draw sections"}
           </span>
@@ -456,7 +456,7 @@ export function EventList({ data }: { data: DeskData }) {
                   {e.start_date
                     ? dateLabel(e.start_date).replace(/ \d{4}$/, "")
                     : past
-                      ? "—"
+                      ? "N/A"
                       : "TBA"}
                 </strong>
                 <span>
@@ -475,7 +475,7 @@ export function EventList({ data }: { data: DeskData }) {
                   !/event schedule|pending|^(grand )?final$/i.test(
                     e.format.label,
                   )
-                    ? " · " + e.format.label
+                    ? ", " + e.format.label
                     : ""}
                 </p>
                 <div className="field-preview">

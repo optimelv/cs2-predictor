@@ -17,11 +17,11 @@ export function Scoreboard({
           {i === 1 && (
             <div className="board-score" aria-label="Series score">
               <strong data-winner={win === match.team1_name}>
-                {number(match.score1) ?? "—"}
+                {number(match.score1) ?? "N/A"}
               </strong>
               <span>:</span>
               <strong data-winner={win === match.team2_name}>
-                {number(match.score2) ?? "—"}
+                {number(match.score2) ?? "N/A"}
               </strong>
             </div>
           )}
@@ -55,11 +55,11 @@ export function MapResults({
           return (
             <tr key={m.map_name + i}>
               <td data-winner={a !== null && b !== null && a > b}>
-                {a ?? "—"}
+                {a ?? "N/A"}
               </td>
               <th scope="row">{m.map_name || "Map " + (i + 1)}</th>
               <td data-winner={a !== null && b !== null && b > a}>
-                {b ?? "—"}
+                {b ?? "N/A"}
               </td>
             </tr>
           );

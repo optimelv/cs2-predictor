@@ -219,7 +219,7 @@ function formatDateOnly(value) {
 }
 
 function setText(element, value) {
-  if (element) element.textContent = value;
+  if (element) element.textContent = String(value ?? "").replace(/\s*[\u00b7\u2014]\s*/g, ", ");
 }
 
 function updateProductUrl({ eventId, view, playerId, teamName, matchKey, pickem, hash } = {}) {
@@ -382,7 +382,7 @@ function enrichMatch(match) {
     prob_team1: probability,
     predicted_winner: match.predicted_winner || (probability >= 0.5 ? match.team1_name : match.team2_name),
     confidence: Math.max(probability, 1 - probability),
-    round: match.round || `${match.stage_name || "Scheduled series"} · ${String(match.series_format || "bo3").toUpperCase()}`,
+    round: match.round || `${match.stage_name || "Scheduled series"}, ${String(match.series_format || "bo3").toUpperCase()}`,
   };
 }
 
@@ -733,8 +733,8 @@ function matchExplanationHtml(read) {
 
 function rosterChangeHtml(read) {
   const rows = [];
-  if (read.added_players?.length) rows.push(`<span class="is-in">+ ${escapeHtml(read.added_players.join(" · "))}</span>`);
-  if (read.removed_players?.length) rows.push(`<span class="is-out">− ${escapeHtml(read.removed_players.join(" · "))}</span>`);
+  if (read.added_players?.length) rows.push(`<span class="is-in">+ ${escapeHtml(read.added_players.join(", "))}</span>`);
+  if (read.removed_players?.length) rows.push(`<span class="is-out">− ${escapeHtml(read.removed_players.join(", "))}</span>`);
   return rows.length ? `<div class="roster-changes">${rows.join("")}</div>` : "";
 }
 
@@ -818,21 +818,21 @@ function matchInsightHtml(match) {
     : "";
   return `
     <article class="match-feature">
-      <div class="insight-status"><span class="status-token is-${matchStatusGroup(call)}">${snapshotFreshness(snapshotTimestamp(appData)).fresh ? "" : "Recorded · "}${matchStatusGroup(call) === "results" ? "Result" : matchStatusGroup(call) === "live" ? "Live" : "Upcoming"}</span><div class="insight-tools"><span>${escapeHtml(call.series_format?.toUpperCase() || "BO3")} · ${escapeHtml(resultLabel)}</span>${shareControl}</div></div>
+      <div class="insight-status"><span class="status-token is-${matchStatusGroup(call)}">${snapshotFreshness(snapshotTimestamp(appData)).fresh ? "" : "Recorded, "}${matchStatusGroup(call) === "results" ? "Result" : matchStatusGroup(call) === "live" ? "Live" : "Upcoming"}</span><div class="insight-tools"><span>${escapeHtml(call.series_format?.toUpperCase() || "BO3")}, ${escapeHtml(resultLabel)}</span>${shareControl}</div></div>
       <div class="insight-event">${escapeHtml(call.event_name || "CS2 circuit")}<span>${escapeHtml(formatDate(call.starts_at))}</span></div>
       <div class="insight-matchup">
         <button type="button" data-open-team="${escapeHtml(call.team1_name)}" aria-label="Open ${escapeHtml(call.team1_name)} team profile">${teamLogoHtml(call.team1_name)}<strong>${escapeHtml(call.team1_name)}</strong><small>${team1.vrs_rank ? `#${team1.vrs_rank} world ranking` : "Team profile"}</small></button>
         <span class="match-versus">${matchStatusGroup(call) === "results" && call.score1 != null && call.score2 != null && Number(call.score1) + Number(call.score2) > 0 ? `${escapeHtml(call.score1)} : ${escapeHtml(call.score2)}` : "VS"}<small>${escapeHtml(call.series_format?.toUpperCase() || "BO3")}</small></span>
         <button type="button" data-open-team="${escapeHtml(call.team2_name)}" aria-label="Open ${escapeHtml(call.team2_name)} team profile">${teamLogoHtml(call.team2_name)}<strong>${escapeHtml(call.team2_name)}</strong><small>${team2.vrs_rank ? `#${team2.vrs_rank} world ranking` : "Team profile"}</small></button>
       </div>
-      <div class="model-comparison"><header><strong>Win probability</strong><span>${coverage === "limited" ? "Forecast unavailable" : coverage === "partial" ? "Limited-data estimate" : "Model estimate"}</span></header><div><span class="probability-side"><b>${coverage === "limited" ? "—" : formatPercent(probability)}</b><span>${escapeHtml(call.team1_name)}</span></span><span class="probability-side"><b>${coverage === "limited" ? "—" : formatPercent(1 - probability)}</b><span>${escapeHtml(call.team2_name)}</span></span></div>${coverage === "limited" ? "" : `<i aria-hidden="true"><b style="width:${Math.round(probability * 100)}%"></b></i>`}</div>
-      ${matchStatusGroup(call) === "results" ? '<p class="match-estimate-note">Completed series · Probabilities use the loaded model snapshot and are not a verified pre-match forecast.</p>' : ""}
+      <div class="model-comparison"><header><strong>Win probability</strong><span>${coverage === "limited" ? "Forecast unavailable" : coverage === "partial" ? "Limited-data estimate" : "Model estimate"}</span></header><div><span class="probability-side"><b>${coverage === "limited" ? "N/A" : formatPercent(probability)}</b><span>${escapeHtml(call.team1_name)}</span></span><span class="probability-side"><b>${coverage === "limited" ? "N/A" : formatPercent(1 - probability)}</b><span>${escapeHtml(call.team2_name)}</span></span></div>${coverage === "limited" ? "" : `<i aria-hidden="true"><b style="width:${Math.round(probability * 100)}%"></b></i>`}</div>
+      ${matchStatusGroup(call) === "results" ? '<p class="match-estimate-note">Completed series, Probabilities use the loaded model snapshot and are not a verified pre-match forecast.</p>' : ""}
       <div class="pick-console is-${escapeHtml(savedState)} ${savedPick && unchanged ? "is-saved" : ""}">
         <div><span>Your pick</span><strong>${savedPick && unchanged ? `✓ ${escapeHtml(savedPick.team_name)} saved` : matchStatusGroup(call) === "results" ? "This series has ended" : eligibility.allowed ? "Who takes the series?" : "Picks paused"}</strong></div>
         <section>
           ${[call.team1_name, call.team2_name].map((name) => `<button type="button"${disabledPick} aria-pressed="${draft === name}" class="pick-side ${draft === name ? "is-active" : ""}" data-draft-match-pick="${escapeHtml(name)}">${teamLogoHtml(name)}<span>${escapeHtml(name)}</span><i aria-hidden="true">${draft === name ? "✓" : "+"}</i></button>`).join("")}
         </section>
-        <div class="pick-save-row"><small role="status">${savedPick ? savedState === "won" ? "Correct call" : savedState === "lost" ? "Missed call" : `Saved on this device · ${formatDate(savedPick.saved_at)}` : matchStatusGroup(call) === "results" ? "Picks closed at match start." : escapeHtml(eligibility.reason)}</small><button class="save-pick" type="button" data-save-match-pick="${escapeHtml(draft)}" ${!eligibility.allowed || !draft || unchanged ? "disabled" : ""}>${savedPick && unchanged ? "✓ Saved" : "Save pick"}</button>${savedPick ? `<button type="button" class="pick-remove" data-remove-match-pick aria-label="Remove saved pick">Remove</button>` : ""}</div>
+        <div class="pick-save-row"><small role="status">${savedPick ? savedState === "won" ? "Correct call" : savedState === "lost" ? "Missed call" : `Saved on this device, ${formatDate(savedPick.saved_at)}` : matchStatusGroup(call) === "results" ? "Picks closed at match start." : escapeHtml(eligibility.reason)}</small><button class="save-pick" type="button" data-save-match-pick="${escapeHtml(draft)}" ${!eligibility.allowed || !draft || unchanged ? "disabled" : ""}>${savedPick && unchanged ? "✓ Saved" : "Save pick"}</button>${savedPick ? `<button type="button" class="pick-remove" data-remove-match-pick aria-label="Remove saved pick">Remove</button>` : ""}</div>
         ${savedPick && !eligibility.allowed ? `<small>${escapeHtml(eligibility.reason)}</small>` : ""}
       </div>
     </article>
@@ -869,7 +869,7 @@ function matchRowHtml(match, rowIndex = 0) {
         <span>${teamLogoHtml(call.team1_name)}<strong>${escapeHtml(call.team1_name)}</strong></span>
         <span>${teamLogoHtml(call.team2_name)}<strong>${escapeHtml(call.team2_name)}</strong></span>
       </span>
-      <span class="match-row-call"><small>${pick ? `your pick · ${pickState}` : status === "results" ? "current estimate" : coverage === "full" ? "model pick" : coverage === "partial" ? "low data" : "rating pending"}</small><strong>${pick ? escapeHtml(pick.team_name) : coverage === "limited" ? "Pending" : `${escapeHtml(call.predicted_winner)} · ${formatPercent(matchConfidence(call))}`}</strong></span>
+      <span class="match-row-call"><small>${pick ? `your pick, ${pickState}` : status === "results" ? "current estimate" : coverage === "full" ? "model pick" : coverage === "partial" ? "low data" : "rating pending"}</small><strong>${pick ? escapeHtml(pick.team_name) : coverage === "limited" ? "Pending" : `${escapeHtml(call.predicted_winner)}, ${formatPercent(matchConfidence(call))}`}</strong></span>
       <span class="match-open" aria-hidden="true">${isSelected ? "Selected" : "View"}</span>
     </button>
   `;
@@ -886,7 +886,7 @@ function renderMatchToolbar(matches) {
         return `<button type="button" aria-pressed="${selectedMatchDateKey === key}" class="${selectedMatchDateKey === key ? "is-active" : ""}" data-match-day="${escapeHtml(key)}">${selectedMatchDateKey === key ? '<i class="selection-indicator" aria-hidden="true"></i>' : ""}<span>${escapeHtml(slateDayLabel(key))}</span><strong>${new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit" }).format(date)}</strong></button>`;
       }).join("")}
     </div>
-    <label class="match-day-select"><span class="sr-only">Match date</span><select id="matchDaySelect" aria-label="Match date">${[...new Set(matches.map((match) => localDateKey(match.starts_at)))].sort().map(key => `<option value="${escapeHtml(key)}" ${selectedMatchDateKey === key ? "selected" : ""}>${escapeHtml(slateDayLabel(key))} · ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(dateFromKey(key))}</option>`).join("")}</select></label>
+    <label class="match-day-select"><span class="sr-only">Match date</span><select id="matchDaySelect" aria-label="Match date">${[...new Set(matches.map((match) => localDateKey(match.starts_at)))].sort().map(key => `<option value="${escapeHtml(key)}" ${selectedMatchDateKey === key ? "selected" : ""}>${escapeHtml(slateDayLabel(key))}, ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(dateFromKey(key))}</option>`).join("")}</select></label>
     <div class="match-status-filters" role="group" aria-label="Match status">
       ${["all", "following", "live", "upcoming", "results", "picks"].map((filter) => `<button type="button" aria-pressed="${currentMatchFilter === filter}" class="${currentMatchFilter === filter ? "is-active" : ""}" data-match-filter="${filter}">${currentMatchFilter === filter ? '<i class="selection-indicator" aria-hidden="true"></i>' : ""}${filter === "all" ? "All matches" : filter === "following" ? "Following" : filter === "picks" ? `My picks ${Object.keys(savedPicks).length || ""}` : filter.charAt(0).toUpperCase() + filter.slice(1)}</button>`).join("")}
     </div>
@@ -974,7 +974,7 @@ function renderDeciders(matches, { selectionOnly = false } = {}) {
   els.deciderGrid.innerHTML = `
     ${matchInsightHtml(selected)}
     <details class="match-list-pane" ${matchMedia("(min-width: 801px)").matches ? "open" : ""}>
-      <summary><span>Match lineup · ${visible.length} ${currentMatchFilter === "picks" ? "saved picks" : "series"}</span><strong>${currentMatchFilter === "picks" ? "Your saved picks" : escapeHtml(new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" }).format(dateFromKey(targetDate)))}</strong></summary>
+      <summary><span>Match lineup, ${visible.length} ${currentMatchFilter === "picks" ? "saved picks" : "series"}</span><strong>${currentMatchFilter === "picks" ? "Your saved picks" : escapeHtml(new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" }).format(dateFromKey(targetDate)))}</strong></summary>
       <div class="match-row-list">${visible.map(matchRowHtml).join("")}</div>
     </details>
   `;
@@ -1040,7 +1040,7 @@ function vetoMapCardHtml(mapName, state, recommendation) {
   const available = state.available.includes(mapName);
   const selectable = available && !state.complete;
   const stateLabel = pendingVetoMap === mapName && !action ? "Selected" : action ? (action.action === "ban" ? "Banned" : action.action === "pick" ? `Pick ${state.actions.filter((row) => row.action === "pick").indexOf(action) + 1}` : "Decider") : recommendation === mapName ? "Recommended" : "Available";
-  return `<button type="button" aria-label="${escapeHtml(mapName)} · ${escapeHtml(stateLabel)}" aria-pressed="${pendingVetoMap === mapName}" class="veto-map-card ${pendingVetoMap === mapName ? "is-selected" : ""} ${action ? `is-${action.action}` : ""} ${recommendation === mapName && !action ? "is-recommended" : ""}" ${selectable ? `data-veto-map="${escapeHtml(mapName)}"` : "disabled"}>
+  return `<button type="button" aria-label="${escapeHtml(mapName)}, ${escapeHtml(stateLabel)}" aria-pressed="${pendingVetoMap === mapName}" class="veto-map-card ${pendingVetoMap === mapName ? "is-selected" : ""} ${action ? `is-${action.action}` : ""} ${recommendation === mapName && !action ? "is-recommended" : ""}" ${selectable ? `data-veto-map="${escapeHtml(mapName)}"` : "disabled"}>
     <header><span>${escapeHtml(stateLabel)}</span><strong>${escapeHtml(mapName)}</strong></header>
     ${!evidence && firstVeto.ban_share == null && secondVeto.ban_share == null
       ? '<p class="map-no-history">No map or veto history</p>'
@@ -1069,7 +1069,7 @@ function vetoLabHtml(match, state) {
   return `
     <section class="veto-lab-hero">
       <div class="veto-lab-match">
-        <span>${escapeHtml(match.event_name || "CS2 circuit")} · ${escapeHtml(String(match.series_format || "bo3").toUpperCase())}</span>
+        <span>${escapeHtml(match.event_name || "CS2 circuit")}, ${escapeHtml(String(match.series_format || "bo3").toUpperCase())}</span>
         <div><strong>${teamLogoHtml(match.team1_name)}${escapeHtml(match.team1_name)}</strong><i>vs</i><strong>${escapeHtml(match.team2_name)}${teamLogoHtml(match.team2_name)}</strong></div>
       </div>
       <div class="veto-lab-output">
@@ -1078,8 +1078,8 @@ function vetoLabHtml(match, state) {
         <div><span>${state.complete ? "Scenario result" : "Current scenario"}</span><strong>${formatPercent(Math.max(read.prob_team1, 1 - read.prob_team1))}</strong><small>${escapeHtml(pickedWinner)}</small></div>
       </div>
     </section>
-    <p class="veto-source-note">${eventForMatch(match)?.map_pool?.length ? "Using the event's published map pool." : "Simulation uses the model snapshot's map pool; the event pool is unverified."} ${snapshotFreshness(snapshotTimestamp(appData)).fresh ? "" : "Historical data — this is not a live forecast."}</p>
-    ${officialMaps.length ? `<div class="veto-official-strip"><span>Published maps</span><strong>${officialMaps.map(escapeHtml).join(" · ")}</strong><small>Simulation choices do not change the published match.</small></div>` : ""}
+    <p class="veto-source-note">${eventForMatch(match)?.map_pool?.length ? "Using the event's published map pool." : "Simulation uses the model snapshot's map pool; the event pool is unverified."} ${snapshotFreshness(snapshotTimestamp(appData)).fresh ? "" : "This forecast uses historical data."}</p>
+    ${officialMaps.length ? `<div class="veto-official-strip"><span>Published maps</span><strong>${officialMaps.map(escapeHtml).join(", ")}</strong><small>Simulation choices do not change the published match.</small></div>` : ""}
     <section class="veto-workbench">
       <div class="veto-sequence-panel">
         <header><div><span>${state.complete ? "Scenario complete" : `Step ${state.actions.length + 1} of ${state.steps.length}`}</span><strong>${escapeHtml(vetoActionLabel(next))}</strong></div><small>${escapeHtml(state.firstTeam)} acts first</small></header>
@@ -1104,13 +1104,13 @@ function vetoLabHtml(match, state) {
       </aside>
     </section>
     <section class="veto-map-matrix">
-      <header><div><span>Map pool</span><strong>${next ? `Choose ${next.action} for ${next.actor}` : "Veto complete"}</strong></div><small>Map win rate · historical ban share · combined sample</small></header>
+      <header><div><span>Map pool</span><strong>${next ? `Choose ${next.action} for ${next.actor}` : "Veto complete"}</strong></div><small>Map win rate, historical ban share, combined sample</small></header>
       <div>${state.pool.map((mapName) => vetoMapCardHtml(mapName, state, recommendation)).join("")}</div>
     </section>
-    <details class="veto-history-details"><summary>History behind this scenario</summary><p>${escapeHtml(match.team1_name)}: ${firstVeto.sample_matches || 0} tracked vetoes · ${escapeHtml(match.team2_name)}: ${secondVeto.sample_matches || 0} tracked vetoes.</p><p>${candidateEvidence ? "Suggestions use the available map and veto history. Small samples remain uncertain." : "No supported map recommendation is available. You can still explore choices; the scenario uses the available model priors."}</p></details>
+    <details class="veto-history-details"><summary>History behind this scenario</summary><p>${escapeHtml(match.team1_name)}: ${firstVeto.sample_matches || 0} tracked vetoes, ${escapeHtml(match.team2_name)}: ${secondVeto.sample_matches || 0} tracked vetoes.</p><p>${candidateEvidence ? "Suggestions use the available map and veto history. Small samples remain uncertain." : "No supported map recommendation is available. You can still explore choices; the scenario uses the available model priors."}</p></details>
     <section class="veto-map-outlook">
       <header><span>Series map order</span><strong>${state.complete ? `${escapeHtml(pickedWinner)} ${formatPercent(Math.max(read.prob_team1, 1 - read.prob_team1))}` : "Updates with every action"}</strong></header>
-      <div>${read.maps.map((row, index) => `<article><span>Map ${index + 1}</span><strong>${escapeHtml(row.map_name)}</strong><div><b>${escapeHtml(match.team1_name)} ${formatPercent(row.prob_team1)}</b><i style="--map-share:${Math.round(row.prob_team1 * 100)}%"></i><b>${formatPercent(1 - row.prob_team1)} ${escapeHtml(match.team2_name)}</b></div><small>${row.evidence_maps} historical maps · ${row.evidence} evidence</small></article>`).join("") || `<div class="veto-outlook-empty">Picks appear here as the veto develops.</div>`}</div>
+      <div>${read.maps.map((row, index) => `<article><span>Map ${index + 1}</span><strong>${escapeHtml(row.map_name)}</strong><div><b>${escapeHtml(match.team1_name)} ${formatPercent(row.prob_team1)}</b><i style="--map-share:${Math.round(row.prob_team1 * 100)}%"></i><b>${formatPercent(1 - row.prob_team1)} ${escapeHtml(match.team2_name)}</b></div><small>${row.evidence_maps} historical maps, ${row.evidence} evidence</small></article>`).join("") || `<div class="veto-outlook-empty">Picks appear here as the veto develops.</div>`}</div>
     </section>
     <div class="veto-commit-bar"><div><strong>${state.complete ? "Your map path is set." : pendingVetoMap ? `${escapeHtml(pendingVetoMap)} selected` : "Choose a map above"}</strong><small>${state.complete ? "Undo any step to try another route." : "A scenario only. The real match stays unchanged."}</small></div><button type="button" data-veto-commit ${!pendingVetoMap || state.complete ? "disabled" : ""}>${pendingVetoMap && next ? `${next.action === "ban" ? "Ban" : "Pick"} ${escapeHtml(pendingVetoMap)}` : state.complete ? "Complete" : "Select a map"}</button></div>`;
 }
@@ -1456,14 +1456,14 @@ function syncMajorCopy(stage3, event = activeEvent()) {
   if (!eventHasMajorBoard(event)) {
     document.body.classList.remove("stage-complete");
     if (els.playoffTab) els.playoffTab.hidden = true;
-    setText(els.eventPhaseLabel, event ? `${event.display_status || event.status || "scheduled"} · ${event.event_type || "CS2 event"}` : "Event room");
+    setText(els.eventPhaseLabel, event ? `${event.display_status || event.status || "scheduled"}, ${event.event_type || "CS2 event"}` : "Event room");
     setText(els.projectionTitle, event ? event.name : "Choose an event.");
     setText(els.projectionIntro, event
-      ? `${eventDateRange(event)} · ${event.location || "Location TBA"} · ${event.format?.label || "Format pending"}`
+      ? `${eventDateRange(event)}, ${event.location || "Location TBA"}, ${event.format?.label || "Format pending"}`
       : "Choose a covered event to open its forecast.");
     setText(els.boardStageTitle, event ? event.current_stage || event.format?.label || "Event forecast" : "Choose a covered event.");
     setText(els.routeIntro, event
-      ? `${event.participants?.length || 0} teams · ${activeEventCalls(event).length} tracked series · ${(event.map_pool || []).length} maps`
+      ? `${event.participants?.length || 0} teams, ${activeEventCalls(event).length} tracked series, ${(event.map_pool || []).length} maps`
       : "Select an event from the calendar.");
     setText(els.currentStageTab, "Event outlook");
     setText(els.playoffTab, "Bracket forecast");
@@ -1584,7 +1584,7 @@ function renderGenericEventBoard(event) {
     <div class="event-room">
       <header class="event-room-hero">
         <div>
-          <span>${escapeHtml(event.display_status || event.status || "scheduled")} · ${productTierForEvent(event) === "tier_1" ? "Tier 1" : "Tier 2"} · ${escapeHtml(event.event_type || "TBA")}</span>
+          <span>${escapeHtml(event.display_status || event.status || "scheduled")}, ${productTierForEvent(event) === "tier_1" ? "Tier 1" : "Tier 2"}, ${escapeHtml(event.event_type || "TBA")}</span>
           <h4>${escapeHtml(event.name)}</h4>
           <div class="event-room-actions">
             ${watchButtonHtml("events", event.id, event.name, "event-follow")}
@@ -1653,7 +1653,7 @@ function projectedOpeningMatches(event) {
     pairs.push({
       event_id: event.id,
       event_name: event.name,
-      stage_name: event.format?.type === "single_elimination" ? `Opening round · Match ${index + 1}` : `Projected pairing ${index + 1}`,
+      stage_name: event.format?.type === "single_elimination" ? `Opening round, Match ${index + 1}` : `Projected pairing ${index + 1}`,
       series_format: "bo3",
       status: "projected",
       starts_at: event.start_date ? `${event.start_date}T12:00:00` : null,
@@ -1699,7 +1699,7 @@ function projectedEventMatches(event) {
         return {
           event_id: event.id,
           event_name: event.name,
-          stage_name: `${group.name} · Opening ${index + 1}`,
+          stage_name: `${group.name}, Opening ${index + 1}`,
           series_format: "bo3",
           status: "projected",
           starts_at: event.start_date ? `${event.start_date}T12:00:00` : null,
@@ -1979,7 +1979,7 @@ function projectedFormatLanes(event) {
 function bracketSourceLabel(source) {
   if (!source?.slot_id) return "TBD";
   const matchNumber = source.slot_id.match(/:m(\d+)$/)?.[1] || "";
-  return `${source.outcome === "loser" ? "Loser" : "Winner"}${matchNumber ? ` · Match ${matchNumber}` : " · prior round"}`;
+  return `${source.outcome === "loser" ? "Loser" : "Winner"}${matchNumber ? `, Match ${matchNumber}` : ", prior round"}`;
 }
 
 function formatBracketTeamHtml(match, side) {
@@ -2066,7 +2066,7 @@ function eventOverviewHtml(event) {
         <header><span>Title race</span><strong>${escapeHtml(event.current_stage || ((event.display_status || event.status) === "upcoming" ? "Pre-event" : "In progress"))}</strong></header>
         <div class="contender-list">${contenders.map((row) => `
           <article class="contender-row" style="--share:${Math.max(16, Math.round(row.probability * 250))}%" data-open-team="${escapeHtml(row.team_name)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(row.team_name)} team profile">
-            ${teamLogoHtml(row.team_name)}<strong>${escapeHtml(row.team_name)}</strong><span>#${row.vrs_rank || "--"} VRS · ${Math.round(row.recent * 100)} /100 form</span><b>${formatPercent(row.probability)}</b>
+            ${teamLogoHtml(row.team_name)}<strong>${escapeHtml(row.team_name)}</strong><span>#${row.vrs_rank || "--"} VRS, ${Math.round(row.recent * 100)} /100 form</span><b>${formatPercent(row.probability)}</b>
           </article>
         `).join("")}</div>
       </section>
@@ -2195,7 +2195,7 @@ function swissFormatHtml(event) {
         </article>`).join("")}
         <article class="multi-swiss-playoffs"><span>Playoffs</span><strong>${advanceCount}</strong><small>single elimination</small></article>
       </div>
-      <div class="major-stage-rule"><span>Per Swiss stage</span><strong>Five rounds maximum · BO3 advancement and elimination series</strong></div>
+      <div class="major-stage-rule"><span>Per Swiss stage</span><strong>Five rounds maximum, BO3 advancement and elimination series</strong></div>
     `;
   }
   const buckets = { perfect: teams.slice(0, 2), advance: teams.slice(2, qualifyingTeams), danger: teams.slice(-Math.max(2, Math.min(3, lossesToEliminate))) };
@@ -2263,7 +2263,7 @@ function mixedFormatHtml(event) {
     }));
   return `
     <div class="format-stage-head"><div><span>Event architecture</span><h4>${escapeHtml(event.format?.label || "Multi-stage tournament")}</h4></div><strong>${event.teams || event.participants?.length || "TBA"} teams</strong></div>
-    <div class="mixed-stage-map" style="--stage-count:${stages.length}">${stages.map((stage, index) => `<article class="is-${escapeHtml(stage.status || "pending")}" style="--stage:${index}"><span>0${index + 1} · ${escapeHtml(String(stage.type || "stage").replaceAll("_", " "))}</span><strong>${escapeHtml(stage.name || stage.label || `Stage ${index + 1}`)}</strong><small>${stage.status === "finished" ? "Complete" : index === stages.length - 1 ? "Title decided" : "Field narrows"}</small>${index < stages.length - 1 ? "<i></i>" : ""}</article>`).join("")}</div>
+    <div class="mixed-stage-map" style="--stage-count:${stages.length}">${stages.map((stage, index) => `<article class="is-${escapeHtml(stage.status || "pending")}" style="--stage:${index}"><span>0${index + 1}, ${escapeHtml(String(stage.type || "stage").replaceAll("_", " "))}</span><strong>${escapeHtml(stage.name || stage.label || `Stage ${index + 1}`)}</strong><small>${stage.status === "finished" ? "Complete" : index === stages.length - 1 ? "Title decided" : "Field narrows"}</small>${index < stages.length - 1 ? "<i></i>" : ""}</article>`).join("")}</div>
   `;
 }
 
@@ -2335,7 +2335,7 @@ function eventTeamsHtml(event) {
         const rank = row.vrs_rank || model.vrs_rank;
         const form = Number(model.recent_win_rate_10);
         const roster = playersForTeam(teamName).map((player) => player.nickname).slice(0, 5);
-        return `<article data-open-team="${escapeHtml(teamName)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(teamName)} team profile">${teamLogoHtml(teamName)}<div><strong>${escapeHtml(teamName)}</strong><span>${escapeHtml(roster.join(" · ") || row.entry || (rank ? `#${rank} VRS` : "Invited field"))}</span></div><b>${Number.isFinite(form) ? `${Math.round(form * 100)} /100` : "--"}<small title="Smoothed model indicator, not an observed win percentage.">form</small></b></article>`;
+        return `<article data-open-team="${escapeHtml(teamName)}" role="button" tabindex="0" aria-label="Open ${escapeHtml(teamName)} team profile">${teamLogoHtml(teamName)}<div><strong>${escapeHtml(teamName)}</strong><span>${escapeHtml(roster.join(", ") || row.entry || (rank ? `#${rank} VRS` : "Invited field"))}</span></div><b>${Number.isFinite(form) ? `${Math.round(form * 100)} /100` : "--"}<small title="Smoothed model indicator, not an observed win percentage.">form</small></b></article>`;
       }).join("")}</div>
     </div>
   `;
@@ -2391,7 +2391,7 @@ function updateGenericPickem(event) {
     setText(els.pickemTitle, event.champion_name ? `${event.champion_name} won ${event.name}.` : `${event.name} is complete.`);
     setText(els.pickemScoreLabel, "Official result");
     setText(els.pickemChance, "Final");
-    setText(els.pickemSummary, `${event.matches?.length || 0} verified series · ${event.participants?.length || 0} teams · ${eventDateRange(event)}`);
+    setText(els.pickemSummary, `${event.matches?.length || 0} verified series, ${event.participants?.length || 0} teams, ${eventDateRange(event)}`);
     return;
   }
   const favorite = eventContenders(event)[0];
@@ -2400,8 +2400,8 @@ function updateGenericPickem(event) {
   setText(els.pickemScoreLabel, "Title share");
   setText(els.pickemChance, favorite ? formatPercent(favorite.probability) : "--");
   setText(els.pickemSummary, event?.participants?.length
-    ? `${event.participants.length} announced teams · ${event.current_stage || event.format?.label || "event forecast"}`
-    : "Field pending · early strength read");
+    ? `${event.participants.length} announced teams, ${event.current_stage || event.format?.label || "event forecast"}`
+    : "Field pending, early strength read");
 }
 
 function activeMajorCalls() {
@@ -3036,13 +3036,13 @@ function renderEvents(events) {
       <div class="event-card-main">
         <span>${escapeHtml(event.archived ? "Verified archive" : (event.display_status || event.status) === "ongoing" ? (snapshotFreshness(snapshotTimestamp(appData)).fresh ? "Live now" : "Ongoing at last update") : (event.display_status || event.status) === "upcoming" ? "Scheduled" : (event.display_status || event.status) === "historical" ? "Historical schedule" : "Schedule pending")}</span>
         <h3>${escapeHtml(event.name || event.event_name || event.source_title || "Unnamed event")}</h3>
-        <p>${escapeHtml(event.format?.label || "Organizer format pending")} · ${escapeHtml(event.archived ? `${event.matches?.length || 0} verified series` : event.location || "Location TBA")}</p>
+        <p>${escapeHtml(event.format?.label || "Organizer format pending")}, ${escapeHtml(event.archived ? `${event.matches?.length || 0} verified series` : event.location || "Location TBA")}</p>
       </div>
       <div class="event-team-stack">${teams.length
         ? `${teams.slice(0, 5).map((teamName) => teamLogoHtml(teamName)).join("")}<span>${teamTotal > 5 ? `+${teamTotal - 5}` : `${teamTotal} teams`}</span>`
         : `<span class="event-field-status">${teamTotal ? `${teamTotal} team field` : "Field pending"}</span>`}
       </div>
-      <div class="event-card-meta"><strong>${escapeHtml(`${event.event_type || "TBA"} · ${productTierForEvent(event) === "tier_1" ? "Tier 1" : "Tier 2"}`)}</strong><span>${escapeHtml(event.archived && event.champion_name ? `${event.champion_name} won` : event.display_status === "historical" ? "Schedule retained for browsing" : event.current_stage || (event.display_status === "upcoming" ? "Starts soon" : "In progress"))}</span></div>
+      <div class="event-card-meta"><strong>${escapeHtml(`${event.event_type || "TBA"}, ${productTierForEvent(event) === "tier_1" ? "Tier 1" : "Tier 2"}`)}</strong><span>${escapeHtml(event.archived && event.champion_name ? `${event.champion_name} won` : event.display_status === "historical" ? "Schedule retained for browsing" : event.current_stage || (event.display_status === "upcoming" ? "Starts soon" : "In progress"))}</span></div>
       <button class="event-open" type="button" data-event-open="${escapeHtml(event.id || "")}" aria-label="Open ${escapeHtml(event.name || "event")}"><span aria-hidden="true"></span></button>
     `;
     const openEvent = () => selectEvent(event.id);
@@ -3063,7 +3063,7 @@ function renderEvents(events) {
 function renderEventSelector(events) {
   if (!els.eventSelector) return;
   els.eventSelector.innerHTML = events.map((event) => `
-    <option value="${escapeHtml(event.id || "")}">${escapeHtml(event.name || event.event_name || "Unnamed event")} · ${escapeHtml(event.display_status || event.status || "scheduled")}</option>
+    <option value="${escapeHtml(event.id || "")}">${escapeHtml(event.name || event.event_name || "Unnamed event")}, ${escapeHtml(event.display_status || event.status || "scheduled")}</option>
   `).join("");
   els.eventSelector.value = activeEventId || events[0]?.id || "";
 }
@@ -3080,7 +3080,7 @@ function selectEvent(eventId) {
   if (els.eventSelector) els.eventSelector.value = eventId;
   const event = activeEvent();
   setText(els.selectedEventName, event?.name || "Event desk");
-  setText(els.selectedEventMeta, `${eventDateRange(event)} · ${event?.format?.label || "Organizer format pending"}`);
+  setText(els.selectedEventMeta, `${eventDateRange(event)}, ${event?.format?.label || "Organizer format pending"}`);
   renderDynamicMajor();
   updateProductUrl({ eventId, view: activeEventView, playerId: "", teamName: "", pickem: "", hash: "featured" });
   document.querySelector("#featured")?.scrollIntoView({ block: "start", behavior: motionDuration(1) ? "smooth" : "instant" });
@@ -3098,7 +3098,7 @@ function renderRankings(vrs) {
     </div>
     ${rows.map((row) => `<div class="ranking-row" role="row">
       <span class="ranking-rank" role="cell"><b>#${row.rank}</b></span>
-      <span class="ranking-team" role="cell"><button type="button" data-open-team="${escapeHtml(row.team_name)}" aria-label="Open ${escapeHtml(row.team_name)} team profile">${teamLogoHtml(row.team_name)}<strong>${escapeHtml(row.team_name)}</strong></button><small>${escapeHtml(row.players?.join(" · ") || "Roster pending")}</small></span>
+      <span class="ranking-team" role="cell"><button type="button" data-open-team="${escapeHtml(row.team_name)}" aria-label="Open ${escapeHtml(row.team_name)} team profile">${teamLogoHtml(row.team_name)}<strong>${escapeHtml(row.team_name)}</strong></button><small>${escapeHtml(row.players?.join(", ") || "Roster pending")}</small></span>
       <span class="ranking-points" role="cell">${row.points}<small>points</small></span>
     </div>`).join("")}
   `;
@@ -3174,7 +3174,7 @@ function playerFormTimelineHtml(player, { compact = false } = {}) {
       id: player.player_id || player.nickname,
       label: player.nickname,
       points: timeline.map((row, index) => ({
-        label: `${row.date || "Date unavailable"} · vs ${row.opponent_name || "opponent unavailable"}`,
+        label: `${row.date || "Date unavailable"}, vs ${row.opponent_name || "opponent unavailable"}`,
         value: Number(row.rating),
         details: [
           row.event_name || "Event unavailable",
@@ -3190,7 +3190,7 @@ function playerFormTimelineHtml(player, { compact = false } = {}) {
     <p class="player-history-note">Recorded sample only; missing series are not included. Profile averages above use a separate three-month source.</p>
     <div class="player-form-kpis"><div><span>Tracked avg</span><strong>${chartValue(summary.average_rating, 2)}</strong></div><div><span>Recent 3</span><strong>${chartValue(summary.recent_rating, 2)}</strong></div><div><span>ADR</span><strong>${chartValue(summary.average_adr, 1)}</strong></div></div>
     <div class="player-form-chart">${chart}</div>
-    <div class="player-recent-series">${recent.map((row) => `<article><span>${escapeHtml(row.date)} · ${escapeHtml(row.event_name)}</span><strong>vs ${escapeHtml(row.opponent_name)}</strong><b class="${Number(row.rating) >= 1 ? "is-positive" : ""}">${chartValue(row.rating, 2)}</b><small>${chartValue(row.adr, 1)} ADR · ${chartValue(row.kd_ratio)} K/D</small></article>`).join("")}</div>
+    <div class="player-recent-series">${recent.map((row) => `<article><span>${escapeHtml(row.date)}, ${escapeHtml(row.event_name)}</span><strong>vs ${escapeHtml(row.opponent_name)}</strong><b class="${Number(row.rating) >= 1 ? "is-positive" : ""}">${chartValue(row.rating, 2)}</b><small>${chartValue(row.adr, 1)} ADR, ${chartValue(row.kd_ratio)} K/D</small></article>`).join("")}</div>
   </section>`;
 }
 
@@ -3244,18 +3244,18 @@ function playerPortraitCreditHtml(player) {
   const portrait = playerPortraitFor(player);
   if (!portrait?.sourceUrl) return "";
   const label = portrait.creditLabel || portrait.author || "Source";
-  const license = portrait.licenseUrl && portrait.license ? ` · <a href="${escapeHtml(portrait.licenseUrl)}" target="_blank" rel="noreferrer">${escapeHtml(portrait.license)}</a>` : "";
+  const license = portrait.licenseUrl && portrait.license ? `, <a href="${escapeHtml(portrait.licenseUrl)}" target="_blank" rel="noreferrer">${escapeHtml(portrait.license)}</a>` : "";
   return `<small class="player-photo-credit">Image: <a href="${escapeHtml(portrait.sourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(label)}</a>${license}</small>`;
 }
 
 function playerStatsDate(player) {
   const period = player.stats_through_date
-    ? `Past 3 months · through ${formatDateOnly(player.stats_through_date)}`
-    : `Earlier profile snapshot · ${formatDateOnly(playerSnapshot?.generated_at_utc)}`;
+    ? `Past 3 months, through ${formatDateOnly(player.stats_through_date)}`
+    : `Earlier profile snapshot, ${formatDateOnly(playerSnapshot?.generated_at_utc)}`;
   const traitsDate = player.traits_through_date && player.traits_through_date !== player.stats_through_date
-    ? ` · traits through ${formatDateOnly(player.traits_through_date)}` : "";
+    ? `, traits through ${formatDateOnly(player.traits_through_date)}` : "";
   const indexDate = player.signal_index_through_date && player.signal_index_through_date !== player.stats_through_date
-    ? ` · index through ${formatDateOnly(player.signal_index_through_date)}` : "";
+    ? `, index through ${formatDateOnly(player.signal_index_through_date)}` : "";
   return period + traitsDate + indexDate;
 }
 
@@ -3266,7 +3266,7 @@ function playerDetailHtml(player) {
     <button type="button" class="player-back" data-player-back>${runeIcon("arrow")}<span>Back to players</span></button>
     <header class="player-detail-head">
       ${playerPortraitHtml(player, "player-monogram")}
-      <div><span>${escapeHtml(playerRole(player))} · ${escapeHtml(player.team_name)}</span><h3>${escapeHtml(player.nickname)}</h3><p>${escapeHtml(player.real_name || "HLTV player profile")}</p>${playerPortraitCreditHtml(player)}</div>
+      <div><span>${escapeHtml(playerRole(player))}, ${escapeHtml(player.team_name)}</span><h3>${escapeHtml(player.nickname)}</h3><p>${escapeHtml(player.real_name || "HLTV player profile")}</p>${playerPortraitCreditHtml(player)}</div>
       ${teamLogoHtml(player.team_name)}
     </header>
     <div class="player-primary-stats">
@@ -3370,7 +3370,7 @@ function renderPlayers({ openProfile = false } = {}) {
     updateProductUrl({ playerId: selectedPlayerId, eventId: "", view: "", teamName: "", hash: "players" });
     focusPlayerProfile();
   }));
-  setText(els.playerSnapshotMeta, `${(playerSnapshot?.players || []).length} profiles · individual source dates shown`);
+  setText(els.playerSnapshotMeta, `${(playerSnapshot?.players || []).length} profiles, individual source dates shown`);
 }
 
 function playerById(playerId) {
@@ -3404,7 +3404,7 @@ function playerCompareFormHtml(left, right) {
     id: player.player_id || player.nickname,
     label: player.nickname,
     points: rows.map((row, index) => ({
-      label: `${row.date || "Date unavailable"} · vs ${row.opponent_name || "opponent unavailable"}`,
+      label: `${row.date || "Date unavailable"}, vs ${row.opponent_name || "opponent unavailable"}`,
       value: Number(row.rating),
       details: [
         row.event_name || "Event unavailable",
@@ -3428,7 +3428,7 @@ function playerCompareFormHtml(left, right) {
 }
 
 function comparePlayerOptions(selectedId, otherId) {
-  return (playerSnapshot?.players || []).map((player) => `<option value="${escapeHtml(player.player_id)}" ${player.player_id === selectedId ? "selected" : ""} ${player.player_id === otherId ? "disabled" : ""}>${escapeHtml(player.nickname)} · ${escapeHtml(player.team_name)}</option>`).join("");
+  return (playerSnapshot?.players || []).map((player) => `<option value="${escapeHtml(player.player_id)}" ${player.player_id === selectedId ? "selected" : ""} ${player.player_id === otherId ? "disabled" : ""}>${escapeHtml(player.nickname)}, ${escapeHtml(player.team_name)}</option>`).join("");
 }
 
 function playerCompareHtml() {
@@ -3441,9 +3441,9 @@ function playerCompareHtml() {
     ? "Traits split evenly"
     : `${comparison.trait_lead.left > comparison.trait_lead.right ? left.nickname : right.nickname} leads ${Math.max(comparison.trait_lead.left, comparison.trait_lead.right)}-${Math.min(comparison.trait_lead.left, comparison.trait_lead.right)} in tracked traits`;
   return `<section class="player-compare-hero">
-      <article><div class="compare-monogram">${escapeHtml(left.nickname.slice(0, 2).toUpperCase())}</div><div><span>${escapeHtml(playerRole(left))} · ${escapeHtml(left.team_name)}</span><h2>${escapeHtml(left.nickname)}</h2><select data-compare-slot="0" aria-label="First player">${comparePlayerOptions(left.player_id, right.player_id)}</select></div>${teamLogoHtml(left.team_name)}</article>
+      <article><div class="compare-monogram">${escapeHtml(left.nickname.slice(0, 2).toUpperCase())}</div><div><span>${escapeHtml(playerRole(left))}, ${escapeHtml(left.team_name)}</span><h2>${escapeHtml(left.nickname)}</h2><select data-compare-slot="0" aria-label="First player">${comparePlayerOptions(left.player_id, right.player_id)}</select></div>${teamLogoHtml(left.team_name)}</article>
       <div><span>Head to head</span><strong>VS</strong><b>${escapeHtml(traitLead)}</b></div>
-      <article><div class="compare-monogram">${escapeHtml(right.nickname.slice(0, 2).toUpperCase())}</div><div><span>${escapeHtml(playerRole(right))} · ${escapeHtml(right.team_name)}</span><h2>${escapeHtml(right.nickname)}</h2><select data-compare-slot="1" aria-label="Second player">${comparePlayerOptions(right.player_id, left.player_id)}</select></div>${teamLogoHtml(right.team_name)}</article>
+      <article><div class="compare-monogram">${escapeHtml(right.nickname.slice(0, 2).toUpperCase())}</div><div><span>${escapeHtml(playerRole(right))}, ${escapeHtml(right.team_name)}</span><h2>${escapeHtml(right.nickname)}</h2><select data-compare-slot="1" aria-label="Second player">${comparePlayerOptions(right.player_id, left.player_id)}</select></div>${teamLogoHtml(right.team_name)}</article>
     </section>
     <section class="player-compare-body">
       <div class="compare-section-head"><div><span>Profile comparison</span><h3>Form and production</h3></div><button type="button" data-share-player-compare>${runeIcon("link")}<b>Share comparison</b></button></div>
@@ -3624,7 +3624,7 @@ function teamHistoryHtml(teamName) {
   const latest = summary.matches.slice(0, 4);
   return `<section class="team-profile-section team-history-section">
     <header><span>Matchup archive</span><strong>${historySnapshot.scope?.matches || 0} eligible series</strong></header>
-    <label class="history-opponent-select"><span>Compare with</span><select data-history-opponent aria-label="Choose a historical opponent for ${escapeHtml(teamName)}">${opponents.map((row) => `<option value="${escapeHtml(row.team_name)}" ${normalizeName(row.team_name) === normalizeName(opponentName) ? "selected" : ""}>${escapeHtml(row.team_name)} · ${row.matches}</option>`).join("")}</select></label>
+    <label class="history-opponent-select"><span>Compare with</span><select data-history-opponent aria-label="Choose a historical opponent for ${escapeHtml(teamName)}">${opponents.map((row) => `<option value="${escapeHtml(row.team_name)}" ${normalizeName(row.team_name) === normalizeName(opponentName) ? "selected" : ""}>${escapeHtml(row.team_name)}, ${row.matches}</option>`).join("")}</select></label>
     <div class="history-scoreboard">
       <div class="history-team is-primary">${teamLogoHtml(teamName)}<span><small>${escapeHtml(teamName)}</small><strong>${summary.wins}</strong><b>wins</b></span></div>
       <div class="history-series-total"><span>${summary.matches.length} series</span><strong>${formatPercent(summary.win_rate)}</strong><small>all eligible meetings</small></div>
@@ -3655,7 +3655,7 @@ function teamHistoryHtml(teamName) {
       const isTeam1 = normalizeName(match.team1_name) === normalizeName(teamName);
       const teamScore = isTeam1 ? match.score1 : match.score2;
       const opponentScore = isTeam1 ? match.score2 : match.score1;
-      return `<article><span>${escapeHtml(match.match_date)} · ${escapeHtml(match.event_name)}</span><strong class="${won ? "is-win" : "is-loss"}">${won ? "W" : "L"} ${teamScore}-${opponentScore}</strong><small>${escapeHtml(match.phase || `BO${match.best_of || 3}`)}</small>${match.source === "Liquipedia MediaWiki API" && match.source_url ? `<a href="${escapeHtml(match.source_url)}" target="_blank" rel="noreferrer">Liquipedia source</a>` : ""}</article>`;
+      return `<article><span>${escapeHtml(match.match_date)}, ${escapeHtml(match.event_name)}</span><strong class="${won ? "is-win" : "is-loss"}">${won ? "W" : "L"} ${teamScore}-${opponentScore}</strong><small>${escapeHtml(match.phase || `BO${match.best_of || 3}`)}</small>${match.source === "Liquipedia MediaWiki API" && match.source_url ? `<a href="${escapeHtml(match.source_url)}" target="_blank" rel="noreferrer">Liquipedia source</a>` : ""}</article>`;
     }).join("")}</div>
   </section>`;
 }
@@ -3673,7 +3673,7 @@ function teamPlayerProfileHtml(teamName, player) {
     <section class="team-player-nav"><button type="button" data-back-team><i aria-hidden="true">←</i><span>Back to ${escapeHtml(teamName)}</span></button><strong>Player intelligence</strong></section>
     <section class="team-player-hero">
       ${playerPortraitHtml(player, "team-player-monogram")}
-      <div><span>${escapeHtml(playerRole(player))} · ${escapeHtml(teamName)}</span><h2>${escapeHtml(player.nickname)}</h2><p>${escapeHtml(player.real_name || "HLTV player profile")}</p>${playerPortraitCreditHtml(player)}${watchButtonHtml("players", player.player_id, player.nickname, "profile-follow")}</div>
+      <div><span>${escapeHtml(playerRole(player))}, ${escapeHtml(teamName)}</span><h2>${escapeHtml(player.nickname)}</h2><p>${escapeHtml(player.real_name || "HLTV player profile")}</p>${playerPortraitCreditHtml(player)}${watchButtonHtml("players", player.player_id, player.nickname, "profile-follow")}</div>
       ${teamLogoHtml(teamName)}
     </section>
     <section class="team-profile-metrics team-player-metrics">
@@ -3686,7 +3686,7 @@ function teamPlayerProfileHtml(teamName, player) {
     ${playerFormTimelineHtml(player, { compact: true })}
     <section class="team-profile-section team-player-map-snapshot">
       <header><span>Server identity</span><strong>${playerMaps.length ? `${playerMaps.reduce((sum, row) => sum + Number(row.maps), 0)} tracked maps` : "Sample building"}</strong></header>
-      <div>${playerMaps.map((row) => `<article><span><strong>${escapeHtml(row.map_name)}</strong><small>${row.maps} maps · ${row.wins}-${row.losses}</small></span><b class="${Number(row.average_rating) >= 1 ? "is-positive" : ""}">${chartValue(row.average_rating, 2)}</b><i><b style="width:${Math.max(8, Math.min(100, Math.round((Number(row.average_rating) || 0) / 1.6 * 100)))}%"></b></i></article>`).join("") || `<p>Verified map statistics are not available for this player yet.</p>`}</div>
+      <div>${playerMaps.map((row) => `<article><span><strong>${escapeHtml(row.map_name)}</strong><small>${row.maps} maps, ${row.wins}-${row.losses}</small></span><b class="${Number(row.average_rating) >= 1 ? "is-positive" : ""}">${chartValue(row.average_rating, 2)}</b><i><b style="width:${Math.max(8, Math.min(100, Math.round((Number(row.average_rating) || 0) / 1.6 * 100)))}%"></b></i></article>`).join("") || `<p>Verified map statistics are not available for this player yet.</p>`}</div>
     </section>
     <section class="team-profile-section team-player-traits">
       <header><span>Skill profile</span><strong>Profile snapshot</strong></header>
@@ -3694,7 +3694,7 @@ function teamPlayerProfileHtml(teamName, player) {
     </section>
     <section class="team-profile-section">
       <header><span>Lineup context</span><strong>${teammates.length} teammates</strong></header>
-      <div class="team-roster-list">${teammates.map((teammate) => `<button type="button" data-team-player="${escapeHtml(teammate.player_id)}"><i>${escapeHtml(String(teammate.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(teammate.nickname)}</b><small>${escapeHtml(playerRole(teammate))} · ${Number(teammate.rating_3_0) > 0 ? Number(teammate.rating_3_0).toFixed(2) : "rating pending"}</small></span><em aria-hidden="true">Open</em></button>`).join("") || `<p>Lineup profiles pending.</p>`}</div>
+      <div class="team-roster-list">${teammates.map((teammate) => `<button type="button" data-team-player="${escapeHtml(teammate.player_id)}"><i>${escapeHtml(String(teammate.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(teammate.nickname)}</b><small>${escapeHtml(playerRole(teammate))}, ${Number(teammate.rating_3_0) > 0 ? Number(teammate.rating_3_0).toFixed(2) : "rating pending"}</small></span><em aria-hidden="true">Open</em></button>`).join("") || `<p>Lineup profiles pending.</p>`}</div>
     </section>
     <section class="team-player-actions"><button type="button" data-open-full-player="${escapeHtml(player.player_id)}">Open in player index</button><button type="button" data-compare-player="${escapeHtml(player.player_id)}" aria-pressed="${String(playerCompareIds.includes(player.player_id))}">${playerCompareIds.includes(player.player_id) ? "Remove from compare" : "Compare player"}</button><a href="${escapeHtml(player.source_url || "#")}" target="_blank" rel="noreferrer">View HLTV profile</a></section>
   `;
@@ -3737,7 +3737,7 @@ function teamProfileHtml(teamName) {
       <div class="team-roster-list">${roster.map((player) => {
         const rating = Number(player.rating_3_0);
         if (player.roster_only) return `<div><i>${escapeHtml(String(player.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(player.nickname)}</b><small>Active VRS roster</small></span><em>Roster</em></div>`;
-        return `<button type="button" data-team-player="${escapeHtml(player.player_id)}"><i>${escapeHtml(String(player.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(player.nickname)}</b><small>${escapeHtml(playerRole(player))} · ${Number.isFinite(rating) && rating > 0 ? rating.toFixed(2) : "rating pending"}</small></span><em aria-hidden="true">Open</em></button>`;
+        return `<button type="button" data-team-player="${escapeHtml(player.player_id)}"><i>${escapeHtml(String(player.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(player.nickname)}</b><small>${escapeHtml(playerRole(player))}, ${Number.isFinite(rating) && rating > 0 ? rating.toFixed(2) : "rating pending"}</small></span><em aria-hidden="true">Open</em></button>`;
       }).join("") || `<p>No verified player profiles in the current snapshot.</p>`}</div>
     </section>
     ${teamRosterPulseHtml(teamName, roster)}
@@ -3746,7 +3746,7 @@ function teamProfileHtml(teamName) {
       <div class="team-veto-cards">
         <article><span>Perma ban</span><strong>${escapeHtml(veto.perma_ban || "Pending")}</strong><small>First removal tendency</small></article>
         <article><span>First pick</span><strong>${escapeHtml(veto.first_pick || "Pending")}</strong><small>Preferred opening map</small></article>
-        <article><span>Best map</span><strong>${escapeHtml(bestMap?.mapName || "Pending")}</strong><small>${bestMap ? `${formatPercent(bestMap.winRate)} · ${bestMap.matches} maps` : "Sample pending"}</small></article>
+        <article><span>Best map</span><strong>${escapeHtml(bestMap?.mapName || "Pending")}</strong><small>${bestMap ? `${formatPercent(bestMap.winRate)}, ${bestMap.matches} maps` : "Sample pending"}</small></article>
       </div>
     </section>
     ${teamHistoryHtml(teamName)}
@@ -3884,8 +3884,8 @@ function renderProductSearch(query = "") {
     const model = teamModel(teamName);
     return `<button type="button" data-search-team="${escapeHtml(teamName)}">${passiveTeamLogoHtml(teamName)}<span><b>${escapeHtml(teamName)}</b><small>${model.vrs_rank ? `#${model.vrs_rank} VRS` : "Team intelligence"}</small></span><em>Team</em></button>`;
   }).join("")}</section>`);
-  if (results.players.length) groups.push(`<section><header><span>Players</span><strong>${results.players.length}</strong></header>${results.players.map((player) => `<button type="button" data-search-player="${escapeHtml(player.player_id)}"><i>${escapeHtml(String(player.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(player.nickname)}</b><small>${escapeHtml(player.team_name)} · ${escapeHtml(playerRole(player))}</small></span><em>${Number(player.rating_3_0) > 0 ? Number(player.rating_3_0).toFixed(2) : "--"}</em></button>`).join("")}</section>`);
-  if (results.events.length) groups.push(`<section><header><span>Events</span><strong>${results.events.length}</strong></header>${results.events.map((event) => `<button type="button" data-search-event="${escapeHtml(event.id)}"><i>${escapeHtml(eventDateParts(event).day)}</i><span><b>${escapeHtml(event.name)}</b><small>${escapeHtml(eventDateRange(event))} · ${productTierForEvent(event) === "tier_1" ? "Tier 1" : "Tier 2"}</small></span><em>${escapeHtml(event.display_status || event.status || "event")}</em></button>`).join("")}</section>`);
+  if (results.players.length) groups.push(`<section><header><span>Players</span><strong>${results.players.length}</strong></header>${results.players.map((player) => `<button type="button" data-search-player="${escapeHtml(player.player_id)}"><i>${escapeHtml(String(player.nickname).slice(0, 2).toUpperCase())}</i><span><b>${escapeHtml(player.nickname)}</b><small>${escapeHtml(player.team_name)}, ${escapeHtml(playerRole(player))}</small></span><em>${Number(player.rating_3_0) > 0 ? Number(player.rating_3_0).toFixed(2) : "--"}</em></button>`).join("")}</section>`);
+  if (results.events.length) groups.push(`<section><header><span>Events</span><strong>${results.events.length}</strong></header>${results.events.map((event) => `<button type="button" data-search-event="${escapeHtml(event.id)}"><i>${escapeHtml(eventDateParts(event).day)}</i><span><b>${escapeHtml(event.name)}</b><small>${escapeHtml(eventDateRange(event))}, ${productTierForEvent(event) === "tier_1" ? "Tier 1" : "Tier 2"}</small></span><em>${escapeHtml(event.display_status || event.status || "event")}</em></button>`).join("")}</section>`);
   els.searchResults.innerHTML = groups.join("");
 }
 
@@ -3936,11 +3936,11 @@ function myDeskEntityListsHtml() {
   }).join("");
   const players = watchlist.players.map((entry) => {
     const player = (playerSnapshot?.players || []).find((row) => row.player_id === entry.id);
-    return `<article><button type="button" data-open-player="${escapeHtml(entry.id)}"><i>${escapeHtml(String(player?.nickname || entry.name).slice(0, 2).toUpperCase())}</i><span><strong>${escapeHtml(player?.nickname || entry.name)}</strong><small>${escapeHtml(player ? `${player.team_name} · ${playerRole(player)}` : "Player profile")}</small></span></button>${watchButtonHtml("players", entry.id, player?.nickname || entry.name, "is-icon-only")}</article>`;
+    return `<article><button type="button" data-open-player="${escapeHtml(entry.id)}"><i>${escapeHtml(String(player?.nickname || entry.name).slice(0, 2).toUpperCase())}</i><span><strong>${escapeHtml(player?.nickname || entry.name)}</strong><small>${escapeHtml(player ? `${player.team_name}, ${playerRole(player)}` : "Player profile")}</small></span></button>${watchButtonHtml("players", entry.id, player?.nickname || entry.name, "is-icon-only")}</article>`;
   }).join("");
   const events = watchlist.events.map((entry) => {
     const event = availableEvents().find((row) => row.id === entry.id);
-    return `<article><button type="button" data-desk-event="${escapeHtml(entry.id)}"><i>${escapeHtml(event ? eventDateParts(event).day : "--")}</i><span><strong>${escapeHtml(event?.name || entry.name)}</strong><small>${escapeHtml(event ? `${eventDateRange(event)} · ${event.display_status || event.status}` : "Event profile")}</small></span></button>${watchButtonHtml("events", entry.id, event?.name || entry.name, "is-icon-only")}</article>`;
+    return `<article><button type="button" data-desk-event="${escapeHtml(entry.id)}"><i>${escapeHtml(event ? eventDateParts(event).day : "--")}</i><span><strong>${escapeHtml(event?.name || entry.name)}</strong><small>${escapeHtml(event ? `${eventDateRange(event)}, ${event.display_status || event.status}` : "Event profile")}</small></span></button>${watchButtonHtml("events", entry.id, event?.name || entry.name, "is-icon-only")}</article>`;
   }).join("");
   return `<div class="my-desk-entities"><section><header><span>Teams</span><strong>${watchlist.teams.length}</strong></header>${teams || `<p>No followed teams.</p>`}</section><section><header><span>Players</span><strong>${watchlist.players.length}</strong></header>${players || `<p>No followed players.</p>`}</section><section><header><span>Events</span><strong>${watchlist.events.length}</strong></header>${events || `<p>No followed events.</p>`}</section></div>`;
 }
@@ -3971,7 +3971,7 @@ function myDeskPicksHtml() {
     const state = match ? savedPickState(match) : "pending";
     const line = pickLineRead(key, pick, match);
     const movement = Math.abs(line.delta) >= 0.005 ? `${line.delta > 0 ? "+" : ""}${Math.round(line.delta * 100)} pts` : "flat";
-    return `<article class="is-${escapeHtml(state)}"><span>${escapeHtml(pick.event_name || "CS2 circuit")}<small>${escapeHtml(pick.starts_at ? formatDate(pick.starts_at) : "Series pending")}</small></span><strong>${escapeHtml(pick.team_name)}<small>vs ${escapeHtml(pick.opponent_name)}</small></strong><b>${formatPercent(line.probability)}<small>open ${formatPercent(pick.probability)} · ${escapeHtml(line.label)} ${escapeHtml(movement)} · ${escapeHtml(state)}</small></b></article>`;
+    return `<article class="is-${escapeHtml(state)}"><span>${escapeHtml(pick.event_name || "CS2 circuit")}<small>${escapeHtml(pick.starts_at ? formatDate(pick.starts_at) : "Series pending")}</small></span><strong>${escapeHtml(pick.team_name)}<small>vs ${escapeHtml(pick.opponent_name)}</small></strong><b>${formatPercent(line.probability)}<small>open ${formatPercent(pick.probability)}, ${escapeHtml(line.label)} ${escapeHtml(movement)}, ${escapeHtml(state)}</small></b></article>`;
   }).join("")}</div>`;
 }
 
@@ -3985,11 +3985,11 @@ function myDeskSignalsHtml() {
     match_final: "Final",
   };
   if (!notifications.length) return `<section class="my-desk-signals"><header><div><span>Signal center</span><h3>No movement yet.</h3></div><strong>Watching ${watchlistCount(watchlist)} entities</strong></header><div class="my-desk-signal-empty"><i></i><span>Probability, veto, lineup, live, and result changes will land here.</span></div></section>`;
-  return `<section class="my-desk-signals"><header><div><span>Signal center</span><h3>What changed.</h3></div><strong>${unreadSignalCount(signalState)} new · ${notifications.length} recent</strong></header><div class="my-desk-signal-list">${notifications.map((item) => {
+  return `<section class="my-desk-signals"><header><div><span>Signal center</span><h3>What changed.</h3></div><strong>${unreadSignalCount(signalState)} new, ${notifications.length} recent</strong></header><div class="my-desk-signal-list">${notifications.map((item) => {
     const record = matchSignalRecord(signalState, item.match_key);
     const latest = record?.latest?.prob_team1;
     const delta = Number(item.delta) || 0;
-    return `<button type="button" class="my-desk-signal ${item.read ? "" : "is-unread"}" data-desk-match="${escapeHtml(item.match_key)}"><span><i>${escapeHtml(labels[item.type] || "Update")}</i><small>${escapeHtml(formatDate(item.created_at))}</small></span><strong>${escapeHtml(item.detail)}<small>${escapeHtml(item.team1_name)} vs ${escapeHtml(item.team2_name)} · ${escapeHtml(item.event_name)}</small></strong><b>${item.type === "probability_shift" && latest != null ? `${delta > 0 ? "+" : ""}${Math.round(delta * 100)}<small>points</small>` : "→"}</b></button>`;
+    return `<button type="button" class="my-desk-signal ${item.read ? "" : "is-unread"}" data-desk-match="${escapeHtml(item.match_key)}"><span><i>${escapeHtml(labels[item.type] || "Update")}</i><small>${escapeHtml(formatDate(item.created_at))}</small></span><strong>${escapeHtml(item.detail)}<small>${escapeHtml(item.team1_name)} vs ${escapeHtml(item.team2_name)}, ${escapeHtml(item.event_name)}</small></strong><b>${item.type === "probability_shift" && latest != null ? `${delta > 0 ? "+" : ""}${Math.round(delta * 100)}<small>points</small>` : "→"}</b></button>`;
   }).join("")}</div></section>`;
 }
 
@@ -4001,7 +4001,7 @@ function renderMyDesk() {
   const unread = unreadSignalCount(signalState);
   const incomingCount = pendingDeskImport ? watchlistCount(pendingDeskImport.watchlist) : 0;
   const incomingPicks = pendingDeskImport ? Object.keys(pendingDeskImport.savedPicks).length : 0;
-  const importBanner = pendingDeskImport ? `<section class="desk-import-banner"><div><span>Shared desk ready</span><strong>${incomingCount} follows · ${incomingPicks} saved ${incomingPicks === 1 ? "pick" : "picks"}</strong></div><div><button type="button" data-dismiss-desk-import>Not now</button><button type="button" data-import-desk>Import shared desk</button></div></section>` : "";
+  const importBanner = pendingDeskImport ? `<section class="desk-import-banner"><div><span>Shared desk ready</span><strong>${incomingCount} follows, ${incomingPicks} saved ${incomingPicks === 1 ? "pick" : "picks"}</strong></div><div><button type="button" data-dismiss-desk-import>Not now</button><button type="button" data-import-desk>Import shared desk</button></div></section>` : "";
   els.myDeskContent.innerHTML = `${importBanner}<section class="my-desk-hero"><div class="my-desk-hero-copy"><h2>${entityCount ? "Following" : pendingPicks ? "Your saved picks" : "Follow a team"}</h2><p>${entityCount ? "Matches and updates from the teams, players and events you follow." : pendingPicks ? "Your selections and their latest model estimates. Saved on this device." : "Follow a favorite to find their matches here. Your picks stay on this device."}</p>${entityCount || pendingPicks ? `<button type="button" class="my-desk-share" data-share-desk>${runeIcon("link")}<b>Share picks & follows</b></button>` : `<div class="suggested-follows">${(appData?.coverage?.vrs?.rankings || appData?.coverage?.vrs?.teams || []).slice(0, 4).map(row => `<div>${teamLogoHtml(row.team_name)}<strong>${escapeHtml(row.team_name)}</strong>${watchButtonHtml("teams", normalizeName(row.team_name), row.team_name)}</div>`).join("") || `<a class="button primary" href="#rankings" data-close-desk>Find a team to follow →</a>`}</div>`}</div><aside><div><span>Following</span><strong>${entityCount}</strong></div><div><span>Next series</span><strong>${matches.length}</strong></div><div><span>Saved picks</span><strong>${pendingPicks}</strong></div><div><span>New signals</span><strong>${unread}</strong></div></aside></section>
     <section class="my-desk-grid"><div class="my-desk-ledger"><header><span>Saved picks</span><strong>${pendingPicks} saved</strong></header>${myDeskPicksHtml()}</div><div class="my-desk-feed"><header><span>Next on server</span><strong>${matches.length ? `${matches.length} relevant series` : "No scheduled series"}</strong></header>${matches.length ? matches.map(myDeskMatchHtml).join("") : `<div class="my-desk-empty"><span>Match feed</span><strong>Follow a team or active event.</strong></div>`}</div></section>
     ${myDeskSignalsHtml()}
@@ -4039,10 +4039,10 @@ function updateSummary(data) {
   const sourceDate = freshness.timestamp ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(verifiedAt)) + " UTC" : "Unverified source time";
   const sourceStatus = document.querySelector("#sourceStatus");
   if (sourceStatus) sourceStatus.dataset.state = freshness.state;
-  setText(document.querySelector("#sourceStatusTitle"), isFresh ? `Source checked ${new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(verifiedAt))}` : freshness.state === "stale" ? "Historical matches · live updates unavailable" : "Source freshness is unverified");
+  setText(document.querySelector("#sourceStatusTitle"), isFresh ? `Source checked ${new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(verifiedAt))}` : freshness.state === "stale" ? "Historical matches, live updates unavailable" : "Source freshness is unverified");
   setText(document.querySelector("#sourceStatusDetail"), `${sourceDate}. ${isFresh ? "Match states reflect this check; updates are not continuous." : "Schedules and match states may have changed. New match picks are paused."}`);
   setText(document.querySelector("#matchDataNote"), isFresh ? `Source checked ${sourceDate}. Match times use your local timezone.` : `As recorded ${sourceDate}. This is a historical slate, not today's schedule. Match times use your local timezone.`);
-  setText(document.querySelector("#footerDataStatus"), isFresh ? "Recent snapshot loaded" : "Historical data · see source status");
+  setText(document.querySelector("#footerDataStatus"), isFresh ? "Recent snapshot loaded" : "Historical data, see source status");
   const calls = dailyMatchCalls();
   const todayKey = localDateKey(new Date());
   const currentCalls = calls.filter((match) => localDateKey(match.starts_at) >= todayKey);
@@ -4064,12 +4064,12 @@ function updateSummary(data) {
   setText(els.modelVersion, productionModel.version ? String(productionModel.version).replaceAll("-", " ") : "Production model");
   setText(els.heroPre, formatPercent(currentAccuracy));
   setText(els.heroPost, formatPercent(postVetoAccuracy));
-  setText(document.querySelector("#heroSample"), holdoutRows ? `${holdoutRows.toLocaleString("en-US")} test series · chronological holdout` : "Test sample not published");
-  setText(els.freshnessLabel, `${isFresh ? "Source checked" : "Last source check"} · ${freshness.timestamp ? formatDate(verifiedAt) : "unknown"}`);
-  setText(els.slateCount, `${summaryCalls.length} series · ${currentCalls.length ? "current slate" : "latest archive"}`);
-  setText(els.rankingSnapshot, `VRS · ${data.coverage?.vrs?.as_of ? dateOnlyFormatter.format(new Date(`${data.coverage.vrs.as_of}T12:00:00`)) : "pending"}`);
+  setText(document.querySelector("#heroSample"), holdoutRows ? `${holdoutRows.toLocaleString("en-US")} test series, chronological holdout` : "Test sample not published");
+  setText(els.freshnessLabel, `${isFresh ? "Source checked" : "Last source check"}, ${freshness.timestamp ? formatDate(verifiedAt) : "unknown"}`);
+  setText(els.slateCount, `${summaryCalls.length} series, ${currentCalls.length ? "current slate" : "latest archive"}`);
+  setText(els.rankingSnapshot, `VRS, ${data.coverage?.vrs?.as_of ? dateOnlyFormatter.format(new Date(`${data.coverage.vrs.as_of}T12:00:00`)) : "pending"}`);
   setText(els.selectedEventName, event?.name || "Event desk");
-  setText(els.selectedEventMeta, `${eventDateRange(event)} · ${event?.format?.label || "Organizer format pending"}`);
+  setText(els.selectedEventMeta, `${eventDateRange(event)}, ${event?.format?.label || "Organizer format pending"}`);
   if (els.modelSlices) {
     const slices = monitoring.champion_slices || [];
     els.modelSlices.innerHTML = slices.length ? `<header><div><span>Current model window</span><h3>Accuracy by match type</h3></div><strong>${holdoutRows} chronological test series</strong></header><div>${slices.map((slice) => {
@@ -4155,7 +4155,7 @@ function emptyNode(title, body) {
 }
 
 function escapeHtml(value) {
-  return String(value ?? "")
+  return String(value ?? "").replace(/\s*[\u00b7\u2014]\s*/g, ", ")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")

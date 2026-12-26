@@ -253,7 +253,7 @@ try {
       events: [event],
       players: [],
     };
-    await ctx.route(origin + "/data/predictions.json", (r) =>
+    await ctx.route(origin + "/next/desk.json", (r) =>
       r.fulfill({
         json: {
           ...snapshot,
@@ -456,7 +456,9 @@ try {
         () => document.querySelectorAll(".match-row").length > 40,
       );
       await p.locator(".match-row").first().click();
-      await p.getByText("Stored source result.", { exact: false }).waitFor();
+      await p.getByRole("heading", { name: "Map breakdown" }).waitFor();
+      await p.getByRole("heading", { name: "Pre-match forecast" }).waitFor();
+      assert.equal(await p.locator(".archive-entry .post-match").count(), 1);
       await p
         .getByRole("link", { name: "All stored results", exact: false })
         .click();
@@ -564,13 +566,13 @@ try {
             .locator(".crest img")
             .evaluateAll((images) =>
               images.map((i) => [
-                getComputedStyle(i).filter,
+                getComputedStyle(i).filter.includes("drop-shadow"),
                 getComputedStyle(i.parentElement).backgroundColor,
               ]),
             ),
           [
-            ["none", "rgb(118, 118, 118)"],
-            ["none", "rgb(118, 118, 118)"],
+            [true, "rgba(0, 0, 0, 0)"],
+            [true, "rgba(0, 0, 0, 0)"],
           ],
         );
       }

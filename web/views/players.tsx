@@ -84,7 +84,7 @@ function PlayerDetail({
         </div>
       </div>
       <p className="subline profile-source">
-        Three-month sample. A dash means no recorded value.
+        Three-month sample. N/A means the source has no recorded value.
         {playerPortraitFor(player) && (
           <>
             {" "}
@@ -112,8 +112,7 @@ function PlayerDetail({
           <div className="section-heading">
             <h2>Playing style</h2>
             <p>
-              Source date · {asOf(player.traits_through_date)}. Scores out of
-              100.
+              Source date {asOf(player.traits_through_date)}. Scores out of 100.
             </p>
           </div>
           {traits.length ? (
@@ -375,7 +374,7 @@ export function Players({ data }: { data: DeskData }) {
             </select>
           </div>
           <p className="results-count" role="status">
-            {rows.length} {rows.length === 1 ? "profile" : "profiles"} ·
+            {rows.length} {rows.length === 1 ? "profile" : "profiles"}
             Three-month samples
           </p>
           {!!rows.length && (

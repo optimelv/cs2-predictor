@@ -26,7 +26,7 @@ function teamRow(name, side, match) {
   const probability = side === 1 ? match.prob_team1 : match.prob_team1 == null ? null : 1 - match.prob_team1;
   const score = side === 1 ? match.score1 : match.score2;
   const winner = match.winner_name && normalize(match.winner_name) === normalize(name);
-  const metric = match.status === "finished" ? (score ?? "—") : probability == null ? "" : percent(probability);
+  const metric = match.status === "finished" ? (score ?? "N/A") : probability == null ? "" : percent(probability);
   const known = name && name !== "TBD";
   return `<div class="bracket-team ${winner ? "is-winner" : ""} ${known ? "" : "is-tbd"}">${known ? teamLogo(name) : "<i></i>"}<strong>${escapeHtml(name || "TBD")}</strong><b>${escapeHtml(metric)}</b></div>`;
 }

@@ -381,7 +381,7 @@ function showPoint(chart, point, announce = false, touch = false) {
     tooltip.append(series, metric, label);
     if (point.details.length) {
       const evidence = document.createElement("small");
-      evidence.textContent = point.details.join(" · ");
+      evidence.textContent = point.details.join(", ");
       tooltip.append(evidence);
     }
     setHidden(tooltip, false);

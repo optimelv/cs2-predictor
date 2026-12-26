@@ -34,6 +34,16 @@ export interface Match {
   data_quality?: string;
   model_coverage?: string;
   predicted_winner?: string;
+  game_results?: { position: number; winner_name: string; seconds?: number }[];
+  forecast?: {
+    prob_team1: number;
+    team1_name: string;
+    team2_name: string;
+    recorded_at: string;
+    starts_at: string;
+  };
+  map_source?: string;
+  lineup_source?: string;
   maps?: string[];
   map_results?: {
     map_name: string;
@@ -67,6 +77,8 @@ export interface Player {
   nickname: string;
   team_name?: string;
   portrait_url?: string;
+  provider_image?: string;
+  provider_id?: number;
   rating_3_0?: number | null;
   maps_3m?: number | null;
   stats_through_date?: string;
@@ -114,7 +126,12 @@ export interface Snapshot {
     fixture_provider?: string;
     vrs?: {
       as_of?: string;
-      teams?: { team_name: string; rank?: number; points?: number }[];
+      teams?: {
+        team_name: string;
+        rank?: number;
+        points?: number;
+        players?: string[];
+      }[];
     };
   };
   upcoming_predictions?: Match[];
@@ -148,7 +165,18 @@ export interface Snapshot {
     };
   };
 }
+export interface Club {
+  id: number;
+  name: string;
+  image_url?: string;
+  players: { id: number; name: string; image_url?: string }[];
+}
 export interface DeskData {
+  circuit?: {
+    checked_at_utc: string;
+    teams: Club[];
+    forecasts: Record<string, Match["forecast"]>;
+  };
   snapshot: Snapshot;
   players: Player[];
   assets: Record<string, { logo_url?: string }>;
@@ -173,20 +201,8 @@ export const teamKey = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-// Only verified organization aliases. Roster suffixes (e.g. Academy) are meaningful.
-const clubAliases = new Map([
-  ["navi", "natus vincere"],
-  ["fut esports", "fut"],
-  ["nip", "ninjas in pyjamas"],
-  ["team spirit", "spirit"],
-  ["team vitality", "vitality"],
-  ["team falcons", "falcons"],
-  ["g2 esports", "g2"],
-]);
-export function clubKey(name: string) {
-  const key = teamKey(name);
-  return clubAliases.get(key) ?? key;
-}
+import { organization } from "../../docs/lib/club-aliases.js";
+export const clubKey = (name: string): string => organization(name);
 export function participantNames(names: string[]) {
   const clubs = new Map<string, string>();
   for (const name of names) {
@@ -209,7 +225,7 @@ export const probability = (m: Match) => {
 };
 export const percent = (v: unknown, digits = 1) =>
   number(v) === null
-    ? "—"
+    ? "N/A"
     : new Intl.NumberFormat("en-GB", {
         style: "percent",
         maximumFractionDigits: digits,
@@ -422,11 +438,12 @@ export async function loadDesk(
   includeProfiles = true,
 ): Promise<DeskData> {
   const results = await Promise.allSettled([
-    json("/data/predictions.json", signal),
+    json("/next/desk.json", signal),
     includeProfiles
       ? json("/data/players.json", signal)
       : Promise.resolve({ players: [] }),
     json("/data/team-assets.json", signal),
+    json("/data/circuit.json", signal),
   ]);
   const raw = results[0].status === "fulfilled" ? results[0].value : null;
   if (
@@ -438,7 +455,37 @@ export async function loadDesk(
     throw new Error("The published match data could not be read.");
   const profiles = results[1].status === "fulfilled" ? results[1].value : null,
     assets = results[2].status === "fulfilled" ? results[2].value : null;
+  const meta = results[3].status === "fulfilled" ? results[3].value : null;
+  const circuit =
+    record(meta) && Array.isArray(meta.teams) && record(meta.forecasts)
+      ? (meta as unknown as DeskData["circuit"])
+      : undefined;
+  const media: DeskData["assets"] = {};
+  const images = new Map<string, { id: number; url: string }>();
+  for (const t of circuit?.teams || []) {
+    if (!t || !t.name || !Array.isArray(t.players)) continue;
+    if (
+      t.image_url?.startsWith(
+        "https://cdn-api.pandascore.co/images/team/image/" + t.id + "/",
+      )
+    )
+      media[clubKey(t.name)] = { logo_url: t.image_url };
+    for (const p of t.players) {
+      if (
+        !p.name ||
+        !p.image_url?.startsWith(
+          "https://cdn-api.pandascore.co/images/player/image/" + p.id + "/",
+        )
+      )
+        continue;
+      images.set(clubKey(t.name) + "|" + p.name.toLowerCase(), {
+        id: p.id,
+        url: p.image_url,
+      });
+    }
+  }
   return {
+    circuit,
     snapshot: {
       ...raw,
       coverage: {
@@ -451,14 +498,26 @@ export async function loadDesk(
     profilesRequested: includeProfiles,
     players:
       record(profiles) && Array.isArray(profiles.players)
-        ? profiles.players.filter(
-            (p): p is Player =>
-              record(p) &&
-              typeof p.player_id === "string" &&
-              typeof p.nickname === "string",
-          )
+        ? profiles.players
+            .filter(
+              (p): p is Player =>
+                record(p) &&
+                typeof p.player_id === "string" &&
+                typeof p.nickname === "string",
+            )
+            .map((p) => {
+              const photo = images.get(
+                clubKey(p.team_name || "") + "|" + p.nickname.toLowerCase(),
+              );
+              return photo
+                ? { ...p, provider_image: photo.url, provider_id: photo.id }
+                : p;
+            })
         : [],
-    assets: record(assets) ? (assets as DeskData["assets"]) : {},
+    assets: {
+      ...(record(assets) ? (assets as DeskData["assets"]) : {}),
+      ...media,
+    },
     warnings: [
       ...(!record(profiles) || !Array.isArray(profiles.players)
         ? ["Player profiles could not be loaded. Refresh to try again."]
@@ -504,6 +563,7 @@ export async function refreshFeed(
   const ownsFixtures = raw.source === "pandascore";
   const incomingMatches = matches(feed.matches);
   const currentMatches = mergeMatches(allMatches(data), incomingMatches);
+  const currentIds = new Set(incomingMatches.map((m) => m.match_id));
   const coverage = {
     ...data.snapshot.coverage,
     fixture_provider: ownsFixtures
@@ -514,9 +574,7 @@ export async function refreshFeed(
       ownsFixtures,
     ),
     daily_matches: ownsFixtures
-      ? currentMatches.filter((m) =>
-          incomingMatches.some((n) => n.match_id === m.match_id),
-        )
+      ? currentMatches.filter((m) => currentIds.has(m.match_id))
       : currentMatches,
     last_verified_utc: String(raw.fetched_at_utc),
   };
@@ -527,7 +585,7 @@ export async function refreshFeed(
       coverage,
       upcoming_predictions: ownsFixtures
         ? (data.snapshot.upcoming_predictions || []).filter((m) =>
-            incomingMatches.some((n) => n.match_id === m.match_id),
+            currentIds.has(m.match_id),
           )
         : data.snapshot.upcoming_predictions,
     },
@@ -562,6 +620,7 @@ export function mergeDesk(
     : current.snapshot;
   return {
     ...incoming,
+    circuit: incoming.circuit ?? current.circuit,
     snapshot,
     players: [...byId.values()],
     assets: { ...current.assets, ...incoming.assets },
@@ -625,8 +684,9 @@ function ratingIndex({ snapshot }: DeskData) {
   const model = new Map<string, TeamRating>(),
     vrs = new Map<string, Standing[]>();
   for (const t of snapshot.model_state?.teams || []) {
-    const key = teamKey(t.team_name);
-    if (!model.has(key)) model.set(key, t);
+    const key = clubKey(t.team_name);
+    const old = model.get(key);
+    if (!old || (t.matches || 0) > (old.matches || 0)) model.set(key, t);
   }
   for (const t of snapshot.coverage.vrs?.teams || []) {
     const key = clubKey(t.team_name);
@@ -649,7 +709,7 @@ export function teamRating(
   name: string,
 ): TeamRating | undefined {
   const index = ratingIndex(data);
-  const key = teamKey(name);
+  const key = clubKey(name);
   const model = index.model.get(key);
   const standings = data.snapshot.coverage.vrs;
   const rows = index.vrs.get(clubKey(name)) || [];

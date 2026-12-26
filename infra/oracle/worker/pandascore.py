@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from email.utils import parsedate_to_datetime
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -16,7 +17,15 @@ STATUSES = {"not_started": "upcoming", "running": "live", "finished": "finished"
 
 class PandaScoreAccessError(RuntimeError):
     def __init__(self, status: int, retry_after: str | None = None):
-        self.retry_seconds = max(1800, min(86400, int(retry_after))) if str(retry_after or "").isdigit() else 3600
+        self.retry_seconds = 3600
+        if str(retry_after or "").isdigit():
+            self.retry_seconds = max(1800, int(retry_after))
+        elif retry_after:
+            try:
+                delay = parsedate_to_datetime(retry_after) - datetime.now(timezone.utc)
+                self.retry_seconds = max(1800, int(delay.total_seconds()) + 1)
+            except (TypeError, ValueError, OverflowError):
+                pass
         super().__init__(f"PandaScore returned HTTP {status}; preserving the last verified snapshot")
 
 
@@ -51,6 +60,47 @@ def tournament_tier(row: dict) -> str:
     return product_tier(event_name(row) + " " + str(row.get("name") or ""), "tier_1" if tier in {"s", "a"} else "tier_2")
 
 
+def game_winners(row, teams, names, scores):
+    """Fixtures include game order, length and winning team. Never derive map names or rounds."""
+    winners = {team["id"]: name for team, name in zip(teams, names)}
+    games = []
+    for g in row.get("games") or []:
+        if not isinstance(g, dict) or g.get("status") != "finished" or not g.get("finished") or g.get("forfeit"):
+            continue
+        winner = winners.get((g.get("winner") or {}).get("id"))
+        index, length = g.get("position"), g.get("length")
+        if not winner or type(index) is not int or index < 1:
+            return []
+        games.append({"position": index, "winner_name": winner, "seconds": length if type(length) is int and length > 0 else None})
+    games.sort(key=lambda g: g["position"])
+    if ([g["position"] for g in games] != list(range(1, len(games)+1))
+            or [sum(g["winner_name"] == name for g in games) for name in names] != scores):
+        return []
+    return games
+
+
+# Explicit provider IDs for the published circuit and Valve's leading teams.
+DIRECTORY_IDS = {3209, 3210, 3212, 3213, 3216, 3217, 3218, 3228, 3240, 3246, 3249, 3250, 3272, 3455, 124522, 124523, 124530, 126377, 126439, 126452, 126709, 126944, 127014, 129381, 129413, 130564, 130569, 131505, 133435, 133458, 133708, 133719, 134264, 134746, 135273, 136955, 138988, 139562, 139563, 139564, 139565}
+
+
+def team_directory(rows):
+    def image(value, kind, ident):
+        if isinstance(value, str) and value.startswith(f"https://cdn-api.pandascore.co/images/{kind}/image/{ident}/"):
+            return value
+        return None
+
+    result = []
+    for row in rows:
+        ident = row.get("id")
+        if type(ident) is not int or not row.get("name"):
+            continue
+        players = [{"id": p["id"], "name": p["name"], "image_url": image(p.get("image_url"), "player", p["id"])}
+                   for p in row.get("players") or [] if type(p.get("id")) is int and p.get("name") and p.get("active") is not False]
+        result.append({"id": ident, "name": row["name"], "image_url": image(row.get("image_url"), "team", ident),
+                       "players": players})
+    return result
+
+
 def normalize_match(row: dict, tournaments: dict[int, dict]) -> dict | None:
     if not isinstance(row, dict) or not isinstance(row.get("id"), int):
         return None
@@ -73,6 +123,9 @@ def normalize_match(row: dict, tournaments: dict[int, dict]) -> dict | None:
     winner = names[[team["id"] for team in teams].index(row["winner_id"])] if status == "finished" and row.get("winner_id") in [team["id"] for team in teams] else None
     if status == "finished" and not winner and all(value is not None for value in scores) and scores[0] != scores[1]:
         winner = names[0 if scores[0] > scores[1] else 1]
+    if status == "finished" and (not winner or None in scores or scores[0] == scores[1]
+            or winner != names[0 if scores[0] > scores[1] else 1]):
+        raise ValueError("PandaScore final has inconsistent scores or winner")
     games = row.get("number_of_games")
     return {
         "match_id": f"pandascore:{row['id']}", "source_match_id": f"pandascore:{row['id']}",
@@ -88,6 +141,7 @@ def normalize_match(row: dict, tournaments: dict[int, dict]) -> dict | None:
         "series_format": f"bo{games}" if isinstance(games, int) and not isinstance(games, bool) and games in {1, 3, 5} else "unknown",
         "stage_name": str(tournament.get("name") or "Published schedule"),
         "round_name": str(row.get("name") or "").split(":", 1)[0],
+        "game_results": game_winners(row, teams, names, scores) if status == "finished" else [],
         "forfeit": row.get("forfeit") is True, "maps": [], "lineups": {},
     }
 
@@ -150,6 +204,36 @@ async def fetch_snapshot(token: str, previous: dict | None, started_utc: str, po
                 rows = await load(session, f"matches/{kind}", {"filter[tournament_id]": tournament_ids, "sort": "-begin_at" if kind == "past" else "begin_at", "per_page": 100})
                 counts[kind] = len(rows)
                 matches.extend(value for row in rows if (value := normalize_match(row, eligible)))
+                if kind == "past":
+                    # During busy weeks recover completions that moved beyond page one since the last poll.
+                    prior = stamp((previous or {}).get("fetched_at_utc")) or started_utc
+                    cutoff = max(started_utc, (datetime.fromisoformat(prior.replace("Z", "+00:00")) - timedelta(days=2)).isoformat().replace("+00:00", "Z"))
+                    for page in range(2, 7):
+                        if len(rows) < 100 or any((stamp(x.get("begin_at")) or "9999") < cutoff for x in rows):
+                            break
+                        if page > 5:
+                            raise RuntimeError("Results overlap exceeded five pages")
+                        rows = await get_page(session, "matches/past", {"filter[tournament_id]": tournament_ids, "sort": "-begin_at", "page": page, "per_page": 100})
+                        counts[kind] += len(rows)
+                        matches.extend(value for row in rows if (value := normalize_match(row, eligible)) and (value["starts_at"] or "") >= cutoff)
+        if not matches or any(not m.get("starts_at") for m in matches if m["status"] == "finished"):
+            raise ValueError("No usable PandaScore board or missing result time")
+        directory = (previous or {}).get("team_directory") or {}
+        since = stamp(directory.get("checked_at_utc"))
+        if not since or (now - datetime.fromisoformat(since.replace("Z", "+00:00"))).total_seconds() >= 86400:
+            ids = DIRECTORY_IDS | {m[key] for m in matches for key in ("team1_pandascore_id", "team2_pandascore_id")}
+            try:
+                fresh = []
+                for i in range(0, len(ids), 80):
+                    part = sorted(ids)[i:i+80]
+                    fresh += team_directory(await get_all(session, "teams", {"filter[id]": ",".join(map(str, part))}))
+                if {row["id"] for row in fresh} != ids:
+                    raise ValueError("Partial team directory")
+                directory = {"checked_at_utc": utc_now(), "teams": fresh}
+            except PandaScoreAccessError:
+                raise
+            except (RuntimeError, ValueError, TimeoutError, OSError):
+                directory = {**directory, "refresh_failed": True}
     reconcile_ids(matches, (previous or {}).get("matches") or [])
     matches = list({row["source_match_id"]: row for row in matches}.values())
     events = {}
@@ -173,4 +257,4 @@ async def fetch_snapshot(token: str, previous: dict | None, started_utc: str, po
             current["matches"].append(match)
         if rounds:
             event["bracket"] = {"rounds": list(rounds.values())}
-    return {"ok": True, "contract_version": "1.1", "fetched_at_utc": utc_now(), "poll_after_ms": max(300, poll_seconds) * 1000, "events": list(events.values()), "matches": matches, "players": [], "rankings": None, "source": "pandascore", "model_eligible_since_utc": started_utc, "source_health": {"provider": "pandascore", "tier_scope": ["s", "a", "b"], "counts": counts, "excluded_tournaments": len(catalog) - len(eligible), "access_error": None, "detail_coverage": "fixtures_only"}}
+    return {"ok": True, "contract_version": "1.1", "fetched_at_utc": utc_now(), "poll_after_ms": max(300, poll_seconds) * 1000, "events": list(events.values()), "matches": matches, "players": [], "rankings": None, "team_directory": directory, "source": "pandascore", "model_eligible_since_utc": started_utc, "source_health": {"provider": "pandascore", "tier_scope": ["s", "a", "b"], "counts": counts, "excluded_tournaments": len(catalog) - len(eligible), "access_error": None, "detail_coverage": "fixtures_only"}}
