@@ -73,13 +73,13 @@ const byId = new Map((players.players || []).map((player) => [String(player.play
 for (const incoming of live.players || []) {
   const playerId = String(incoming.player_id || (incoming.hltv_player_id ? `hltv:${incoming.hltv_player_id}` : ""));
   if (!playerId || !incoming.nickname) continue;
+  players.lineups_updated_at_utc = live.fetched_at_utc;
   byId.set(playerId, mergePlayerProfile(byId.get(playerId) || {
     player_id: playerId, nickname: incoming.nickname, team_name: incoming.team_name || "Roster pending",
   }, { ...incoming, player_id: playerId }));
 }
 
 players.players = [...byId.values()];
-players.lineups_updated_at_utc = live.fetched_at_utc;
 const latestIncomingHistory = (live.players || []).flatMap((player) => player.form_timeline || (player.timeline_entry ? [player.timeline_entry] : [])).map((row) => row.date).filter(Boolean).sort().at(-1);
 if (live.player_history_through_date || latestIncomingHistory) players.history_through_date = live.player_history_through_date || latestIncomingHistory;
 await writeFile(playersPath, `${JSON.stringify(players, null, 2)}\n`);

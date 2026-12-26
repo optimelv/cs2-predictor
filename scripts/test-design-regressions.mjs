@@ -59,10 +59,55 @@ try {
   );
   page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
+  let profileRequests = 0;
+  page.on("request", (r) => {
+    if (new URL(r.url()).pathname === "/data/players.json") profileRequests++;
+  });
+  await open("");
+  assert.equal(
+    profileRequests,
+    0,
+    "The landing page does not load the profile archive",
+  );
+  await page.locator("a.duel").click();
+  await page.locator(".comparison-head a").nth(1).waitFor();
+  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
+    "ZywOo",
+    "donk",
+  ]);
+  assert.equal(profileRequests, 1);
+  checks.push("Deferred player archive loads on comparison navigation");
+  await page.goto(origin + "/");
+  await page.locator("a.duel").waitFor();
+  await page.route(origin + "/data/players.json", (r) => r.abort(), {
+    times: 1,
+  });
+  await page.locator("a.duel").click();
+  await page
+    .getByText("Player profiles unavailable", { exact: true })
+    .waitFor();
+  assert.equal(await page.locator(".comparison-head a").count(), 0);
+  await page.getByRole("button", { name: "Refresh", exact: true }).click();
+  await page.locator(".comparison-head a").nth(1).waitFor();
+  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
+    "ZywOo",
+    "donk",
+  ]);
+  checks.push(
+    "A failed player request preserves the comparison link and recovers on refresh",
+  );
+  await page.route(origin + "/data/predictions.json", (r) => r.abort(), {
+    times: 1,
+  });
+  await page.goto(origin + "/");
+  await page.getByRole("heading", { name: "Match desk unavailable" }).waitFor();
+  await page.getByRole("button", { name: "Try again", exact: true }).click();
+  await page.locator(".hero-match").waitFor();
+  checks.push("The initial offline state has a working retry");
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await open("");
-    assert.match(await page.locator("h1").innerText(), /Read the\nCS2 circuit/);
+    assert.match(await page.locator("h1").innerText(), /Matchday\nbriefing\./i);
     assert.equal(
       await page
         .locator("h1")
@@ -97,7 +142,7 @@ try {
       .locator(".match-row")
       .first()
       .evaluate((e) => getComputedStyle(e).borderRadius);
-    assert.equal(matchRadius, "8px");
+    assert.equal(matchRadius, "14px");
     if (width < 600) {
       const boxes = await page
         .getByRole("tablist", { name: "Filter matches" })

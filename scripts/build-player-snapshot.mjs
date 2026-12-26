@@ -91,8 +91,16 @@ export function refreshPlayerProfiles(snapshot, source) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   assert(process.argv[2], "Usage: npm run build:players -- <verified-profile-source.json>");
   const source = JSON.parse(await readFile(process.argv[2], "utf8"));
-  const snapshot = refreshPlayerProfiles(JSON.parse(await readFile("docs/data/players.json", "utf8")), source);
-  await writeFile("docs/data/players.json", JSON.stringify(snapshot, null, 2) + "\n");
-  await writeFile("docs/data/players.js", `window.__STRIKESIGNAL_PLAYERS__ = ${JSON.stringify(snapshot)};\n`);
-  console.log(`Preserved ${snapshot.players.length} profiles; merged ${snapshot.profile_refresh?.profile_updates || 0} verified profile updates.`);
+  const stored = JSON.parse(await readFile("docs/data/players.json", "utf8"));
+  const snapshot = refreshPlayerProfiles(stored, source);
+  // A poll alone is not a new verification of any player. Leave the published
+  // timestamp and release untouched until content or coverage has changed.
+  const comparable = data => JSON.stringify({...data, profile_refresh: {...data.profile_refresh, checked_at_utc: undefined}});
+  if (comparable(stored) === comparable(snapshot)) {
+    console.log("Player data and coverage unchanged. Keeping the last published check.");
+  } else {
+    await writeFile("docs/data/players.json", JSON.stringify(snapshot, null, 2) + "\n");
+    await writeFile("docs/data/players.js", `window.__STRIKESIGNAL_PLAYERS__ = ${JSON.stringify(snapshot)};\n`);
+    console.log(`Preserved ${snapshot.players.length} profiles; merged ${snapshot.profile_refresh?.profile_updates || 0} verified profile updates.`);
+  }
 }

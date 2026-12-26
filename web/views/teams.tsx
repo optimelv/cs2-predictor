@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Follow } from "@/components/follow";
 import { State, Team } from "@/components/common";
@@ -9,6 +10,8 @@ import {
   dateLabel,
   allMatches,
   teamKey,
+  clubKey,
+  participantNames,
   teamRating,
   number,
   matchState,
@@ -17,30 +20,26 @@ import {
 export function Teams({ data }: { data: DeskData }) {
   const { "*": selected } = useParams();
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(50);
   const official = data.snapshot.coverage.vrs;
   const ratings = data.snapshot.model_state?.teams || [];
-  const names = [
-    ...new Map(
-      [
-        ...data.players.map((p) => p.team_name || ""),
-        ...allMatches(data).flatMap((m) => [m.team1_name, m.team2_name]),
-        ...ratings.map((t) => t.team_name),
-        ...(official?.teams || []).map((t) => t.team_name),
-      ]
-        .filter(Boolean)
-        .map((name) => [teamKey(name), name]),
-    ).values(),
-  ];
-  const name = names.find((n) => teamKey(n) === teamKey(selected || "")),
+  const names = participantNames([
+    ...data.players.map((p) => p.team_name || ""),
+    ...data.snapshot.coverage.events.flatMap((e) => e.participants || []),
+    ...allMatches(data).flatMap((m) => [m.team1_name, m.team2_name]),
+    ...ratings.map((t) => t.team_name),
+    ...(official?.teams || []).map((t) => t.team_name),
+  ]);
+  const name = names.find((n) => clubKey(n) === clubKey(selected || "")),
     rating = name ? teamRating(data, name) : undefined;
   if (name) {
     const players = data.players.filter(
-        (p) => teamKey(p.team_name || "") === teamKey(name),
+        (p) => clubKey(p.team_name || "") === clubKey(name),
       ),
       matches = allMatches(data)
         .filter((m) =>
-          [teamKey(m.team1_name), teamKey(m.team2_name)].includes(
-            teamKey(name),
+          [clubKey(m.team1_name), clubKey(m.team2_name)].includes(
+            clubKey(name),
           ),
         )
         .sort((a, b) => (b.starts_at || "").localeCompare(a.starts_at || ""));
@@ -157,7 +156,11 @@ export function Teams({ data }: { data: DeskData }) {
       </State>
     );
   const rows = names
-    .filter((n) => n.toLowerCase().includes(query.toLowerCase()))
+    .filter(
+      (n) =>
+        n.toLowerCase().includes(query.toLowerCase()) ||
+        clubKey(n) === clubKey(query),
+    )
     .sort(
       (a, b) =>
         (teamRating(data, a)?.vrs_rank || 9999) -
@@ -167,11 +170,8 @@ export function Teams({ data }: { data: DeskData }) {
     <>
       <header className="page-heading">
         <div>
-          <h1 tabIndex={-1}>The teams</h1>
-          <p>
-            Official Valve standings at their source date. Forecasts are listed
-            separately.
-          </p>
+          <h1 tabIndex={-1}>Team rankings</h1>
+          <p>Valve Regional Standings · {dateLabel(official?.as_of)}</p>
         </div>
         <span className="count">{names.length} teams</span>
       </header>
@@ -181,13 +181,15 @@ export function Teams({ data }: { data: DeskData }) {
           id="team-search"
           placeholder="For example, Spirit"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setLimit(50);
+            setQuery(e.target.value);
+          }}
         />
       </Field>
       <p className="profile-source subline">
-        Predicted VRS ranks are unavailable until complete roster and
-        prize-allocation inputs can be verified. An Elo-based strength rank
-        would measure something different.
+        VRS forecasts need verified roster and prize data. Until then, only
+        official ranks and separate Elo ratings are available.
       </p>
       <div className="data-table team-directory vrs-directory">
         <div className="data-row table-head">
@@ -196,7 +198,7 @@ export function Teams({ data }: { data: DeskData }) {
           <span>Predicted VRS rank</span>
           <span>Model Elo</span>
         </div>
-        {rows.slice(0, 150).map((n) => {
+        {rows.slice(0, limit).map((n) => {
           const r = teamRating(data, n);
           return (
             <Link
@@ -207,15 +209,20 @@ export function Teams({ data }: { data: DeskData }) {
               <Team name={n} data={data} />
               <span>{number(r?.vrs_rank) ?? "—"}</span>
               <span aria-label="VRS forecast unavailable">—</span>
-              <span>
-                {number(
-                  ratings.find((t) => teamKey(t.team_name) === teamKey(n))?.elo,
-                )?.toFixed(0) ?? "—"}
-              </span>
+              <span>{number(r?.elo)?.toFixed(0) ?? "—"}</span>
             </Link>
           );
         })}
       </div>
+      {rows.length > limit && (
+        <Button
+          className="load-more"
+          variant="outline"
+          onClick={() => setLimit((n) => n + 50)}
+        >
+          Show more teams ({rows.length - limit} remaining)
+        </Button>
+      )}
       {!rows.length && (
         <State
           title="No matching teams"
@@ -224,7 +231,7 @@ export function Teams({ data }: { data: DeskData }) {
       )}
       <p className="subline results-count">
         Ranking source date: {dateLabel(data.snapshot.coverage.vrs?.as_of)}.
-        Showing {Math.min(150, rows.length)} of {rows.length} matching teams.
+        Showing {Math.min(limit, rows.length)} of {rows.length} matching teams.
       </p>
     </>
   );

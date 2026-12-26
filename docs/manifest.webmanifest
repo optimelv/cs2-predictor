@@ -3,8 +3,8 @@
   "short_name": "StrikeSignal",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#181818",
-  "theme_color": "#ff6b35",
+  "background_color": "#101113",
+  "theme_color": "#101113",
   "icons": [
     {
       "src": "/favicon.svg",

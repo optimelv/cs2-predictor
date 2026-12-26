@@ -94,6 +94,10 @@ function RouteFocus() {
   return null;
 }
 function App() {
+  const { pathname } = useLocation();
+  const needsProfiles = /^\/(?:players|teams|evidence|matches\/)/.test(
+    pathname,
+  );
   const [dark, setDark] = useState(
     () => readLocal<string>("strikesignal.next.theme", "dark") !== "light",
   );
@@ -102,6 +106,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const loaded = useRef<DeskData | null>(null);
+  const waitingForProfiles = needsProfiles && !data?.profilesRequested;
   const [clock, setClock] = useState(Date.now());
   async function refresh() {
     if (controller.current) return;
@@ -109,8 +114,13 @@ function App() {
     controller.current = request;
     const timeout = setTimeout(() => request.abort(), 20_000);
     setLoading(true);
+    // Fetch profiles when an opened route actually needs them.
+    const withProfiles = needsProfiles || !!loaded.current?.profilesRequested;
     try {
-      let incoming = mergeDesk(loaded.current, await loadDesk(request.signal));
+      let incoming = mergeDesk(
+        loaded.current,
+        await loadDesk(request.signal, withProfiles),
+      );
       if (request.signal.aborted) return;
       loaded.current = incoming;
       setData(incoming);
@@ -129,11 +139,17 @@ function App() {
     } catch {
       if (controller.current === request) {
         if (loaded.current) {
-          loaded.current = { ...loaded.current, feedUnavailable: true };
+          loaded.current = {
+            ...loaded.current,
+            profilesRequested: withProfiles,
+            feedUnavailable: true,
+          };
           setData(loaded.current);
         }
         setError(
-          "Unable to refresh. The last loaded data stays available. Check your connection and try again.",
+          loaded.current
+            ? "Unable to refresh. The last loaded data stays available. Check your connection and try again."
+            : "Check your connection, then use Refresh to load the match desk.",
         );
       }
     } finally {
@@ -148,6 +164,9 @@ function App() {
     refresh();
     return () => controller.current?.abort();
   }, []);
+  useEffect(() => {
+    if (waitingForProfiles && data && !loading) refresh();
+  }, [waitingForProfiles, data, loading]);
   useEffect(() => {
     const tick = setInterval(() => setClock(Date.now()), 60_000);
     return () => clearInterval(tick);
@@ -166,7 +185,7 @@ function App() {
       window.removeEventListener("online", wake);
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [data?.pollAfterMs]);
+  }, [data?.pollAfterMs, needsProfiles]);
   useEffect(() => {
     document.documentElement.classList.add("theme-switching");
     document.documentElement.classList.toggle("dark", dark);
@@ -218,61 +237,74 @@ function App() {
                 />
               </svg>
             </span>
-            StrikeSignal<span className="brand-dot">.</span>
+            StrikeSignal
           </a>
           <nav aria-label="Main navigation">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
             <NavLink to="/matches">Matches</NavLink>
             <NavLink to="/events">Events</NavLink>
             <NavLink to="/players">Players</NavLink>
             <NavLink to="/teams">Teams</NavLink>
             <NavLink to="/picks">My picks</NavLink>
           </nav>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={
-              dark ? "Switch to light appearance" : "Switch to dark appearance"
-            }
-            onClick={() => setDark(!dark)}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </Button>
+          <div className="tools-bar">
+            <div className="freshness" role="status" data-delayed={!!stale}>
+              <NavLink
+                to="/evidence"
+                title={
+                  stamp
+                    ? "Source checked " +
+                      new Date(stamp).toLocaleString("en-GB")
+                    : "Data coverage"
+                }
+              >
+                <i aria-hidden="true" />
+                {!data
+                  ? "Loading"
+                  : stale
+                    ? "Updates delayed"
+                    : "Checked " +
+                      new Date(stamp!).toLocaleTimeString("en-GB", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+              </NavLink>
+              <Button
+                size="icon"
+                aria-label={loading ? "Checking…" : "Refresh"}
+                title="Refresh data"
+                aria-busy={loading}
+                variant="ghost"
+                disabled={loading}
+                onClick={refresh}
+              >
+                <RefreshCw className={loading ? "is-refreshing" : undefined} />
+              </Button>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={
+                dark
+                  ? "Switch to light appearance"
+                  : "Switch to dark appearance"
+              }
+              onClick={() => setDark(!dark)}
+            >
+              {dark ? <Sun /> : <Moon />}
+            </Button>
+          </div>
         </div>
       </header>
       <main className="canvas" id="main-content" tabIndex={-1}>
         <RouteFocus />
-        <div className="freshness" role="status">
-          <span>
-            {data
-              ? stale
-                ? "Updates delayed"
-                : "Verified snapshot"
-              : "Loading published data"}
-            {stamp && (
-              <> · Source checked {new Date(stamp).toLocaleString("en-GB")}</>
-            )}
-          </span>
-          <Button
-            variant="ghost"
-            aria-busy={loading}
-            disabled={loading}
-            onClick={refresh}
-          >
-            <RefreshCw
-              data-icon="inline-start"
-              className={loading ? "is-refreshing" : undefined}
-            />
-            {loading ? "Checking…" : "Refresh"}
-          </Button>
-        </div>
-        {data && stale && (
-          <Alert className="source-notice">
-            <AlertTitle>Showing the last verified data</AlertTitle>
-            <AlertDescription>
-              New picks are paused until the match source is current.{" "}
-              <NavLink to="/evidence">View data coverage</NavLink>
-            </AlertDescription>
-          </Alert>
+        {data && stale && !loading && (
+          <div className="source-notice">
+            <span>Showing the last verified data. New picks are paused.</span>
+            <NavLink to="/evidence">View data coverage</NavLink>
+          </div>
         )}
         {data?.warnings.map((w) => (
           <Alert key={w}>
@@ -286,69 +318,87 @@ function App() {
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
-        {!data && !error && (
-          <div
-            className="loading-layout"
-            role="status"
-            aria-label="Loading match desk"
-            aria-busy="true"
-          >
-            <Skeleton className="h-8 w-48" />
-            {[1, 2, 3].map((n) => (
-              <Skeleton key={n} className="h-28 w-full" />
-            ))}
-          </div>
-        )}
+        {!error &&
+          (waitingForProfiles ||
+            (!data && !["/", "/system", "/history"].includes(pathname))) && (
+            <div
+              className="loading-layout"
+              role="status"
+              aria-label="Loading match desk"
+              aria-busy="true"
+            >
+              <Skeleton className="h-8 w-48" />
+              {[1, 2, 3].map((n) => (
+                <Skeleton key={n} className="h-28 w-full" />
+              ))}
+            </div>
+          )}
         <div className="route-content">
           <Suspense fallback={<Skeleton className="h-28 w-full" />}>
-            <Routes>
-              <Route path="/system" element={<Showcase />} />
-              <Route path="/history/*" element={<History />} />
-              <Route
-                path="/events/*"
-                element={data ? <EventList data={data} /> : null}
-              />
-              <Route
-                path="/players/*"
-                element={data ? <Players data={data} /> : null}
-              />
-              <Route
-                path="/teams/*"
-                element={data ? <Teams data={data} /> : null}
-              />
-              <Route
-                path="/evidence"
-                element={data ? <Evidence data={data} /> : null}
-              />
-              <Route
-                path="/picks"
-                element={data ? <Matches data={data} picksOnly /> : null}
-              />
-              <Route
-                path="/matches/*"
-                element={data ? <Matches data={data} /> : null}
-              />
-              <Route path="/" element={<Home data={data} />} />
-              <Route
-                path="*"
-                element={
-                  <section className="page-heading">
-                    <div>
-                      <h1 tabIndex={-1}>Page not found</h1>
-                      <p>
-                        <NavLink to="/matches">
-                          Return to the match centre
-                        </NavLink>
-                      </p>
-                    </div>
-                  </section>
-                }
-              />
-            </Routes>
+            {!waitingForProfiles && (
+              <Routes>
+                <Route path="/system" element={<Showcase />} />
+                <Route path="/history/*" element={<History />} />
+                <Route
+                  path="/events/*"
+                  element={data ? <EventList data={data} /> : null}
+                />
+                <Route
+                  path="/players/*"
+                  element={data ? <Players data={data} /> : null}
+                />
+                <Route
+                  path="/teams/*"
+                  element={data ? <Teams data={data} /> : null}
+                />
+                <Route
+                  path="/evidence"
+                  element={data ? <Evidence data={data} /> : null}
+                />
+                <Route
+                  path="/picks"
+                  element={data ? <Matches data={data} picksOnly /> : null}
+                />
+                <Route
+                  path="/matches/*"
+                  element={data ? <Matches data={data} /> : null}
+                />
+                <Route
+                  path="/"
+                  element={
+                    data || !error ? (
+                      <Home data={data} />
+                    ) : (
+                      <section className="page-heading">
+                        <h1 tabIndex={-1}>Match desk unavailable</h1>
+                        <Button onClick={refresh} disabled={loading}>
+                          Try again
+                        </Button>
+                      </section>
+                    )
+                  }
+                />
+                <Route
+                  path="*"
+                  element={
+                    <section className="page-heading">
+                      <div>
+                        <h1 tabIndex={-1}>Page not found</h1>
+                        <p>
+                          <NavLink to="/matches">
+                            Return to the match centre
+                          </NavLink>
+                        </p>
+                      </div>
+                    </section>
+                  }
+                />
+              </Routes>
+            )}
           </Suspense>
         </div>
         <footer className="site-footer">
-          <span>CS2, with the evidence in view.</span>
+          <span>StrikeSignal · Counter-Strike 2</span>
           <NavLink to="/evidence">Data & model</NavLink>
           <NavLink to="/history">Results archive</NavLink>
           <NavLink to="/system">Interface system</NavLink>

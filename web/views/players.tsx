@@ -1,7 +1,7 @@
 import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Search, X, Plus, Check } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,11 +28,23 @@ const stat = (n: unknown, digits = 0) =>
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       }).format(Number(n));
+// Only first-party assets with an established identity mapping are bundled.
+const bundledPortraits: Record<string, string> = {
+  "hltv:11893": "zywoo.jpg",
+  "hltv:21167": "donk.jpg",
+  "hltv:19230": "m0nesy.png",
+  "hltv:16693": "flamez.jpg",
+  "hltv:11816": "ropz.jpg",
+  "hltv:13776": "jame.jpg",
+  "hltv:3741": "niko.png",
+  "hltv:7938": "xantares.jpg",
+};
 export function Portrait({ player }: { player: Player }) {
+  const file = bundledPortraits[player.player_id];
   return (
-    <Avatar className="player-portrait">
+    <Avatar className="player-portrait" data-bundled={!!file}>
       <AvatarImage
-        src={playerPortraitFor(player)?.src}
+        src={file ? "/assets/players/" + file : playerPortraitFor(player)?.src}
         alt=""
         referrerPolicy="no-referrer"
         loading="lazy"
@@ -267,10 +279,12 @@ export function Players({ data }: { data: DeskData }) {
   const [query, setQuery] = useState(""),
     [limit, setLimit] = useState(36);
   const current = data.players.find((p) => p.player_id === selected);
-  const compare = parsePlayerCompare(
-    params.get("compare"),
-    data.players.map((p) => p.player_id),
-  );
+  const compare = data.players.length
+    ? parsePlayerCompare(
+        params.get("compare"),
+        data.players.map((p) => p.player_id),
+      )
+    : [];
   const rows = data.players
     .filter((p) =>
       (p.nickname + " " + p.team_name)
@@ -291,6 +305,22 @@ export function Players({ data }: { data: DeskData }) {
     ids.length ? next.set("compare", ids.join(",")) : next.delete("compare");
     setParams(next, { replace: true });
   }
+  if (!data.players.length)
+    return (
+      <>
+        <header className="page-heading">
+          <h1 tabIndex={-1}>Players</h1>
+        </header>
+        <State
+          title="Player profiles unavailable"
+          description="Refresh to try again. Your comparison stays in the link."
+        >
+          <Link to="/matches" className="back-link">
+            Open the match centre
+          </Link>
+        </State>
+      </>
+    );
   if (current)
     return (
       <PlayerDetail key={current.player_id} player={current} data={data} />
@@ -310,10 +340,10 @@ export function Players({ data }: { data: DeskData }) {
     <>
       <header className="page-heading">
         <div>
-          <h1 tabIndex={-1}>The players</h1>
-          <p>Verified profiles, with the date behind every statistic.</p>
+          <h1 tabIndex={-1}>Players</h1>
+          <p>Compare ratings, map performance and recent form.</p>
         </div>
-        <span className="count">{data.players.length} cached profiles</span>
+        <span className="count">{data.players.length} profiles</span>
       </header>
       <Field className="player-search">
         <FieldLabel htmlFor="player-search">Find a player or team</FieldLabel>
@@ -336,8 +366,8 @@ export function Players({ data }: { data: DeskData }) {
         />
       )}
       <p className="results-count" role="status">
-        {rows.length} profiles · Sorted by stored rating; samples and dates
-        differ.
+        {rows.length} profiles by Rating 3.0 · Check the map count and date for
+        each player.
       </p>
       <div className="player-grid">
         {rows.slice(0, limit).map((player) => (
@@ -371,6 +401,11 @@ export function Players({ data }: { data: DeskData }) {
               aria-pressed={compare.includes(player.player_id)}
               onClick={() => toggleCompare(player.player_id)}
             >
+              {compare.includes(player.player_id) ? (
+                <Check data-icon="inline-start" />
+              ) : (
+                <Plus data-icon="inline-start" />
+              )}
               {compare.includes(player.player_id)
                 ? "Remove from comparison"
                 : "Compare player"}

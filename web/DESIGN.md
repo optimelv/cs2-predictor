@@ -1,194 +1,129 @@
-# Circuit — StrikeSignal interface system
+# StrikeSignal Matchday interface system
 
-Revision: 2 November 2026. The system is specific to a CS2 match and tournament
-product. It replaces the previous true-black desktop-tool direction. The live
-reference is `/#/system`; `web/styles.css` owns the tokens and compositions.
+Updated 26 December 2026. Open [the rendered gallery](https://cs2-predictor-ebon.vercel.app/#/system)
+to exercise the product components. `web/styles.css` owns the tokens and layout.
+The public data, API adapters and older simulator have independent release contracts.
 
-## Identity and reference decisions
+## Why this stack
 
-Blue-slate match boards, readable score pairs, an orange data signal and visible
-winner paths are the signature. Keep Sora and the StrikeSignal name; use the new
-angular two-stroke mark. This is not Relay's desktop canvas or Margin's editor.
-The work surface is the schedule and its tournament context, not a KPI dashboard.
+React 19 and TypeScript already support route splitting, typed match data, resize-aware
+connectors and interactive dialogs. Vite emits a static entry for Vercel. Tailwind 4
+and the existing [shadcn skill](https://ui.shadcn.com/docs/skills) with Base UI own
+the controls and keyboard behaviour. Keep the existing hash links and static
+fallback. A second UI runtime would duplicate the focus, theme and loading logic.
 
-GBrain's component-libraries, Margin resource index, inspiration/design-systems
-and icons/fonts/assets pages were reviewed as a resource catalog. BoardUI's
-[data components](https://www.boardui.com/) informed hierarchy and restraint;
-no BoardUI code or Pro assets were copied. Its [license](https://www.boardui.com/license)
-distinguishes public/free source from Pro. [Carbon spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview)
-informed the shared spacing scale. [Spectrum color](https://spectrum.adobe.com/page/color-system/)
-informed semantic color roles and paired themes. Their brand palettes are not copied.
+## Visual direction
 
-The catalog considered shadcn/ui, pdfcn, ShadcnLabs, Obsidian UI, PixelPerfect,
-Xevrion, Rare UI, Arise UI, Spectrum UI, EvilCharts, Originkit, Atelier, Sora UI,
-Cue, beUI, Panel UI, useLayouts, Libraries.dev, Affect UI, Kobra, Watermelon,
-21st.dev, Cult UI, BoardUI, UIArc, 404s, mcpcn, termcn, editorcn, Komo and Bencho.
-These are catalog references, not a claim to have audited every current component
-or license. Existing shadcn/Base UI controls cover the product. Chart, editor,
-marketing and terminal packages add no needed behavior here and are not installed.
+The lead combines an original two-tone operator illustration with a hand-controlled
+five-series scoreboard. The next row pairs the next fixtures or latest results with
+dated Valve standings. Three map illustrations introduce the tournament list.
+Lower links open a real player comparison, the simulator and the model record.
+When the calendar is quiet, lead with completed results and dated archive entries.
+A missing feed gets an explicit retry. The full player archive loads on routes
+that use profiles. The comparison preserves its URL if the request fails.
 
-Taste app guidance, Emil's interaction guidance and Jakub's interface/layout/
-color/accessibility guidance govern review. Use these principles to assess the
-actual screen, not to reproduce another project's style.
+Taste informed the editorial layout and visual review. Jakub Krehel's interface
+guidance informed palette, alignment, typography and input states. Emil Kowalski's
+guidance informed motion, touch feedback, keyboard focus and reduced motion.
+The GBrain component index, [BoardUI](https://www.boardui.com/),
+[Kargul](https://kargul.studio/ui-kits) and [AlignUI](https://www.alignui.com/)
+informed calendar density, tab hierarchy and reusable field states. The review
+also used [AI for UI](https://aiforui.dev/skills) as a checklist for responsive
+stress cases. The controls remain in the existing shadcn registry. No commercial
+kit was imported. [Scrapling](https://github.com/d4vinci/Scrapling) was reviewed
+separately. This release adds no collection source or direct HLTV requests.
 
-## Foundation contract
+## Foundations
 
 | Role | Dark | Light |
 |---|---|---|
-| Canvas | #101c24 | #edf2f3 |
-| Surface | #182a35 | #ffffff |
-| Raised surface | #203643 | #ffffff |
-| Main text | #edf4f7 | #172b36 |
-| Secondary text | #a8bdc8 | #526773 |
-| Boundary | #344c5a | #c5d2d8 |
-| Model/winner signal | #ffa36c | #a53d0e |
-| Error | #fb8a9a | #b4233c |
+| Canvas | #101113 | #f5f4f1 |
+| Surface | #1b1c20 | #ffffff |
+| Secondary | #292a30 | #eae8e4 |
+| Main text | #f6f5f2 | #18191d |
+| Secondary text | #b2b3bc | #595a62 |
+| Rule | #34353b | #dcdad6 |
+| Signal | #ff7949 | #ae360a |
+| Status | #74d7aa | #16704c |
+| Focus | #f6f5f2 | #a3350c |
 
-Use semantic tokens, never hex colors in view components. Original artwork gets
-a neutral plate (#767676), with no invert/brightness filters. Missing artwork
-uses initials; the readable team name always remains next to it.
+The poster keeps the same dark backing, warm white type and #ff703e action in
+both themes. Scores use aligned numerals and weight to reinforce the winner.
+Use locally hosted Anton for display titles and Instrument Sans for the data
+surface. Keep text as HTML. Team names wrap and score columns keep their width.
+Give calendar dates their full line box. Keep real zero values visible.
 
-Sora is served locally. Page headings 42px desktop/30px phone; section headings
-18px; team/body 14px; supporting labels 12px; tiny bracket metadata 11px. Scores
-and probabilities use tabular numbers. Important numbers remain selectable text.
-Headings wrap; team names may break inside long words; labels must not obscure actions.
-
-Spacing uses named `--space-*` tokens on a four-pixel scale: 4, 8, 12, 16, 20,
-24, 32, 40, 48, 64, 80px. A 1px list seam is a border treatment, not layout spacing.
-Product view spacing outside these tokens fails `test-design-system.mjs`.
-Shadcn internals retain their package geometry. Views use the shared compositions.
-Max canvas 1240px including gutters; desktop gutters 24px, phone gutters 16px.
-Cards 16/24px inset, sections 32/48px apart, control groups 12/16px gap.
-Cards share an 8px radius (`--radius-card`); controls use `--radius-control`.
-Date groups use an unclipped line box. Crests use a centered grid frame,
-contain-fit artwork and zero minimum size; no per-logo vertical offsets.
-All flex/grid content columns use min-width zero or minmax(0,1fr). Horizontal
-scroll belongs to the labelled bracket viewport, never the page.
+The frame is 1336px wide including gutters of 16–48px. The lead grid uses a 2.1 to 1
+split on wide screens. On a phone the poster precedes the scoreboard. Use multiples
+of 4px from the spacing scale, 14px on cards, 10px on controls and 6px on crest
+frames. Use a single centered contain-fit image, with initials when a logo fails.
+Keep horizontal scrolling within the labeled draw region. A stage jump resets
+horizontal position and moves focus to the selected heading.
 
 ## Product composition and case matrix
 
 | Composition | Cases that must remain covered | Contract |
 |---|---|---|
-| Header/navigation | 320px, desktop, current route, keyboard | Brand and controls first; phone nav on second row; one current-route indicator |
-| Page/object heading | long title, one action, narrow viewport | Shared gap; action moves below on phone; no manual per-title offset |
-| Landing | empty feed, failed load, live/final/unknown forecast, phone | Actual match data; preview selector and routes; no invented activity |
-| Rankings | official-only team, stale model rank, ambiguous rosters, absent forecast | Dated official VRS and model Elo stay separate; unknown predicted VRS explicit |
-| Match row | fixture, result, missing forecast, cancelled, long team, failed crest | Two team rows, numeric column, separate context; genuine zero stays zero; missing stays dash |
-| Match list | multiple days, empty filter, more results, saved picks | Day separators; Schedule and Results are disjoint; Following is explicitly personal |
-| Event list | current, archived, undated, search empty, long event name | Current/Archive/Dates pending are disjoint; no duplicate All view |
-| Event coverage | complete reconstruction, published partial draw, unknown format, retry | Count all stored matches; state what is actually known |
+| Header/navigation | 320px, desktop, current route, keyboard | Brand and controls first. Phone nav on second row. One current-route indicator |
+| Page/object heading | long title, one action, narrow viewport | Shared gap. Action moves below on phone. No manual per-title offset |
+| Landing | empty feed, failed load, live/final/unknown forecast, phone | Five series at most. Use results between tournaments. Load the player archive on demand |
+| Rankings | official-only team, stale model rank, ambiguous rosters, absent forecast | Dated official VRS and model Elo stay separate. Unknown predicted VRS explicit |
+| Match row | fixture, result, missing forecast, cancelled, long team, failed crest | Two team rows, numeric column, separate context. Genuine zero stays zero. Missing stays dash |
+| Match list | multiple days, empty filter, more results, saved picks | Day separators. Schedule and Results are disjoint. Following is explicitly personal |
+| Event list | current, archived, undated, search empty, long event name | Current/Archive/Dates pending are disjoint. No duplicate All view |
+| Event coverage | complete reconstruction, published partial draw, unknown format, retry | Count all stored matches. State what is actually known |
 | Series card | zero, missing score, long name, detail expanded, TBD draw | One shared `Series` component used in events and showcase |
-| Bracket lane | complete knockout, multiple groups, third place, absent edges, phone scroll | One shared measured connector renderer; only known winners connect; expanding a card recalculates paths |
-| Partial archive | assigned plus unassigned results, pagination, source overlap | No stored result disappears; no fabricated round; only exact one-to-one cross-provider duplicates collapse |
-| Player/profile | portrait missing, old stats, missing trait, comparison | Preserve source dates; unknown and zero differ; Closing and Clutching stay separate |
-| Data recovery | initial load, refresh, API failure, retry, older snapshot | Keep verified content; visible retry; never relabel old data as fresh |
-| Inputs/overlays | focus, disabled, selected, busy, validation, Escape | Installed Base UI primitives own behavior; focus returns to trigger |
+| Bracket lane | complete knockout, multiple groups, third place, absent edges, phone scroll | Round arrows and stage jumps share a scroll region. Expansion remeasures paths |
+| Partial archive | assigned plus unassigned results, pagination, source overlap | No stored result disappears. No fabricated round. Only exact one-to-one cross-provider duplicates collapse |
+| Player/profile | portrait missing, old stats, missing trait, comparison | Preserve source dates. Unknown and zero differ. Closing and Clutching stay separate |
+| Data recovery | initial load, refresh, API failure, retry, older snapshot | Keep verified content. Visible retry. Never relabel old data as fresh |
+| Inputs/overlays | focus, disabled, selected, busy, validation, Escape | Installed Base UI primitives own behavior. Focus returns to trigger |
 
 Installed primitive families and their interaction matrix live on `/#/system`.
 The same page mounts real long-name, score-zero, unknown-score, TBD and connected
-bracket compositions. It is not a separate imitation of product markup.
+bracket compositions. The gallery imports the production components.
 New cases must first extend this matrix and the rendered reference. New layout
-exceptions require a shared composition or token; do not add one-off offsets.
+exceptions require a shared composition or token. do not add one-off offsets.
 
-## Tournament evidence rules
+## Draw, ranking and freshness rules
 
-Join stored history with the supported event's snapshot and current feed using
-exact event names or reviewed aliases. A recorded final result outranks an old
-live/scheduled copy. Same event/day/teams/per-team scores can identify a single
-HLTV/PandaScore duplicate; ambiguous rematches and disagreements are preserved.
+- Resolve event IDs through reviewed aliases. Preserve completed scores and their
+  source rounds as the provider window advances. Retire withdrawn fixtures.
+  Keep ambiguous rematches and conflicting scores available for review.
+- Split numbered Swiss stages by explicit round evidence. Preserve unknown rounds
+  as unknown. Keep upper, lower and placement paths apart. Stable slot IDs survive
+  rescheduling. A corrected score takes precedence over a stale winner.
+- Connect knockout rounds only when the winner is unambiguous. Reconstruct only a
+  complete single-elimination field with one champion, an identified final, one
+  loss per eliminated team and all series accounted for. Label the reconstruction.
+  Publish a format guide with placeholders until a real draw is known.
+- Display the dated official Valve ranking separately from Elo. Ambiguous rosters
+  receive no arbitrary VRS rank. The predicted VRS column stays unavailable until
+  roster and prize inputs support a validated forecast.
+- Distinguish source checks, result dates and profile verification dates.
+  A timestamp-only profile poll does not publish a release. A feed with no players
+  leaves the lineup date intact. An old or failed feed pauses new picks.
 
-Reconstruction requires a complete power-of-two single-elimination field, one
-loss per eliminated team, one champion and an explicitly identified final.
-Each preceding round is proven by the recorded winners and opponents' win counts.
-All matches must be consumed. Dates do not invent progression. Label the output
-“Reconstructed”, not “Published draw”. Mixed/group formats remain published or
-partial, with every unassigned stored result listed. Published knockout rounds
-connect only when the preceding recorded winner uniquely matches the next team.
-Third-place matches do not become an input to the final.
+## Motion and interaction
 
-## Motion contract
+Fine pointers receive restrained hover feedback. Press, arrow, series and tab
+transitions take 150–180ms. The map crop can move for 280ms. Use the shared
+ease-out curve. The previous tab leaves layout immediately. Scores remain still.
+The refresh indicator spins only during requests. Keyboard input suppresses
+decorative movement. Reduced motion retains color feedback and uses instant
+round scrolling. Measure connectors immediately on changes in content and size.
 
-Pointer press: 160ms, scale .97. Row arrow: 180ms, 2px movement on fine hover.
-Series detail and entering tab panel: 180ms, 6px reveal with
-cubic-bezier(.23,1,.32,1). The departing panel leaves layout immediately; two tab
-panels must never stack during animation. Refresh rotation exists only during
-an active request. No ambient animation, animated scores or artificial loading.
-Keyboard navigation suppresses decorative motion. Reduced-motion preference
-suppresses animations and transforms, retaining 150ms color feedback. Resizing
-connectors is immediate. The landing hero uses a one-time 400/500ms entry;
-marketing motion does not apply to repeated data navigation.
+## Review
 
-## Verification and limits
-
-`npm run check`: shared contracts, archive reconstruction/deduplication, data
-state rules, token boundaries, build and reliability checks.
-`npm run test:product`: previous product flows plus the concrete archive/filter/
-retry/long-name/connector regressions, both themes, 320/390/768/1440px, contrast,
-keyboard and reduced motion. External media requests are blocked in automated
-checks; synthetic white/black/broken artwork tests the rendering behavior.
-Screenshots still require visual inspection. These tests cover the listed cases;
-they do not prove that all future data or devices are bug-free.
-
-Legacy tournament simulation/transfer tools and embeds keep their contracts and
-remain under the labelled classic tools link. PandaScore's fixture feed does not
-provide complete current player traits/photos. Stored profile coverage and
-unknown archive rounds remain explicit data limits. No historical collection or
-HLTV access was started for this redesign.
-
-## Rounded-card and landing review — 2 November 2026
-
-Taste direction: one-motif, seed 339719551, retaining the product palette and
-typeface. The probability split is the motif. The dealt folder-stack hero was
-adapted into a real match preview to honor the requested rounded cards.
-Actual match desk, events, players, teams, saved picks and classic tournament
-simulator remain linked.
-
-`node scripts/test-design-regressions.mjs`:
-320/390/768/1440px date glyph containment, equal match/event radius, no page
-overflow, preview/detail navigation, rankings and wide/tall/square logo centering.
-Landing contrast is checked in both themes. Synthetic artwork checks the frame,
-not the optical center of every remote asset. External requests remain blocked.
-Screenshots: outputs/product-readiness/rounded-review.
-
-Emil review: reduced-motion feedback changed from .01ms for all properties to
-color-only 150ms; hover is fine-pointer-only; press and overlay easing share a
-token; keyboard tab panels explicitly test no animation. This retains feedback
-without decorative movement or sticky touch hover. Physical touch testing is open.
-
-Predicted VRS remains unavailable: model Elo ordering is not Valve's next
-ranking. Current inputs lack complete roster/prize history; Valve's public
-example match dataset is from 2023. Latest dated official standings take
-precedence over older model-embedded VRS. Multiple rosters with one organization
-name stay ambiguous. No numerical forecast is fabricated.
-
-Taste static landing lint: 0 failures, 0 warnings. Render inspection found a
-real skip-link specificity/contrast regression; fixed with an explicit anchor
-selector and added focused skip-link axe coverage in both themes. Its remaining
-marketing heuristics are not universal acceptance gates here: rounded outlined
-cards are expressly requested, arrow links are navigation rather than icon
-feature cards, the real interface replaces stock imagery/video, supporting
-12px labels follow the product scale, and restrained motion follows Emil's
-reduced-motion/frequent-interaction guidance. Blocked remote artwork is not
-evidence that its source URL is broken. No complete Taste pass is claimed.
-
-Phone match filters form an explicit 2x2 grid instead of an accidental 3+1 wrap.
-The team directory merges case/spacing variants with the existing team key and
-prefers official display names. Repeated organizations in official roster input
-remain ambiguous for ranking; merging display names must not assign a roster.
-
-## Event tree evidence review — 2 November 2026
-
-Group matchup titles without a round are collected in one column marked
-Round not specified. A matchup title alone does not prove an opening round. Separate upper/lower brackets and placement matches into their
-own lanes. Order named knockout rounds independently of source arrival order.
-Generated format guides use TBD instead of assigning participants by list order.
-Hydration requires round context, preventing a lower-bracket rematch from
-replacing an upper-bracket match. Final score corrections override old winner
-fields. Cancelled/postponed matches retain their state and never advance teams.
-
-Future-state regressions cover unconfirmed draws, new finals, rematches,
-progression after results, corrected winners, stable slots, Swiss, GSL and
-double elimination. `test-all-event-pages.mjs` traverses every visible event in
-Current, Archive and Dates pending at 320/1440px, including all three event tabs.
-External media is blocked. Unknown source rounds remain explicit; a fixture
-feed cannot prove a complete draw or seeding before it is published.
+- `npm run check` validates TypeScript, the production build, data and API contracts,
+  promotion, privacy boundaries, spacing tokens and semantic colors.
+- `npm run test:product` exercises both themes, keyboard and reduced motion, narrow
+  through desktop layouts, the offline retry, deferred comparison, real archive
+  results and the draw controls. It visits all three tabs for every listed event
+  at 320px and 1440px. Additional format tests cover Swiss, GSL, single and double
+  elimination, postponed matches and corrected winners.
+- Inspect the cover at 320, 390, 768, 1024 and 1440px. The compact game label and
+  dense scoreboard are deliberate. The page ends when the next useful action is
+  reachable. External media is blocked during automated review. Synthetic
+  contrasting and failed artwork tests cover fallback geometry. Physical devices
+  and remote portrait availability require separate verification.

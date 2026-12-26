@@ -16,9 +16,11 @@ import { Crest } from "@/components/crest";
 import {
   dateLabel,
   eventPhase,
+  canonicalEventId,
   record,
   mergeMatches,
   teamKey,
+  participantNames,
   eventMatches,
   allMatches,
   matchState,
@@ -28,6 +30,7 @@ import {
 } from "@/lib/data";
 import { Series } from "@/components/series";
 import { State, Team } from "@/components/common";
+import { RoundViewport } from "@/components/round-viewport";
 import { BracketLane } from "@/components/bracket-lane";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Follow } from "@/components/follow";
@@ -111,14 +114,10 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
   }, [event, data, archive]);
   const guide = tree.source === "format";
   const unassigned = tree.unassigned || [];
-  const participants = [
-    ...new Set(
-      [
-        ...(event.participants || []),
-        ...matches.flatMap((m) => [m.team1_name, m.team2_name]),
-      ].filter((name) => name && name !== "TBD"),
-    ),
-  ];
+  const participants = participantNames([
+    ...(event.participants || []),
+    ...matches.flatMap((m) => [m.team1_name, m.team2_name]),
+  ]);
   return (
     <>
       <Link to="/events" className="back-link">
@@ -134,7 +133,12 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
           </p>
           <h1 tabIndex={-1}>{event.name}</h1>
           <p>
-            {dateLabel(event.start_date)}
+            {!event.start_date && eventPhase(event) === "archive"
+              ? "Dates unavailable"
+              : dateLabel(event.start_date)}
+            {event.end_date &&
+              event.end_date !== event.start_date &&
+              event.start_date && <> – {dateLabel(event.end_date)}</>}
             {event.location && <> · {event.location}</>}
           </p>
         </div>
@@ -150,21 +154,9 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
           <span>Known teams</span>
         </div>
         <div>
-          <strong>
-            {tree.source === "reconstructed"
-              ? "Reconstructed"
-              : guide
-                ? "Format only"
-                : unassigned.length
-                  ? "Partial draw"
-                  : tree.source === "schedule"
-                    ? "Schedule only"
-                    : "Published rounds"}
-          </strong>
+          <strong>{tree.lanes.length ? tree.lanes.length : "—"}</strong>
           <span>
-            {tree.source === "reconstructed"
-              ? "From all stored knockout results"
-              : "Source coverage, not a forecast"}
+            {tree.lanes.length === 1 ? "Draw section" : "Draw sections"}
           </span>
         </div>
       </div>
@@ -205,7 +197,11 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
                 ? "Pairings will appear when the draw is confirmed."
                 : tree.source === "reconstructed"
                   ? "Every connection follows a recorded winner. Round positions are reconstructed from the complete knockout results."
-                  : "Only confirmed round assignments appear in the draw. Other stored results are listed below."}
+                  : tree.source === "schedule"
+                    ? "The schedule is available. Round assignments are pending."
+                    : unassigned.length
+                      ? "Series without confirmed rounds are listed below the draw."
+                      : "Rounds and results follow the published draw."}
             </p>
           </div>
           {!tree.lanes.length ? (
@@ -215,15 +211,7 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
             />
           ) : (
             <>
-              <p className="scroll-hint">
-                Scroll across the rounds to follow the tournament →
-              </p>
-              <div
-                className="bracket-viewport"
-                role="region"
-                aria-label="Tournament rounds"
-                tabIndex={0}
-              >
+              <RoundViewport lanes={tree.lanes}>
                 {tree.lanes.map((l) => (
                   <BracketLane
                     key={l.id}
@@ -240,18 +228,14 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
                     )}
                   />
                 ))}
-              </div>
+              </RoundViewport>
             </>
           )}
           {!!unassigned.length && (
             <section className="unassigned-results">
               <div className="section-heading">
                 <h2>{unassigned.length} results without a round assignment</h2>
-                <p>
-                  These matches are saved. The source did not preserve where
-                  they belong in the draw, so they are not assigned to invented
-                  rounds.
-                </p>
+                <p>The source records these results without a round.</p>
               </div>
               <div className="match-grid">
                 {unassigned.slice(0, limit).map((m) => (
@@ -312,14 +296,21 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
 export function EventList({ data }: { data: DeskData }) {
   const { "*": selected } = useParams();
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("current");
+  const [chosenFilter, setFilter] = useState("");
   const events = data.snapshot.coverage.events.filter((e) =>
     eventIsProductEligible(e),
   );
   const unique = events.filter(
     (e, i) => events.findIndex((x) => x.id === e.id) === i,
   );
-  const current = unique.find((e) => e.id === selected);
+  const filter =
+    chosenFilter ||
+    (unique.some((e) => eventPhase(e) === "current")
+      ? "current"
+      : unique.some((e) => eventPhase(e) === "archive")
+        ? "archive"
+        : "unscheduled");
+  const current = unique.find((e) => e.id === canonicalEventId(selected));
   const rows = unique
     .filter(
       (e) =>
@@ -327,6 +318,12 @@ export function EventList({ data }: { data: DeskData }) {
         eventPhase(e) === filter,
     )
     .sort((a, b) => {
+      if (filter === "archive")
+        return (
+          (b.end_date || b.start_date || "").localeCompare(
+            a.end_date || a.start_date || "",
+          ) || a.name.localeCompare(b.name)
+        );
       const today = new Date().toISOString().slice(0, 10);
       const bucket = (e: Event) =>
         e.start_date && e.start_date >= today ? 0 : e.start_date ? 2 : 1;
@@ -355,10 +352,8 @@ export function EventList({ data }: { data: DeskData }) {
     <>
       <header className="page-heading">
         <div>
-          <h1 tabIndex={-1}>The circuit</h1>
-          <p>
-            Tier 1 and selected Tier 2 main events. Every series in context.
-          </p>
+          <h1 tabIndex={-1}>Events</h1>
+          <p>Follow the draw from opening matches to the grand final.</p>
         </div>
         <span className="count">{rows.length} events</span>
       </header>
@@ -382,14 +377,14 @@ export function EventList({ data }: { data: DeskData }) {
               id="event-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search the circuit"
+              placeholder="Find a tournament"
             />
           </div>
         </Field>
       </div>
       <div className="event-list">
         {rows.map((e) => {
-          const field = e.participants || [];
+          const field = participantNames(e.participants || []);
           const past = eventPhase(e) === "archive";
           return (
             <Link
@@ -400,20 +395,28 @@ export function EventList({ data }: { data: DeskData }) {
               <div className="event-date">
                 <strong>
                   {e.start_date
-                    ? new Date(e.start_date).toLocaleDateString("en-GB", {
-                        month: "short",
-                      })
+                    ? dateLabel(e.start_date).replace(/ \d{4}$/, "")
                     : past
-                      ? "Past"
+                      ? "—"
                       : "TBA"}
                 </strong>
                 <span>
-                  {e.start_date ? dateLabel(e.start_date) : "Dates pending"}
+                  {e.start_date
+                    ? e.start_date.slice(0, 4)
+                    : past
+                      ? "No date recorded"
+                      : "Dates pending"}
                 </span>
               </div>
               <div className="event-identity">
                 <h2>{e.name}</h2>
-                <p>{e.format?.label || "Format to be confirmed"}</p>
+                <p>
+                  {e.product_tier === "tier_2" ? "Tier 2" : "Tier 1"}
+                  {e.format?.label &&
+                  !/event schedule|pending/i.test(e.format.label)
+                    ? " · " + e.format.label
+                    : ""}
+                </p>
                 <div className="field-preview">
                   {field.slice(0, 4).map((n) => (
                     <Crest
@@ -444,22 +447,33 @@ export function EventList({ data }: { data: DeskData }) {
           );
         })}
       </div>
-      {!rows.length && (
-        <>
-          <State
-            title="No events match these filters"
-            description="Try another tournament name or return to the full calendar."
-          />
-          <Button
-            variant="outline"
-            onClick={() => {
-              setQuery("");
-              setFilter("current");
-            }}
-          >
-            Reset filters
+      {!rows.length && !query && filter === "current" ? (
+        <State
+          title="No current or upcoming events"
+          description="Tournament dates will appear here when confirmed."
+        >
+          <Button variant="outline" onClick={() => setFilter("archive")}>
+            Explore the archive
           </Button>
-        </>
+        </State>
+      ) : (
+        !rows.length && (
+          <>
+            <State
+              title="No events match these filters"
+              description="Try another tournament name or return to the full calendar."
+            />
+            <Button
+              variant="outline"
+              onClick={() => {
+                setQuery("");
+                setFilter("");
+              }}
+            >
+              Reset filters
+            </Button>
+          </>
+        )
       )}
     </>
   );

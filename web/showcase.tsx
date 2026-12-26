@@ -46,6 +46,7 @@ import { Separator } from "@/components/ui/separator";
 import { Label } from "@/components/ui/label";
 
 import { Series } from "@/components/series";
+import { RoundViewport } from "@/components/round-viewport";
 import { BracketLane } from "@/components/bracket-lane";
 import { type Match, type DeskData } from "@/lib/data";
 const specimenData: DeskData = {
@@ -66,6 +67,53 @@ const specimen: Match = {
   match_date: "2026-11-01",
 };
 
+const sampleLanes = [
+  {
+    id: "specimen",
+    label: "Connected path · fictional results",
+    rounds: [
+      {
+        id: "sf",
+        label: "Semifinals",
+        matches: [
+          { ...specimen, match_id: "specimen:a" },
+          {
+            ...specimen,
+            match_id: "specimen:b",
+            team1_name: "Third team",
+            team2_name: "Fourth team",
+          },
+        ],
+      },
+      {
+        id: "gf",
+        label: "Grand final",
+        matches: [
+          {
+            ...specimen,
+            match_id: "specimen:c",
+            team1_name: "Second team",
+            team2_name: "Fourth team",
+            feeds_from: ["specimen:a", "specimen:b"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "placement",
+    label: "Placement",
+    rounds: [
+      {
+        id: "third",
+        label: "Third place",
+        matches: [
+          { ...specimen, match_id: "specimen:third", team2_name: "Third team" },
+        ],
+      },
+    ],
+  },
+];
 export function Showcase() {
   const [busy, setBusy] = useState(false);
   return (
@@ -73,7 +121,9 @@ export function Showcase() {
       <header className="page-heading">
         <div>
           <h1 tabIndex={-1}>StrikeSignal interface system</h1>
-          <p>Circuit: shared components, spacing and tested product states.</p>
+          <p>
+            Matchday combines live scores, dated rankings and tournament draws.
+          </p>
         </div>
         <Badge variant="secondary">React · TypeScript · shadcn</Badge>
       </header>
@@ -104,8 +154,9 @@ export function Showcase() {
       <section>
         <h2>Foundations</h2>
         <p>
-          Blue-slate surfaces, local Sora and an orange signal for forecasts and
-          winners.
+          Warm paper and graphite surfaces use Instrument Sans for match data.
+          Anton sets the headlines and orange highlights actions and winning
+          scores.
         </p>
         <div className="swatches">
           {[
@@ -150,9 +201,9 @@ export function Showcase() {
         <h2>Geometry and motion</h2>
         <div className="sample-grid">
           {[
-            [4, "Chips"],
-            [6, "Controls"],
-            [8, "Panels"],
+            [6, "Crests"],
+            [10, "Controls"],
+            [14, "Panels"],
           ].map(([radius, label]) => (
             <div
               key={label}
@@ -164,11 +215,11 @@ export function Showcase() {
           ))}
         </div>
         <p>
-          Spacing: 4px base · 16px between related controls · 32px between
-          sections. Flat canvas, neutral rules, floating overlays.
+          Spacing starts at 4px. Related groups use 16px and sections use
+          32–48px.
         </p>
         <p>
-          Pointer feedback: 150ms ease-out. Keyboard actions respond
+          Pointer feedback lasts 150–180ms. Keyboard actions respond
           immediately. Reduced motion removes positional transitions.
         </p>
         <div className="component-row">
@@ -456,48 +507,15 @@ export function Showcase() {
             formatGuide
           />
         </div>
-        <div
-          className="bracket-viewport"
-          role="region"
-          aria-label="Bracket layout specimen"
-          tabIndex={0}
-        >
-          <BracketLane
-            lane={{
-              id: "specimen",
-              label: "Connected path · fictional results",
-              rounds: [
-                {
-                  id: "sf",
-                  label: "Semifinals",
-                  matches: [
-                    { ...specimen, match_id: "specimen:a" },
-                    {
-                      ...specimen,
-                      match_id: "specimen:b",
-                      team1_name: "Third team",
-                      team2_name: "Fourth team",
-                    },
-                  ],
-                },
-                {
-                  id: "gf",
-                  label: "Grand final",
-                  matches: [
-                    {
-                      ...specimen,
-                      match_id: "specimen:c",
-                      team1_name: "Second team",
-                      team2_name: "Fourth team",
-                      feeds_from: ["specimen:a", "specimen:b"],
-                    },
-                  ],
-                },
-              ],
-            }}
-            renderSeries={(m) => <Series match={m} data={specimenData} />}
-          />
-        </div>
+        <RoundViewport lanes={sampleLanes}>
+          {sampleLanes.map((lane) => (
+            <BracketLane
+              key={lane.id}
+              lane={lane}
+              renderSeries={(m) => <Series match={m} data={specimenData} />}
+            />
+          ))}
+        </RoundViewport>
       </section>
       <section>
         <h2>Long names and missing media</h2>

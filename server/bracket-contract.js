@@ -65,6 +65,7 @@ function normalizeMatch(match, roundLabel, groupLabel = "") {
   return {
     match_id: matchId(match),
     event_name: clean(match.event_name),
+    stage_name: clean(match.stage_name),
     alternate_match_ids: match.alternate_match_ids || [],
     team1_name: clean(match.team1_name) || "TBD",
     team2_name: clean(match.team2_name) || "TBD",
@@ -200,13 +201,65 @@ function roundOrder(round) {
   if (numbered) return Number(numbered[1]);
   return Number(round.order) || 0;
 }
-function publishedLanes(event) {
+// The rolling provider groups all Swiss rounds under one label. Split only
+// numbered stages with explicit round evidence. Never infer a draw from dates.
+function stageRounds(rounds, matches) {
+  const result = [],
+    seen = new Set(),
+    stages = new Map();
+  function add(stage, match, fallback) {
+    const round = clean(match.round_name).match(/^round\s+(\d+)$/i);
+    const label = round ? "Round " + Number(round[1]) : fallback;
+    const id = normalize(stage + " " + label).replaceAll(" ", "-");
+    if (!stages.has(id))
+      stages.set(id, { id, name: stage + " · " + label, matches: [] });
+    stages.get(id).matches.push(match);
+  }
+  for (const round of rounds) {
+    const stage = clean(round.name || round.label).match(
+      /^(Stage \d+)\s*·\s*(Round(?: \d+)?)$/i,
+    );
+    const rows = [];
+    for (const match of round.matches || []) {
+      if (match.match_id && seen.has(match.match_id)) continue;
+      if (match.match_id) seen.add(match.match_id);
+      if (stage)
+        add(
+          stage[1],
+          match,
+          stage[2] === "Round" ? "Round not specified" : stage[2],
+        );
+      else rows.push(match);
+    }
+    if (!stage && (rows.length || !round.matches?.length))
+      result.push({ ...round, matches: rows });
+  }
+  for (const match of matches) {
+    if (
+      !match.match_id ||
+      seen.has(match.match_id) ||
+      matchStatus(match) !== "finished"
+    )
+      continue;
+    if (
+      /^Stage \d+$/i.test(clean(match.stage_name)) &&
+      /^Round \d+$/i.test(clean(match.round_name))
+    ) {
+      add(clean(match.stage_name), match, "Round not specified");
+      seen.add(match.match_id);
+    }
+  }
+  return [...result, ...stages.values()];
+}
+function publishedLanes(event, matches) {
   const rounds = event?.bracket?.rounds;
   if (!Array.isArray(rounds) || !rounds.length) return [];
   const buckets = new Map();
-  for (const round of rounds) {
+  for (const round of stageRounds(rounds, matches)) {
     const label = clean(round.name || round.label);
-    const group = label.match(/^(Group [A-Z]|Group Stage|Playoffs)\s*·/i);
+    const group = label.match(
+      /^(Group [A-Z]|Group Stage|Stage \d+|Playoffs)\s*·/i,
+    );
     const branch = label
       .match(/\b(upper|lower) bracket\b/i)?.[1]
       ?.toLowerCase();
@@ -379,7 +432,7 @@ export function compileBracketContract(event, matches = [], projection = null) {
     source = "reconstructed";
   }
   if (!lanes.length) {
-    lanes = publishedLanes(event);
+    lanes = publishedLanes(event, matches);
     if (lanes.length) source = "published";
   }
   if (!lanes.length) {

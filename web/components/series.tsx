@@ -7,6 +7,7 @@ import {
   dateLabel,
   matchState,
   isFinal,
+  allMatches,
   type Match,
   type DeskData,
 } from "@/lib/data";
@@ -30,6 +31,10 @@ export function Series({
         ? "TBD"
         : match.team2_name;
   const done = !formatGuide && isFinal(match);
+  const stored =
+    open &&
+    done &&
+    !allMatches(data).some((m) => m.match_id === match.match_id);
   const winner =
     done && match.score1 != null && match.score2 != null
       ? match.score1 > match.score2
@@ -47,7 +52,7 @@ export function Series({
       <div className="series-meta">
         <span>
           {done
-            ? "Final"
+            ? "Finished"
             : formatGuide
               ? "Draw not confirmed"
               : matchState(match)}
@@ -91,11 +96,15 @@ export function Series({
           </p>
           <Link
             to={
-              (done ? "/history/" : "/matches/") +
+              (stored ? "/history/" : "/matches/") +
               encodeURIComponent(match.match_id)
             }
           >
-            {done ? "Open stored result" : "Open match analysis"}{" "}
+            {stored
+              ? "Open stored result"
+              : done
+                ? "Open result"
+                : "Open match analysis"}{" "}
             <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
