@@ -39,6 +39,18 @@ const data = {
 for (const value of [undefined, null, "", false, true, "bad"])
   assert.equal(desk.number(value), null);
 assert.equal(desk.number(0), 0);
+assert.deepEqual(
+  desk.participantNames([
+    "Natus Vincere",
+    "FUT",
+    "NAVI",
+    "FUT Esports",
+    "NAVI Junior",
+    "TBD",
+  ]),
+  ["NAVI", "FUT Esports", "NAVI Junior"],
+);
+assert.equal(desk.clubKey("NIP"), desk.clubKey("Ninjas in Pyjamas"));
 assert.equal(desk.probability({ ...match, status: "cancelled" }), null);
 assert.equal(desk.probability({ ...match, model_coverage: "limited" }), null);
 assert.ok(
@@ -298,3 +310,39 @@ ranked.snapshot.coverage.vrs.teams.push({
   points: 900,
 });
 assert.equal(desk.teamRating(ranked, "Team Alpha").vrs_rank, undefined);
+
+const archived = { ...final, match_id: "old-fin", score1: 2, score2: 0 };
+const retracted = { ...match, match_id: "old-start" };
+const [retained] = desk.canonicalEvents(
+  [
+    {
+      id: "pgl-singapore-major-2026",
+      name: "PGL Singapore Major 2026",
+      matches: [archived, retracted],
+      bracket: {
+        rounds: [{ name: "Stage 1 · Round", matches: [archived, retracted] }],
+      },
+    },
+    {
+      id: "pandascore:series:11176",
+      name: "PGL Major Singapore 2026",
+      matches: [],
+      status: "finished",
+    },
+  ],
+  true,
+);
+assert.equal(retained.id, desk.canonicalEventId("pandascore:series:11176"));
+assert.deepEqual(retained.matches, [archived]);
+assert.deepEqual(
+  retained.bracket.rounds.flatMap((r) => r.matches),
+  [archived],
+);
+assert.equal(desk.winner({ ...archived, winner_name: "B" }), "A");
+assert.equal(
+  desk.matchState({ ...match, starts_at: "2020-01-01", status: "live" }),
+  "Awaiting result",
+);
+assert.ok(
+  desk.matchPriority({ ...match, starts_at: "2020-01-01", status: "live" }) > 3,
+);

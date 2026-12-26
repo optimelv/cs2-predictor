@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Team } from "./common";
 import {
-  dateLabel,
+  winner,
   timeLabel,
   matchState,
   isFinal,
@@ -30,13 +30,12 @@ export function MatchRow({
       to={"/matches/" + encodeURIComponent(m.match_id)}
     >
       <div className="match-time">
-        <span>{dateLabel(m.starts_at)}</span>
         <strong>{timeLabel(m.starts_at)}</strong>
         <span>{matchState(m)}</span>
       </div>
       <div className="match-pair">
         {[m.team1_name, m.team2_name].map((name, i) => (
-          <div key={name}>
+          <div key={i} data-won={winner(m) === name}>
             <Team name={name} data={data} />
             <strong>
               {done
@@ -58,7 +57,7 @@ export function MatchRow({
         <span>
           {m.series_format?.toUpperCase() || "Format pending"} ·{" "}
           {done
-            ? "Published result"
+            ? m.round_name || m.stage_name || "Final"
             : p === null
               ? "Forecast unavailable"
               : "Model estimate"}

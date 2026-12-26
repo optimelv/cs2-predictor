@@ -27,7 +27,9 @@ export function BracketLane({
       const next: string[] = [];
       for (const round of lane.rounds)
         for (const match of round.matches) {
-          const target = cards.get(match.slot_id || match.match_id)?.getBoundingClientRect();
+          const target = cards
+            .get(match.slot_id || match.match_id)
+            ?.getBoundingClientRect();
           if (!target) continue;
           for (const id of match.feeds_from || []) {
             const source = cards.get(id)?.getBoundingClientRect();
@@ -50,7 +52,7 @@ export function BracketLane({
   }, [lane]);
   return (
     <section className="bracket-lane">
-      <h3>{lane.label}</h3>
+      <h3 tabIndex={-1}>{lane.label}</h3>
       <div className="bracket-rounds" ref={root}>
         <svg className="bracket-connectors" aria-hidden="true">
           {paths.map((d, i) => (

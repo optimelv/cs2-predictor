@@ -31,6 +31,7 @@ import {
   isFinal,
   matchState,
   matchPriority,
+  canonicalEventId,
   winner,
   number,
   teamKey,
@@ -53,7 +54,9 @@ import {
 
 function Veto({ match, data }: { match: Match; data: DeskData }) {
   const event = data.snapshot.coverage.events.find(
-      (e) => e.id === match.event_id || e.name === match.event_name,
+      (e) =>
+        e.id === canonicalEventId(match.event_id) ||
+        e.name === match.event_name,
     ),
     pool = resolveMapPool(event?.map_pool, data.snapshot.model_state?.map_pool),
     bestOf = Number(match.series_format?.match(/^bo([135])$/i)?.[1]);
@@ -195,7 +198,8 @@ function MatchDetail({
   });
   const event = data.snapshot.coverage.events.find(
     (e) =>
-      e.id === match.event_id || teamKey(e.name) === teamKey(match.event_name),
+      e.id === canonicalEventId(match.event_id) ||
+      teamKey(e.name) === teamKey(match.event_name),
   );
   function savePick() {
     if (!eligibility.allowed || !draft || p === null) return;
@@ -431,7 +435,7 @@ export function Matches({
 }) {
   const { "*": selected } = useParams();
   const [query, setQuery] = useState(""),
-    [filter, setFilter] = useState(picksOnly ? "following" : "upcoming"),
+    [chosenFilter, setFilter] = useState(""),
     [limit, setLimit] = useState(40);
   const [raw, save, storageError] = useStored<Record<string, Pick>>(
       PICKS_KEY,
@@ -451,6 +455,15 @@ export function Matches({
       : {};
   const { value: following } = useFollowing();
   const matches = allMatches(data);
+  const scheduled = (m: Match) =>
+    matchPriority(m) < 3 ||
+    (!m.starts_at && !isFinal(m) && matchPriority(m) === 5);
+  const filter = picksOnly
+    ? "following"
+    : chosenFilter ||
+      (matches.some(scheduled) || !matches.some(isFinal)
+        ? "upcoming"
+        : "results");
   const current = matches.find((m) => m.match_id === selected);
   const rows = matches
     .filter(
@@ -463,16 +476,16 @@ export function Matches({
           (filter === "results" && isFinal(m)) ||
           (filter === "cancelled" &&
             /cancelled|canceled|postponed/i.test(m.status || "")) ||
-          (filter === "upcoming" &&
-            !isFinal(m) &&
-            !/cancelled|canceled|postponed/i.test(m.status || "")) ||
+          (filter === "upcoming" && scheduled(m)) ||
           (filter === "following" &&
             (following.teams.some(
               (t) =>
                 teamKey(t.name) === teamKey(m.team1_name) ||
                 teamKey(t.name) === teamKey(m.team2_name),
             ) ||
-              following.events.some((e) => e.id === m.event_id)))),
+              following.events.some(
+                (e) => e.id === canonicalEventId(m.event_id),
+              )))),
     )
     .sort(
       (a, b) =>
@@ -598,25 +611,36 @@ export function Matches({
           );
         })}
       </div>
-      {!rows.length && (
+      {!rows.length && !picksOnly && !query && filter === "upcoming" ? (
         <State
-          title={
-            picksOnly
-              ? "No saved matches match these filters"
-              : "No matches match these filters"
-          }
-          description="Clear the filters or search for another team."
+          title="No upcoming matches"
+          description="New series appear here when the tournament schedule is published."
         >
-          <Button
-            variant="outline"
-            onClick={() => {
-              setQuery("");
-              setFilter("upcoming");
-            }}
-          >
-            Clear filters
+          <Button variant="outline" onClick={() => setFilter("results")}>
+            See latest results
           </Button>
         </State>
+      ) : (
+        !rows.length && (
+          <State
+            title={
+              picksOnly
+                ? "No saved matches match these filters"
+                : "No matches match these filters"
+            }
+            description="Clear the filters or search for another team."
+          >
+            <Button
+              variant="outline"
+              onClick={() => {
+                setQuery("");
+                setFilter("");
+              }}
+            >
+              Clear filters
+            </Button>
+          </State>
+        )
       )}
       {rows.length > limit && (
         <Button

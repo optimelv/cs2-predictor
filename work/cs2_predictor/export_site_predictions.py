@@ -1742,6 +1742,35 @@ def merge_event_snapshot(existing: dict[str, Any], incoming: dict[str, Any]) -> 
     return merged
 
 
+def retained_event_result(row: dict[str, Any]) -> bool:
+    """Only keep identified results with an explicit finish and a recorded score."""
+    scores = (row.get("score1"), row.get("score2"))
+    return (bool(row.get("match_id")) and str(row.get("status", "")).casefold() in
+            {"finished", "completed", "ended", "final", "locked"} and
+            all(not isinstance(score, bool) and str(score).isdigit() for score in scores))
+
+
+def provider_event_window(previous: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+    # The supplier returns a rolling window. Past finals can fall off its end.
+    # Never carry forward withdrawn fixtures or place a changed match twice.
+    current = incoming.get("matches") or []
+    bracket = incoming.get("bracket") or {}
+    seen = {row.get("match_id") for row in current}
+    seen.update(row.get("match_id") for rnd in bracket.get("rounds") or [] for row in rnd.get("matches") or [])
+    archived = [row for row in previous.get("matches") or []
+                if retained_event_result(row) and row["match_id"] not in seen]
+    previous_rounds = []
+    for rnd in (previous.get("bracket") or {}).get("rounds") or []:
+        rows = [row for row in rnd.get("matches") or []
+                if retained_event_result(row) and row["match_id"] not in seen]
+        if rows:
+            previous_rounds.append({**rnd, "matches": rows})
+    if previous_rounds:
+        bracket = merge_event_bracket(bracket, {"rounds": previous_rounds})
+    return {"matches": [*current, *archived], "bracket": bracket,
+            "fixture_provider": "pandascore", "status": incoming.get("status") or "unknown"}
+
+
 def merge_live_snapshot_coverage(payload: dict[str, Any], feed_path: Path, items: list[dict[str, Any]]) -> None:
     raw = read_json(feed_path)
     coverage = payload.setdefault("coverage", coverage_snapshot())
@@ -1751,7 +1780,7 @@ def merge_live_snapshot_coverage(payload: dict[str, Any], feed_path: Path, items
     for event in coverage.get("events") or []:
         name_key = normalize_team_name(str(event.get("name") or ""))
         key = event_aliases.get(str(event.get("id"))) or event_key_by_name.get(name_key) or str(event.get("id") or name_key)
-        existing_events[key] = merge_event_snapshot(existing_events.get(key, {}), event)
+        existing_events[key] = merge_event_snapshot(existing_events.get(key, {}), {**event, "id": key})
         if name_key:
             event_key_by_name[name_key] = key
     for event in raw.get("events") or []:
@@ -1760,9 +1789,10 @@ def merge_live_snapshot_coverage(payload: dict[str, Any], feed_path: Path, items
         name_key = normalize_team_name(str(event.get("name") or ""))
         key = event_aliases.get(str(event.get("id"))) or event_key_by_name.get(name_key) or str(event.get("id") or name_key)
         incoming = {**event, "id": key, "product_tier": product_tier_from_feed(event)}
-        existing_events[key] = merge_event_snapshot(existing_events.get(key, {}), incoming)
+        previous = existing_events.get(key, {})
+        existing_events[key] = merge_event_snapshot(previous, incoming)
         if raw.get("source") == "pandascore":
-            existing_events[key].update(matches=incoming.get("matches") or [], bracket=incoming.get("bracket") or {}, fixture_provider="pandascore", status=incoming.get("status") or "unknown")
+            existing_events[key].update(provider_event_window(previous, incoming))
         if name_key:
             event_key_by_name[name_key] = key
     coverage["events"] = [event for event in existing_events.values() if product_tier_from_feed(event) in {"tier_1", "tier_2"}]
@@ -1778,6 +1808,9 @@ def merge_live_snapshot_coverage(payload: dict[str, Any], feed_path: Path, items
         # The active provider owns the current board; the separate history stays intact.
         existing_matches = {str(item.get("match_id") or result_identity(item)): item for item in items if product_tier_from_feed(item) in {"tier_1", "tier_2"}}
         coverage["fixture_provider"] = "pandascore"
+        # This provider replaces the board. An all-final or cancelled board
+        # must retire predictions for fixtures that have left the schedule.
+        payload["upcoming_predictions"] = []
     coverage["daily_matches"] = sorted(existing_matches.values(), key=lambda item: timestamp_from_api_item(item) or 0)[-180:]
     coverage["last_verified_utc"] = raw.get("fetched_at_utc") or utc_now()
 

@@ -144,6 +144,18 @@ cp "$PROFILE_FIXTURE" "$output"
   await writeFile(join(fixtureDir, "docs/data/live-snapshot.json"), staleMatches);
   execFileSync(process.execPath, ["scripts/build-player-snapshot.mjs", profileFixture], { cwd: fixtureDir, stdio: "pipe" });
   const merged = JSON.parse(await readFile(join(fixtureDir, "docs/data/players.json"), "utf8"));
+  const saved = await readFile(join(fixtureDir, "docs/data/players.json"), "utf8");
+  const poll = JSON.parse(await readFile(profileFixture, "utf8"));
+  poll.checked_at_utc = new Date(Date.parse(poll.checked_at_utc)+60_000).toISOString();
+  const nextPath = join(fixtureDir,"next-profile-poll.json");
+  await writeFile(nextPath,JSON.stringify(poll));
+  const refresh = () => execFileSync(process.execPath, ["scripts/build-player-snapshot.mjs", nextPath], { cwd: fixtureDir, stdio: "pipe" });
+  refresh();
+  assert.equal(await readFile(join(fixtureDir,"docs/data/players.json"),"utf8"),saved,"An identical profile poll must not create another deployment");
+  poll.coverage = {...poll.coverage, failed:42};
+  await writeFile(nextPath,JSON.stringify(poll));
+  refresh();
+  assert.equal(JSON.parse(await readFile(join(fixtureDir,"docs/data/players.json"),"utf8")).profile_refresh.failed,42,"Coverage changes must still publish");
   assert.equal(merged.players[0].portrait_url, "https://img-cdn.hltv.org/playerbodyshot/fixture.png");
   assert.equal(await readFile(join(fixtureDir, "docs/data/live-snapshot.json"), "utf8"), staleMatches, "Publishing profiles must preserve the original stale match timestamp");
 

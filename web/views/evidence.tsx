@@ -19,7 +19,7 @@ export function Evidence({ data }: { data: DeskData }) {
     <>
       <header className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Data, with its limits</h1>
+          <h1 tabIndex={-1}>Data &amp; model</h1>
           <p>
             What this release contains, when it was checked and what remains
             unverified.
@@ -30,7 +30,7 @@ export function Evidence({ data }: { data: DeskData }) {
         <h2>Match coverage</h2>
         <p>
           {data.snapshot.coverage.fixture_provider === "pandascore"
-            ? "PandaScore Fixtures supplies the current schedule, match status and series results. The Oracle cache checks the provider every five minutes; published model forecasts update separately."
+            ? "PandaScore Fixtures supplies the current schedule, match status and series results. The Oracle cache checks the provider every five minutes. Published model forecasts update separately."
             : "This view retains the previously published source snapshot."}
         </p>
         <p>

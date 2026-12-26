@@ -175,14 +175,20 @@ function eventMatches(datasets, event) {
 function bracketState(datasets, eventQuery) {
   const needle = normalize(eventAliases[eventQuery] || eventQuery);
   const projection = datasets.predictions?.major_projection;
-  let event = [
+  const candidates = [
     ...datasets.live.events,
     ...(datasets.predictions?.coverage?.events || []),
-  ].find((row) => {
+  ].filter((row) => {
     const id = normalize(eventAliases[row.id] || row.id);
     const name = normalize(row.name);
     return id === needle || name === needle;
   });
+  // A finished series can still be listed after every fixture has left the provider window.
+  const current = candidates[0];
+  const archived = candidates.find(row => row.bracket?.rounds?.length);
+  let event = current?.status === "finished" && !current.matches?.length && !current.bracket?.rounds?.length && archived
+    ? { ...current, bracket: archived.bracket, format: archived.format, participants: archived.participants }
+    : current;
   if (
     !event &&
     projection &&

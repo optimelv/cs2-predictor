@@ -52,7 +52,12 @@ async function noOverflow(p) {
 async function audit(p) {
   // Measure the settled state, not a random frame of the entering tab panel.
   await p.evaluate(async () => {
-    await Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {})));
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => {})),
+    );
   });
   const v = (
     await new AxeBuilder({ page: p })
@@ -196,41 +201,6 @@ try {
       await ctx.close();
     },
   );
-  await check(
-    "Veto requires select then confirm, undo/reset and Escape restores focus",
-    async () => {
-      const ctx = await context({ reducedMotion: "reduce" });
-      const id = base.upcoming_predictions.find(
-        (m) => m.series_format === "bo3",
-      ).match_id;
-      const p = await open(ctx, "matches/" + encodeURIComponent(id));
-      const trigger = p.getByRole("button", { name: "Simulate map veto" });
-      await trigger.click();
-      const d = p.getByRole("dialog");
-      await d.waitFor();
-      await d.getByRole("button", { name: "Ancient", exact: true }).click();
-      assert.equal(await d.locator(".veto-log li").count(), 0);
-      await d.getByRole("button", { name: "Confirm ban", exact: true }).click();
-      assert.equal(await d.locator(".veto-log li").count(), 1);
-      await d.getByRole("button", { name: "Undo", exact: true }).click();
-      assert.equal(await d.locator(".veto-log li").count(), 0);
-      for (let i = 0; i < 6; i++) {
-        await d.locator(".map-options button:not(:disabled)").first().click();
-        await d.getByRole("button", { name: /^Confirm / }).click();
-      }
-      assert.equal(await d.locator(".veto-log li").count(), 7);
-      await d.getByRole("button", { name: "Reset veto" }).click();
-      assert.equal(await d.locator(".veto-log li").count(), 0);
-      await audit(p);
-      await p.keyboard.press("Escape");
-      await d.waitFor({ state: "hidden" });
-      assert.equal(
-        await trigger.evaluate((e) => e === document.activeElement),
-        true,
-      );
-      await ctx.close();
-    },
-  );
   const now = new Date().toISOString(),
     future = new Date(Date.now() + 3_600_000).toISOString(),
     old = new Date(Date.now() - 24 * 3_600_000).toISOString();
@@ -305,6 +275,40 @@ try {
       feed = value;
     };
   }
+  await check(
+    "Veto requires select then confirm, undo/reset and Escape restores focus",
+    async () => {
+      const ctx = await context({ reducedMotion: "reduce" });
+      await fixture(ctx);
+      const id = match.match_id;
+      const p = await open(ctx, "matches/" + encodeURIComponent(id));
+      const trigger = p.getByRole("button", { name: "Simulate map veto" });
+      await trigger.click();
+      const d = p.getByRole("dialog");
+      await d.waitFor();
+      await d.getByRole("button", { name: "Ancient", exact: true }).click();
+      assert.equal(await d.locator(".veto-log li").count(), 0);
+      await d.getByRole("button", { name: "Confirm ban", exact: true }).click();
+      assert.equal(await d.locator(".veto-log li").count(), 1);
+      await d.getByRole("button", { name: "Undo", exact: true }).click();
+      assert.equal(await d.locator(".veto-log li").count(), 0);
+      for (let i = 0; i < 6; i++) {
+        await d.locator(".map-options button:not(:disabled)").first().click();
+        await d.getByRole("button", { name: /^Confirm / }).click();
+      }
+      assert.equal(await d.locator(".veto-log li").count(), 7);
+      await d.getByRole("button", { name: "Reset veto" }).click();
+      assert.equal(await d.locator(".veto-log li").count(), 0);
+      await audit(p);
+      await p.keyboard.press("Escape");
+      await d.waitFor({ state: "hidden" });
+      assert.equal(
+        await trigger.evaluate((e) => e === document.activeElement),
+        true,
+      );
+      await ctx.close();
+    },
+  );
   await check(
     "Fresh pick saves only after selection, survives reload and follows persist",
     async () => {
@@ -552,9 +556,7 @@ try {
         .getByRole("heading", { level: 1, name: "SunPayus", exact: true })
         .waitFor();
       await p.goto(origin + "/#/picks");
-      await p
-        .getByRole("heading", { level: 1, name: "Your picks" })
-        .waitFor();
+      await p.getByRole("heading", { level: 1, name: "Your picks" }).waitFor();
       await ctx.close();
     },
   );

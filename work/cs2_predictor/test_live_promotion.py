@@ -21,15 +21,39 @@ class LivePromotionTests(unittest.TestCase):
     def test_new_provider_replaces_current_board_and_published_rounds(self):
         old = {"match_id": "old", "event_name": "IEM Test", "product_tier": "tier_1", "team1_name": "A", "team2_name": "B", "starts_at": "2026-11-02T10:00:00Z"}
         new = {**old, "match_id": "new", "slot_id": "new-slot"}
-        payload = {"coverage": {"events": [{"id": "old-event", "name": "IEM Test", "matches": [old], "bracket": {"rounds": [{"id": "old-round", "matches": [old]}]}}], "daily_matches": [old]}}
+        payload = {"upcoming_predictions": [old], "coverage": {"events": [{"id": "old-event", "name": "IEM Test", "matches": [old], "bracket": {"rounds": [{"id": "old-round", "matches": [old]}]}}], "daily_matches": [old]}}
         feed = {"source": "pandascore", "fetched_at_utc": "2026-11-02T01:00:00Z", "events": [{"id": "new-event", "name": "IEM Test", "product_tier": "tier_1", "status": "upcoming", "matches": [new], "bracket": {"rounds": [{"id": "new-round", "matches": [new]}]}}]}
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "feed.json"
             path.write_text(json.dumps(feed))
             merge_live_snapshot_coverage(payload, path, [new])
+        self.assertEqual(payload["upcoming_predictions"], [])
         self.assertEqual([row["match_id"] for row in payload["coverage"]["daily_matches"]], ["new"])
         self.assertEqual([row["id"] for row in payload["coverage"]["events"][0]["bracket"]["rounds"]], ["new-round"])
         self.assertEqual(payload["coverage"]["events"][0]["id"], "old-event")
+
+    def test_finished_stage_survives_rolling_window_without_replaying_fixtures(self):
+        old = {"match_id": "pandascore:1", "team1_name": "A", "team2_name": "B",
+               "status": "finished", "score1": 2, "score2": 0}
+        scheduled = {**old, "match_id": "pandascore:2", "status": "upcoming"}
+        moved = {**old, "match_id": "pandascore:3"}
+        rows = [old, scheduled, moved, {**old, "match_id": "invalid", "score2": None}]
+        event = {"name": "PGL Singapore Major 2026", "id": "pgl-singapore-major-2026", "product_tier": "tier_1",
+                 "matches": rows, "bracket": {"rounds": [{"id": "original", "matches": rows}]}}
+        incoming = {**event, "id": "pandascore:series:11176", "name": "PGL Major Singapore 2026", "matches": [moved],
+                    "bracket": {"rounds": [{"id": "new", "matches": [moved]}]}}
+        payload = {"coverage": {"events": [event], "daily_matches": rows}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "feed.json"
+            for replacement in [incoming, {**incoming, "matches": [], "bracket": {}}]:
+                path.write_text(json.dumps({"source": "pandascore", "events": [replacement]}))
+                merge_live_snapshot_coverage(payload, path, [])
+                self.assertEqual(payload["coverage"]["daily_matches"], [])
+                self.assertEqual(len(payload["coverage"]["events"]), 1)
+                result = payload["coverage"]["events"][0]
+                self.assertEqual(result["id"], event["id"])
+                self.assertEqual(result["matches"], [moved, old])
+                self.assertEqual([r["matches"] for r in result["bracket"]["rounds"]], [[moved], [old]])
 
     def test_provider_activation_excludes_older_results_from_online_model(self):
         from .export_site_predictions import refresh_model_state_from_feed

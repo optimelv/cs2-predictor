@@ -134,12 +134,36 @@ assert.equal(
   "Conflicting results must not be silently collapsed",
 );
 
-const latestFinal = queryCatalog("brackets", datasets, {
-  id: "pgl-masters-bucharest-2026",
-}).data[0].matches.find(
-  (m) => m.status === "finished" && m.match_id.startsWith("pandascore:"),
-);
-const detail = queryCatalog("matches", datasets, {
+// A rolling feed can drop any specific tournament. Keep archive lag reproducible.
+const fixtureFinal = {
+  ...m("pandascore:fixture", "Alpha", "Bravo"),
+  event_id: "fixture",
+  event_name: "IEM QA fixture",
+  product_tier: "tier_1",
+  round_name: "Grand Final",
+  starts_at: "2026-01-01T10:00:00Z",
+};
+const fixtureData = {
+  ...datasets,
+  history: { matches: [] },
+  live: {
+    ...datasets.live,
+    matches: [],
+    events: [
+      {
+        id: "fixture",
+        name: fixtureFinal.event_name,
+        product_tier: "tier_1",
+        matches: [fixtureFinal],
+      },
+    ],
+  },
+};
+const latestFinal = queryCatalog("brackets", fixtureData, {
+  id: "fixture",
+}).data[0].matches.find((r) => r.match_id === fixtureFinal.match_id);
+assert.ok(latestFinal, "The current event must expose its published final");
+const detail = queryCatalog("matches", fixtureData, {
   history: "1",
   id: latestFinal.match_id,
   detail: "full",
@@ -184,4 +208,74 @@ assert.deepEqual(stable.lanes[0].rounds[1].matches[0].feeds_from, [
 ]);
 assert.equal(stable.lanes[0].rounds[0].matches[0].slot_id, "original:a");
 
-assert.equal(uniqueEventResults([cross[0],{...cross[1],status:"live"}]).length,2,"An unfinished series is not a duplicate final");
+assert.equal(
+  uniqueEventResults([cross[0], { ...cross[1], status: "live" }]).length,
+  2,
+  "An unfinished series is not a duplicate final",
+);
+
+const stageRows = [1, 2, 3].flatMap((stage) =>
+  [5, 2, 1, 4, 3].map((round) => ({
+    ...m("pandascore:" + stage + "-" + round, "Alpha", "Bravo"),
+    stage_name: "Stage " + stage,
+    round_name: "Round " + round,
+  })),
+);
+const stagesDraw = compileBracketContract(
+  {
+    id: "major-qa",
+    name: "Major QA",
+    bracket: {
+      rounds: [1, 2, 3].map((stage) => ({
+        id: "block-" + stage,
+        name: "Stage " + stage + " · Round",
+        matches: stageRows.filter(
+          (r) =>
+            r.stage_name === "Stage " + stage &&
+            r.match_id !== "pandascore:1-1",
+        ),
+      })),
+    },
+  },
+  stageRows,
+  null,
+);
+assert.deepEqual(
+  stagesDraw.lanes.map((l) => l.label),
+  ["Stage 1", "Stage 2", "Stage 3"],
+);
+for (const lane of stagesDraw.lanes) {
+  assert.deepEqual(
+    lane.rounds.map((r) => r.label),
+    [1, 2, 3, 4, 5].map((n) => "Round " + n),
+  );
+  assert.equal(new Set(lane.rounds.map((r) => r.id)).size, 5);
+  assert.ok(
+    lane.rounds.every(
+      (r) =>
+        r.matches.length === 1 &&
+        r.matches[0].stage_name === lane.label &&
+        !r.matches[0].feeds_from.length,
+    ),
+  );
+}
+assert.deepEqual(stagesDraw.unassigned, []);
+const actual = (datasets.live.matches || []).find(
+  (m) =>
+    m.status === "finished" &&
+    m.match_id &&
+    m.score1 != null &&
+    m.score2 != null,
+);
+if (actual) {
+  const logged = queryCatalog("matches", datasets, {
+    id: actual.match_id,
+    detail: "full",
+    history: "1",
+  }).data[0];
+  assert.equal(logged?.match_id, actual.match_id);
+  assert.deepEqual(
+    [logged.score1, logged.score2],
+    [actual.score1, actual.score2],
+  );
+}

@@ -151,6 +151,7 @@ export interface DeskData {
   players: Player[];
   assets: Record<string, { logo_url?: string }>;
   warnings: string[];
+  profilesRequested?: boolean;
   feedUnavailable?: boolean;
   pollAfterMs?: number;
 }
@@ -170,6 +171,29 @@ export const teamKey = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+// Only verified organization aliases. Roster suffixes (e.g. Academy) are meaningful.
+const clubAliases = new Map([
+  ["navi", "natus vincere"],
+  ["fut esports", "fut"],
+  ["nip", "ninjas in pyjamas"],
+  ["team spirit", "spirit"],
+  ["team vitality", "vitality"],
+  ["team falcons", "falcons"],
+  ["g2 esports", "g2"],
+]);
+export function clubKey(name: string) {
+  const key = teamKey(name);
+  return clubAliases.get(key) ?? key;
+}
+export function participantNames(names: string[]) {
+  const clubs = new Map<string, string>();
+  for (const name of names) {
+    if (!name) continue;
+    const key = clubKey(name);
+    if (key && key !== "tbd") clubs.set(key, name);
+  }
+  return [...clubs.values()];
+}
 export const isFinal = (m: Match) =>
   /^(finished|completed|ended|final|locked)$/i.test(m.status || "");
 export const probability = (m: Match) => {
@@ -194,14 +218,14 @@ export const dateLabel = (s?: string) =>
         day: "numeric",
         month: "short",
         year: "numeric",
-      }).format(new Date(s))
+      }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T12:00:00" : s))
     : "Date to be announced";
 export const timeLabel = (s?: string) =>
   s && Number.isFinite(Date.parse(s))
     ? new Intl.DateTimeFormat("en-GB", {
         hour: "2-digit",
         minute: "2-digit",
-      }).format(new Date(s))
+      }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T12:00:00" : s))
     : "Time pending";
 export function sourceAge(stamp?: string, now = Date.now()) {
   const v = Date.parse(stamp || "");
@@ -211,26 +235,28 @@ export function matchState(m: Match, now = Date.now()) {
   if (isFinal(m)) return "Final";
   if (/cancelled|canceled/i.test(m.status || "")) return "Cancelled";
   if (/postponed|delayed/i.test(m.status || "")) return "Postponed";
-  if (m.status === "live") return "Live in source";
+  if (m.status === "live" && !(Date.parse(m.starts_at || "") < now - 86400000))
+    return "Live in source";
   return Date.parse(m.starts_at || "") < now ? "Awaiting result" : "Upcoming";
 }
 export function matchPriority(m: Match, now = Date.now()) {
-  if (m.status === "live") return 0;
+  if (m.status === "live" && !(Date.parse(m.starts_at || "") < now - 86400000))
+    return 0;
   if (/cancelled|canceled|postponed/i.test(m.status || "")) return 4;
   if (isFinal(m)) return 3;
   return Date.parse(m.starts_at || "") >= now - 86400000 ? 1 : 5;
 }
 export function winner(m: Match) {
   if (!isFinal(m)) return null;
-  if ([m.team1_name, m.team2_name].includes(m.winner_name || ""))
-    return m.winner_name!;
   const a = number(m.score1),
     b = number(m.score2);
   return a !== null && b !== null && a !== b
     ? a > b
       ? m.team1_name
       : m.team2_name
-    : null;
+    : [m.team1_name, m.team2_name].includes(m.winner_name || "")
+      ? m.winner_name!
+      : null;
 }
 async function json(path: string, signal: AbortSignal): Promise<unknown> {
   const r = await fetch(path, {
@@ -295,6 +321,34 @@ export function allMatches(data: DeskData) {
     data.snapshot.coverage.daily_matches,
   );
 }
+export const canonicalEventId = (id?: string) =>
+  id ? (eventAliases as Record<string, string>)[id] || id : undefined;
+export const hasArchivedScore = (m: Match) =>
+  isFinal(m) &&
+  number(m.score1) !== null &&
+  number(m.score2) !== null &&
+  !!m.match_id;
+function providerBracket(old: Event, incoming: Event) {
+  // Keep only completed series outside the new provider window. A rescheduled
+  // or reassigned match must occupy exactly one slot in its new round.
+  const ids = new Set(
+    [
+      ...(incoming.matches || []),
+      ...(incoming.bracket?.rounds || []).flatMap((r) => r.matches || []),
+    ].map((m) => m.match_id),
+  );
+  const archive = (old.bracket?.rounds || []).flatMap((r) => {
+    const recorded = (r.matches || []).filter(
+      (m) => hasArchivedScore(m) && !ids.has(m.match_id),
+    );
+    return recorded.length ? [{ ...r, matches: recorded }] : [];
+  });
+  if (!archive.length) return incoming.bracket;
+  return {
+    ...incoming.bracket,
+    rounds: [...(incoming.bracket?.rounds || []), ...archive],
+  };
+}
 export function canonicalEvents(rows: Event[], ownsFixtures = false) {
   const byName = new Map<string, Event>();
   for (const e of rows) {
@@ -319,19 +373,24 @@ export function canonicalEvents(rows: Event[], ownsFixtures = false) {
                 ? old.format
                 : e.format || old.format,
             bracket: ownsFixtures
-              ? e.bracket
+              ? providerBracket(old, e)
               : old.bracket?.rounds?.length
                 ? old.bracket
                 : e.bracket,
             participants: [
               ...new Set([
-                ...(!ownsFixtures ? old.participants || [] : []),
+                ...(!ownsFixtures ||
+                (eventPhase(e) === "archive" && !e.participants?.length)
+                  ? old.participants || []
+                  : []),
                 ...(e.participants || []),
               ]),
             ],
             matches: ownsFixtures
-              ? mergeMatches(old.matches || [], e.matches || []).filter((m) =>
-                  (e.matches || []).some((n) => n.match_id === m.match_id),
+              ? mergeMatches(old.matches || [], e.matches || []).filter(
+                  (m) =>
+                    hasArchivedScore(m) ||
+                    (e.matches || []).some((n) => n.match_id === m.match_id),
                 )
               : mergeMatches(old.matches || [], e.matches || []),
           }
@@ -344,14 +403,21 @@ export function eventMatches(e: Event, data: DeskData) {
   return mergeMatches(
     e.matches || [],
     allMatches(data).filter(
-      (m) => m.event_id === e.id || teamKey(m.event_name) === teamKey(e.name),
+      (m) =>
+        canonicalEventId(m.event_id) === e.id ||
+        teamKey(m.event_name) === teamKey(e.name),
     ),
   );
 }
-export async function loadDesk(signal: AbortSignal): Promise<DeskData> {
+export async function loadDesk(
+  signal: AbortSignal,
+  includeProfiles = true,
+): Promise<DeskData> {
   const results = await Promise.allSettled([
     json("/data/predictions.json", signal),
-    json("/data/players.json", signal),
+    includeProfiles
+      ? json("/data/players.json", signal)
+      : Promise.resolve({ players: [] }),
     json("/data/team-assets.json", signal),
   ]);
   const raw = results[0].status === "fulfilled" ? results[0].value : null;
@@ -374,6 +440,7 @@ export async function loadDesk(signal: AbortSignal): Promise<DeskData> {
       },
       upcoming_predictions: matches(raw.upcoming_predictions),
     } as Snapshot,
+    profilesRequested: includeProfiles,
     players:
       record(profiles) && Array.isArray(profiles.players)
         ? profiles.players.filter(
@@ -385,7 +452,7 @@ export async function loadDesk(signal: AbortSignal): Promise<DeskData> {
         : [],
     assets: record(assets) ? (assets as DeskData["assets"]) : {},
     warnings: [
-      ...(!record(profiles)
+      ...(!record(profiles) || !Array.isArray(profiles.players)
         ? ["Player profiles could not be loaded. Refresh to try again."]
         : []),
       ...(!record(assets)
@@ -523,18 +590,61 @@ export function eventPhase(
   return "unscheduled";
 }
 
+type Standing = NonNullable<
+  NonNullable<Snapshot["coverage"]["vrs"]>["teams"]
+>[number];
+type RatingIndex = {
+  modelRows: TeamRating[] | undefined;
+  vrsRows: Standing[] | undefined;
+  modelLength: number;
+  vrsLength: number;
+  model: Map<string, TeamRating>;
+  vrs: Map<string, Standing[]>;
+};
+const indexes = new WeakMap<Snapshot, RatingIndex>();
+function ratingIndex({ snapshot }: DeskData) {
+  const cached = indexes.get(snapshot);
+  const modelRows = snapshot.model_state?.teams,
+    vrsRows = snapshot.coverage.vrs?.teams;
+  if (
+    cached &&
+    cached.modelRows === modelRows &&
+    cached.vrsRows === vrsRows &&
+    cached.modelLength === (modelRows?.length || 0) &&
+    cached.vrsLength === (vrsRows?.length || 0)
+  )
+    return cached;
+  const model = new Map<string, TeamRating>(),
+    vrs = new Map<string, Standing[]>();
+  for (const t of snapshot.model_state?.teams || []) {
+    const key = teamKey(t.team_name);
+    if (!model.has(key)) model.set(key, t);
+  }
+  for (const t of snapshot.coverage.vrs?.teams || []) {
+    const key = clubKey(t.team_name);
+    vrs.set(key, [...(vrs.get(key) || []), t]);
+  }
+  const index = {
+    model,
+    vrs,
+    modelRows,
+    vrsRows,
+    modelLength: modelRows?.length || 0,
+    vrsLength: vrsRows?.length || 0,
+  };
+  indexes.set(snapshot, index);
+  return index;
+}
 // Valve ranks rosters; an ambiguous organization cannot inherit one roster’s rank.
 export function teamRating(
   data: DeskData,
   name: string,
 ): TeamRating | undefined {
-  const model = data.snapshot.model_state?.teams?.find(
-    (t) => teamKey(t.team_name) === teamKey(name),
-  );
+  const index = ratingIndex(data);
+  const key = teamKey(name);
+  const model = index.model.get(key);
   const standings = data.snapshot.coverage.vrs;
-  const rows =
-    standings?.teams?.filter((t) => teamKey(t.team_name) === teamKey(name)) ||
-    [];
+  const rows = index.vrs.get(clubKey(name)) || [];
   if (rows.length > 1)
     return model
       ? { ...model, vrs_rank: undefined, vrs_points: undefined }

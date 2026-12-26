@@ -143,14 +143,21 @@ try {
     "Current events and archive are disjoint, without a duplicate All view",
     async () => {
       await open("events");
+      await p
+        .getByRole("tab", { name: "Current & upcoming", exact: true })
+        .click();
       const current = await p
         .locator(".event-row")
         .evaluateAll((ns) => ns.map((n) => n.getAttribute("href")));
+      if (!current.length)
+        await p
+          .getByText("No current or upcoming events", { exact: true })
+          .waitFor();
       await p.getByRole("tab", { name: "Archive", exact: true }).click();
       const archive = await p
         .locator(".event-row")
         .evaluateAll((ns) => ns.map((n) => n.getAttribute("href")));
-      assert.ok(current.length && archive.length);
+      assert.ok(archive.length);
       assert.equal(
         archive.some((id) => current.includes(id)),
         false,
@@ -160,9 +167,12 @@ try {
         0,
       );
       await open("matches");
+      await p.getByRole("tab", { name: "Schedule", exact: true }).click();
       const fixtures = await p
         .locator(".match-row")
         .evaluateAll((ns) => ns.map((n) => n.getAttribute("href")));
+      if (!fixtures.length)
+        await p.getByText("No upcoming matches", { exact: true }).waitFor();
       await p.getByRole("tab", { name: "Results", exact: true }).click();
       const results = await p
         .locator(".match-row")
@@ -209,6 +219,28 @@ try {
           assert.ok(
             (await sample.locator(".score").allTextContents()).includes("—"),
           );
+          if (width === 320) {
+            await sample.getByRole("button", { name: "Next rounds" }).click();
+            await p.waitForFunction(
+              () =>
+                document.querySelector(
+                  '[data-testid="product-specimens"] .bracket-viewport',
+                ).scrollLeft > 0,
+            );
+            await sample
+              .getByRole("button", { name: "Placement", exact: true })
+              .click();
+            assert.equal(
+              await sample
+                .locator(".bracket-viewport")
+                .evaluate((el) => el.scrollLeft),
+              0,
+            );
+            assert.equal(
+              await p.evaluate(() => document.activeElement?.textContent),
+              "Placement",
+            );
+          }
           const violations = (
             await new AxeBuilder({ page: p })
               .include('[data-testid="product-specimens"]')

@@ -1,11 +1,12 @@
-# StrikeSignal — Circuit
+# StrikeSignal Matchday
 
-Updated 2 November 2026. The product uses React, TypeScript and shadcn/Base UI.
-Its own visual identity is blue-slate match boards, readable score pairs, orange
-data signals and connected winner paths. It does not reuse Relay's canvas style.
+The site is a Counter-Strike 2 calendar, results archive and tournament viewer.
+Start with the editorial cover on the home page. Keep recurring decisions, scores
+and tournament evidence in compact lists with consistent card edges.
 
-The authoritative design contract, palette, spacing, component/state matrix,
-reference decisions and verification rules are in [web/DESIGN.md](web/DESIGN.md).
-The rendered system is `/#/system`. New cases must extend both before introducing
-view-specific styling. `npm run check` enforces spacing and semantic color rules;
-`npm run test:product` exercises the product and archive boundary cases.
+[Interface contract](web/DESIGN.md) · [Component gallery](https://cs2-predictor-ebon.vercel.app/#/system) · [Artwork credits](docs/assets/home/SOURCES.md)
+
+React, TypeScript, Vite, Tailwind and shadcn/Base UI are the product stack.
+Use the components in `web/components` and the semantic tokens in `web/styles.css`.
+Extend the case matrix and the rendered gallery before adding a layout exception.
+Run `npm run check` and `npm run test:product` before publishing.
