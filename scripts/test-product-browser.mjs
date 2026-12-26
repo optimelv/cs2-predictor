@@ -5,7 +5,8 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile, access } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 const origin = process.env.PRODUCT_TEST_URL || "http://127.0.0.1:4281";
-const output = "outputs/product-readiness/browser";
+const output =
+  (process.env.STRIKE_QA_DIR || "outputs/product-readiness") + "/browser";
 await mkdir(output, { recursive: true });
 const server = process.env.PRODUCT_TEST_URL
   ? null
@@ -467,14 +468,56 @@ try {
       await p
         .getByRole("textbox", { name: "Team or tournament" })
         .fill("natus vincere");
-      await p
-        .getByRole("button", { name: "Search archive", exact: true })
-        .click();
-      await p
-        .getByRole("button", { name: "Search archive", exact: true })
-        .waitFor({ state: "visible" });
+      const archive = (q) =>
+        p.waitForResponse((response) => {
+          const url = new URL(response.url());
+          return (
+            url.pathname === "/api/catalog" &&
+            url.searchParams.get("history") === "1" &&
+            url.searchParams.get("q") === q
+          );
+        });
+      const search = p.getByRole("button", {
+        name: "Search archive",
+        exact: true,
+      });
+      const rows = p.locator(".match-row");
+      const [filtered] = await Promise.all([
+        archive("natus vincere"),
+        search.click(),
+      ]);
+      assert.equal(filtered.status(), 200);
+      const pageSize = (await filtered.json()).data.length;
+      assert.ok(pageSize > 0, "A known archive query returns results");
+      await rows.nth(pageSize - 1).waitFor();
+      const links = () =>
+        rows.evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+      const found = await links();
+      assert.equal(found.length, pageSize);
+
+      await search.click();
+      await p.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      assert.deepEqual(
+        await links(),
+        found,
+        "Repeated search preserves all result links",
+      );
+      const [cleared] = await Promise.all([
+        archive(""),
+        p.getByRole("button", { name: "Clear search", exact: true }).click(),
+      ]);
+      assert.equal(cleared.status(), 200);
       await p.waitForFunction(
-        () => !document.querySelector('button[type="submit"]').disabled,
+        (initial) =>
+          document.querySelectorAll(".match-row").length === 40 &&
+          document.querySelector(".match-row")?.getAttribute("href") ===
+            initial,
+        first,
       );
       await noOverflow(p);
       await audit(p);
@@ -557,6 +600,41 @@ try {
         .waitFor();
       await p.goto(origin + "/#/picks");
       await p.getByRole("heading", { level: 1, name: "Your picks" }).waitFor();
+      await ctx.close();
+    },
+  );
+  await check(
+    "Result embeds show verified scores and keep team initials when artwork fails",
+    async () => {
+      const ctx = await context();
+      const p = await ctx.newPage();
+      await p.route("**/api/catalog?resource=matches*", (r) =>
+        r.fulfill({
+          json: {
+            data: [
+              {
+                match_id: "test",
+                team1_name: "NAVI",
+                team2_name: "Unknown Team",
+                status: "finished",
+                winner_name: "NAVI",
+                score1: 2,
+                score2: 0,
+                prob_team1: 0.7,
+              },
+            ],
+          },
+        }),
+      );
+      await p.goto(origin + "/embed/?match=test");
+      await p.locator(".matchup article img").first().waitFor();
+      assert.deepEqual(
+        await p.locator(".matchup article b").allTextContents(),
+        ["2", "0"],
+      );
+      assert.equal(await p.locator(".probability-track").count(), 0);
+      assert.equal(await p.locator(".team-fallback").innerText(), "UT");
+      await noOverflow(p);
       await ctx.close();
     },
   );

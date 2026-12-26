@@ -27,16 +27,16 @@ export function Team({
   linked = false,
 }: {
   name: string;
-  data: DeskData;
+  data: DeskData | null;
   linked?: boolean;
 }) {
   const content = (
     <>
-      <Crest name={name} src={data.assets[teamKey(name)]?.logo_url} />
+      <Crest name={name} src={data?.assets[teamKey(name)]?.logo_url} />
       <bdi>{name}</bdi>
     </>
   );
-  return linked ? (
+  return linked && data ? (
     <Link className="team" to={"/teams/" + encodeURIComponent(name)}>
       {content}
     </Link>

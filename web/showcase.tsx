@@ -1,3 +1,4 @@
+import { Scoreboard, MapResults } from "@/components/scoreboard";
 import { MatchRow } from "@/components/match-row";
 import { useState } from "react";
 import { StateMatrix, previewState } from "@/components/state-matrix";
@@ -480,6 +481,14 @@ export function Showcase() {
       </section>
       <section data-testid="product-specimens">
         <h2>Product geometry and boundary states</h2>
+        <Scoreboard match={specimen} data={null} />
+        <MapResults
+          match={specimen}
+          maps={[
+            { map_name: "Map A", score1: 0, score2: 13 },
+            { map_name: "Map B", score1: null, score2: null },
+          ]}
+        />
         <p>
           Layout specimens use fictional teams. These are the same series
           component and bracket renderer used in events.

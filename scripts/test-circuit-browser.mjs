@@ -11,7 +11,8 @@ const server = process.env.PRODUCT_TEST_URL
       env: { ...process.env, PORT: "4282" },
       stdio: "ignore",
     });
-const output = "outputs/product-readiness/design-review";
+const output =
+  (process.env.STRIKE_QA_DIR || "outputs/product-readiness") + "/design-review";
 const errors = [],
   checks = [];
 let browser;

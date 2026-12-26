@@ -5,7 +5,9 @@ import { mkdir, writeFile, access } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 const origin = process.env.PRODUCT_TEST_URL || "http://127.0.0.1:4283";
-const output = "outputs/product-readiness/rounded-review";
+const output =
+  (process.env.STRIKE_QA_DIR || "outputs/product-readiness") +
+  "/rounded-review";
 const server = process.env.PRODUCT_TEST_URL
   ? null
   : spawn(process.execPath, ["scripts/dev-server.mjs"], {
@@ -69,14 +71,72 @@ try {
     0,
     "The landing page does not load the profile archive",
   );
+  async function expectPair(left, right) {
+    // The router can commit the new pair after the initiating click resolves.
+    const names = page.locator(".comparison-head a");
+    await page.waitForFunction(
+      ([first, second]) => {
+        const links = document.querySelectorAll(".comparison-head a");
+        return (
+          links[0]?.textContent === first && links[1]?.textContent === second
+        );
+      },
+      [left, right],
+      { timeout: 5000 },
+    );
+    await names.nth(1).waitFor();
+    assert.deepEqual(await names.allTextContents(), [left, right]);
+  }
   await page.locator("a.duel").click();
-  await page.locator(".comparison-head a").nth(1).waitFor();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "ZywOo",
-    "donk",
-  ]);
+  await expectPair("ZywOo", "donk");
   assert.equal(profileRequests, 1);
   checks.push("Deferred player archive loads on comparison navigation");
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const tab of ["Overview", "Playing style", "Maps"]) {
+      await page.getByRole("tab", { name: tab, exact: true }).click();
+      await page.locator(".compare-matrix:visible tbody tr").first().waitFor();
+      const offsets = await page.evaluate(() => {
+        const centre = (el) => {
+          const b = el.getBoundingClientRect();
+          return b.left + b.width / 2;
+        };
+        const heads = [...document.querySelectorAll(".comparison-head a")].map(
+          centre,
+        );
+        const row = [
+          ...document.querySelectorAll(".compare-matrix tbody tr"),
+        ].find((r) => r.clientWidth);
+        return [...row.querySelectorAll("td")].map((cell, i) =>
+          Math.abs(centre(cell) - heads[i]),
+        );
+      });
+      assert.ok(
+        offsets.length === 2 && offsets.every((x) => x <= 1),
+        tab + " centres at " + width + "px " + offsets,
+      );
+      await fits();
+    }
+  }
+  assert.ok(
+    (await page.locator(".compare-matrix td small").count()) > 0,
+    "Recorded map sample shown",
+  );
+  await page.getByRole("button", { name: "Swap players" }).click();
+  await expectPair("donk", "ZywOo");
+  await page.getByRole("button", { name: "Change donk" }).click();
+  await page.getByLabel("Find a player or team").fill("SunPayus");
+  await page
+    .getByRole("button", { name: "Choose SunPayus", exact: true })
+    .click();
+  await expectPair("SunPayus", "ZywOo");
+  await page.locator(".comparison-head a").first().click();
+  await page.getByRole("link", { name: "Back to comparison" }).click();
+  await expectPair("SunPayus", "ZywOo");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  checks.push(
+    "Centred comparison, maps, swap, targeted replacement and profile round trip",
+  );
   await page.goto(origin + "/");
   await page.locator("a.duel").waitFor();
   await page.route(origin + "/data/players.json", (r) => r.abort(), {
@@ -88,11 +148,7 @@ try {
     .waitFor();
   assert.equal(await page.locator(".comparison-head a").count(), 0);
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
-  await page.locator(".comparison-head a").nth(1).waitFor();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "ZywOo",
-    "donk",
-  ]);
+  await expectPair("ZywOo", "donk");
   checks.push(
     "A failed player request preserves the comparison link and recovers on refresh",
   );

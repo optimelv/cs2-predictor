@@ -1,6 +1,6 @@
 const root = document.querySelector("#bracketEmbed");
 const eventId = new URLSearchParams(window.location.search).get("event") || "";
-const assets = window.__STRIKESIGNAL_TEAM_ASSETS__ || {};
+import { attachCrests } from "../crest.js";
 let contract = null;
 let activeLaneId = "";
 
@@ -11,9 +11,7 @@ const escapeHtml = (value) => String(value ?? "")
 const percent = (value) => new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 0 }).format(Number(value));
 
 function teamLogo(name) {
-  const asset = assets[normalize(name)];
-  if (!asset?.logo_url) return `<span class="team-fallback">${escapeHtml(String(name || "?").slice(0, 2).toUpperCase())}</span>`;
-  return `<img src="${escapeHtml(asset.logo_url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+  return `<span aria-hidden="true" class="team-fallback" data-club="${escapeHtml(name)}"></span>`;
 }
 
 function stateLabel(match) {
@@ -28,7 +26,7 @@ function teamRow(name, side, match) {
   const probability = side === 1 ? match.prob_team1 : match.prob_team1 == null ? null : 1 - match.prob_team1;
   const score = side === 1 ? match.score1 : match.score2;
   const winner = match.winner_name && normalize(match.winner_name) === normalize(name);
-  const metric = match.status === "finished" && score != null ? score : probability == null ? "" : percent(probability);
+  const metric = match.status === "finished" ? (score ?? "—") : probability == null ? "" : percent(probability);
   const known = name && name !== "TBD";
   return `<div class="bracket-team ${winner ? "is-winner" : ""} ${known ? "" : "is-tbd"}">${known ? teamLogo(name) : "<i></i>"}<strong>${escapeHtml(name || "TBD")}</strong><b>${escapeHtml(metric)}</b></div>`;
 }
@@ -62,9 +60,10 @@ function renderLane() {
   root.innerHTML = `<header class="embed-head"><a class="brand" href="../../"><i></i><strong>StrikeSignal</strong></a><span>${escapeHtml(contract.event_status || "Event")}</span></header>
     <section class="event-head"><div><span>${escapeHtml(contract.source === "projection" ? "Live tournament model" : "Event bracket")}</span><h1>${escapeHtml(contract.event_name)}</h1><p>${escapeHtml(contract.stage || contract.format?.label || "Tournament path")}</p></div><aside><b>${contract.field.length}</b><span>teams</span><strong>${contract.matches.length}</strong><span>series</span></aside></section>
     ${stageRail(contract.blueprint)}
-    <nav class="lane-tabs" aria-label="Bracket views">${contract.lanes.map((row) => `<button type="button" class="${row.id === lane.id ? "is-active" : ""}" data-lane="${escapeHtml(row.id)}">${escapeHtml(row.label)}<b>${row.rounds.length}</b></button>`).join("")}</nav>
-    <div class="bracket-viewport"><div class="bracket-tree" style="--rounds:${Math.max(1, lane.rounds.length)}">${lane.rounds.map(roundColumn).join("")}</div></div>
+    <nav class="lane-tabs" aria-label="Bracket views">${contract.lanes.map((row) => `<button type="button" class="${row.id === lane.id ? "is-active" : ""}" aria-pressed="${row.id === lane.id}" data-lane="${escapeHtml(row.id)}">${escapeHtml(row.label)}<b>${row.rounds.length}</b></button>`).join("")}</nav>
+    <div class="bracket-viewport"><div class="bracket-tree" style="--rounds:${Math.max(1, lane.rounds.length)}">${lane.rounds.map((round,i)=>roundColumn({...round,order:i+1})).join("")}</div></div>
     <footer><span><i class="is-live"></i> Live <i class="is-final"></i> Final <i></i> Model / upcoming</span><a href="${escapeHtml(eventUrl.toString())}">Open event room <b>+</b></a></footer>`;
+  attachCrests(root);
   window.parent?.postMessage({ type: "strikesignal:resize", height: Math.ceil(root.getBoundingClientRect().height) }, "*");
 }
 
@@ -94,6 +93,7 @@ root.addEventListener("click", (event) => {
   if (!button) return;
   activeLaneId = button.dataset.lane;
   renderLane();
+  root.querySelector("button[aria-pressed=true]")?.focus({preventScroll:true});
 });
 
 boot();

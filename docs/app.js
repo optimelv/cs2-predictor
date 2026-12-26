@@ -1350,6 +1350,7 @@ function listTeams(rows) {
 function setActiveBoardButtons() {
   els.boardJumpButtons.forEach((button) => {
     button.classList.toggle("is-active", button.dataset.boardJump === currentBoardView);
+    button.setAttribute("aria-pressed", String(button.dataset.boardJump === currentBoardView));
   });
 }
 
@@ -1538,6 +1539,19 @@ function renderDynamicMajor() {
   syncMajorCopy(stage3);
   const playoff = simulatePlayoffs(stage3.final_records);
   updatePickemMeter(stage3);
+  if (event.archived || /^(finished|ended|completed)$/.test(event.status || "")) {
+    setText(els.pickemLabel, "Model replay");
+    setText(els.pickemTitle, event.name);
+    setText(els.pickemSummary, "This historical scenario uses the saved model. For the recorded outcome, open the event results.");
+    setText(els.boardStageTitle, currentBoardView === "playoffs" ? "Projected playoffs" : "Swiss stage");
+    setText(els.routeIntro, "This projection is separate from the tournament results. Completed Swiss series stay fixed.");
+    setText(els.currentStageTab, "Swiss stage");
+    const result = document.createElement("a");
+    result.className = "replay-result";
+    result.href = "/#/events/" + encodeURIComponent(event.id);
+    result.textContent = "Event results →";
+    els.pickemSummary?.append(" ", result);
+  }
 
   if (currentBoardView === "playoffs") {
     els.swissBoard.hidden = true;
@@ -2917,6 +2931,10 @@ function playoffMatch(team1Name, team2Name, round, startsAt = null) {
   };
 }
 
+function playoffSide(team, winner) {
+  return `<div class="playoff-side${winner ? " predicted" : ""}">${teamLogoHtml(team)}<strong>${escapeHtml(team || "TBD")}</strong>${winner ? '<span class="sr-only">Model pick</span>' : ""}</div>`;
+}
+
 function renderPlayoffPanel(playoff) {
   els.playoffPanel.innerHTML = `
     <div class="playoff-intro">
@@ -2929,12 +2947,12 @@ function renderPlayoffPanel(playoff) {
           <h4>${escapeHtml(round.label)}</h4>
           ${round.matches.map((match) => `
             <article class="playoff-match">
-              ${teamRow(match.team1_name, match.winner_name === match.team1_name, "projected")}
+              ${playoffSide(match.team1_name, match.winner_name === match.team1_name)}
               <div class="playoff-match-center">
                 <div class="score-chip">${escapeHtml(match.score_label || formatPercent(match.confidence))}</div>
                 <span>${escapeHtml(match.starts_at ? formatDate(match.starts_at) : match.status || "projected")}</span>
               </div>
-              ${teamRow(match.team2_name, match.winner_name === match.team2_name, "projected")}
+              ${playoffSide(match.team2_name, match.winner_name === match.team2_name)}
             </article>
           `).join("")}
         </section>

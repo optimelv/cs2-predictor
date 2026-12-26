@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Team } from "./common";
 import {
   winner,
+  dateLabel,
   timeLabel,
   matchState,
   isFinal,
@@ -16,22 +17,39 @@ export function MatchRow({
   match: m,
   data,
   pickedTeam,
+  archive = false,
+  showDate = false,
 }: {
   match: Match;
-  data: DeskData;
+  data: DeskData | null;
   pickedTeam?: string;
+  archive?: boolean;
+  showDate?: boolean;
 }) {
-  const done = isFinal(m),
+  const done = archive || isFinal(m),
     p = probability(m);
   return (
     <Link
       className="match-row"
       data-state={done ? "result" : "fixture"}
-      to={"/matches/" + encodeURIComponent(m.match_id)}
+      to={
+        (archive ? "/history/" : "/matches/") + encodeURIComponent(m.match_id)
+      }
     >
       <div className="match-time">
-        <strong>{timeLabel(m.starts_at)}</strong>
-        <span>{matchState(m)}</span>
+        <strong>
+          {archive || showDate
+            ? dateLabel(m.match_date || m.starts_at)
+            : done && timeLabel(m.starts_at) === "Time pending"
+              ? "Final"
+              : timeLabel(m.starts_at)}
+        </strong>
+        {!(
+          done &&
+          !archive &&
+          !showDate &&
+          timeLabel(m.starts_at) === "Time pending"
+        ) && <span>{archive ? "Final" : matchState(m)}</span>}
       </div>
       <div className="match-pair">
         {[m.team1_name, m.team2_name].map((name, i) => (
@@ -55,9 +73,9 @@ export function MatchRow({
         )}
         <span>{m.event_name}</span>
         <span>
-          {m.series_format?.toUpperCase() || "Format pending"} ·{" "}
+          {m.series_format ? m.series_format.toUpperCase() + " · " : ""}
           {done
-            ? m.round_name || m.stage_name || "Final"
+            ? m.round_name || m.stage_name || (archive ? "Archived result" : "")
             : p === null
               ? "Forecast unavailable"
               : "Model estimate"}

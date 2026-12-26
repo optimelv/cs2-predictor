@@ -12,4 +12,14 @@ assert.match(app, /Model read pending/);
 assert.match(app, /strikesignal:resize/);
 assert.match(css, /prefers-reduced-motion/);
 assert.match(css, /@media \(max-width:520px\)/);
+const asset = html.match(/src="([^"]*team-assets\.js[^"]*)"/)?.[1];
+assert.ok(asset);
+const assetPath = new URL(
+  asset,
+  new URL("../docs/embed/index.html", import.meta.url),
+);
+assert.match(
+  await readFile(assetPath, "utf8"),
+  /window\.__STRIKESIGNAL_TEAM_ASSETS__/,
+);
 console.log("prediction embed contract tests ok");

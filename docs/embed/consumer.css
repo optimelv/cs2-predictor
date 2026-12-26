@@ -1,12 +1,12 @@
 /* Compact surfaces use the same typography and fixed accent as the main app. */
-@font-face { font-family: Sora; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/sora-latin.woff2') format('woff2'); }
-:root { color-scheme: light; --bg:#f4f3ef; --surface:#fff; --surface-2:#ecebe7; --line:#deddd7; --ink:#20201e; --muted:#65645f; --blue:#a33b12; --blue-2:#ff6b35; --green:#267356; --red:#b73551; --body:Sora,system-ui,sans-serif; --display:var(--body); --mono:var(--body); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/instrument-sans/latin.woff2') format('woff2'); }
+:root { color-scheme: light; --bg:#f4f3ef; --surface:#fff; --surface-2:#ecebe7; --line:#deddd7; --ink:#20201e; --muted:#65645f; --blue:#a33b12; --blue-2:#ff6b35; --green:#267356; --red:#b73551; --body:"Instrument Sans",system-ui,sans-serif; --display:var(--body); --mono:var(--body); }
 :root[data-theme="dark"] { color-scheme:dark; --bg:#181818; --surface:#212121; --surface-2:#2b2b2a; --line:#383837; --ink:#f1f0ec; --muted:#adaca6; --blue:#ff8c62; --blue-2:#ff6b35; --green:#78cba4; --red:#f391a5; }
 body { font-variant-numeric:tabular-nums; }
-.embed-card,.bracket-embed { background:var(--bg); box-shadow:none; border-radius:10px; }
+.embed-card,.bracket-embed { background:var(--bg); box-shadow:none; border-radius:14px; }
 .embed-card::before,.bracket-embed::before { display:none; }
 .brand { font-size:12px; }
-.brand i { background:var(--blue-2); transform:none; border-radius:3px; }
+.brand i { background: center / contain no-repeat url("../favicon.svg"); width:22px; height:22px; transform:none; border-radius:0; }
 header > span,.embed-head > span { border-color:var(--line); font-size:10px; text-transform:none; }
 .event-line { font-size:11px; text-transform:none; padding-block:12px; }
 .event-line span { color:var(--muted); white-space:normal; }
@@ -50,3 +50,14 @@ a.bracket-match:hover { transform:none; border-color:var(--blue); }
   .matchup article,.matchup article:last-child { grid-template-columns:1fr; text-align:center; justify-items:center; gap:8px; }
   .matchup article:last-child img,.matchup article:last-child .team-fallback,.matchup img,.team-fallback { grid-column:1; grid-row:1; }
 }
+
+.embed-card.is-error a,.bracket-embed.is-error a {display:inline-flex;min-height:44px;gap:8px;align-items:center;justify-content:center}
+.embed-card.is-error h1,.bracket-embed.is-error h1 {line-height:1.16}
+.embed-card .matchup article strong,.bracket-team strong {overflow-wrap:anywhere;white-space:normal}
+.embed-card .matchup img,.bracket-team img {display:block;object-position:center;object-fit:contain}
+.lane-tabs button {min-height:44px}
+.lane-tabs button:focus-visible {outline:2px solid var(--blue);outline-offset:-2px}
+.bracket-match {border-radius:10px}
+
+:root[data-theme="dark"] img[data-key="ninjas_in_pyjamas"] { filter:brightness(0) invert(1); }
+.embed-head .brand strong{display:inline}

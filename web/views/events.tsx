@@ -1,17 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Search, CalendarDays } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Input } from "@/components/ui/input";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Badge } from "@/components/ui/badge";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { SearchField } from "@/components/search-field";
 import { Crest } from "@/components/crest";
 import {
   dateLabel,
@@ -22,8 +14,6 @@ import {
   teamKey,
   participantNames,
   eventMatches,
-  allMatches,
-  matchState,
   type DeskData,
   type Event,
   type Match,
@@ -112,6 +102,15 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
     };
     return compileBracketContract(refreshed, matches, null) as Tree;
   }, [event, data, archive]);
+  const [stage, setStage] = useState("");
+  const [teamFilter, findTeam] = useState("");
+  const activeStage = tree.lanes.find((l) => l.id === stage) ?? tree.lanes[0];
+  const visibleMatches = matches.filter((m) =>
+    [m.team1_name, m.team2_name, m.round_name, m.stage_name]
+      .join(" ")
+      .toLowerCase()
+      .includes(teamFilter.trim().toLowerCase()),
+  );
   const guide = tree.source === "format";
   const unassigned = tree.unassigned || [];
   const participants = participantNames([
@@ -182,7 +181,7 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
           <TabsTrigger value="teams">Teams ({participants.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="tree">
-          <div className="section-heading">
+          <div className="section-heading draw-title">
             <h2>
               {guide
                 ? "Format guide"
@@ -192,17 +191,20 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
                     ? "Match schedule"
                     : "Published rounds"}
             </h2>
-            <p>
-              {guide
-                ? "Pairings will appear when the draw is confirmed."
-                : tree.source === "reconstructed"
-                  ? "Every connection follows a recorded winner. Round positions are reconstructed from the complete knockout results."
-                  : tree.source === "schedule"
-                    ? "The schedule is available. Round assignments are pending."
-                    : unassigned.length
-                      ? "Series without confirmed rounds are listed below the draw."
-                      : "Rounds and results follow the published draw."}
-            </p>
+            {(guide ||
+              tree.source === "reconstructed" ||
+              tree.source === "schedule" ||
+              unassigned.length > 0) && (
+              <p>
+                {guide
+                  ? "Pairings will appear when the draw is confirmed."
+                  : tree.source === "reconstructed"
+                    ? "Every connection follows a recorded winner. Round positions are reconstructed from the complete knockout results."
+                    : tree.source === "schedule"
+                      ? "The schedule is available. Round assignments are pending."
+                      : "Series without confirmed rounds are listed below the draw."}
+              </p>
+            )}
           </div>
           {!tree.lanes.length ? (
             <State
@@ -211,11 +213,50 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
             />
           ) : (
             <>
-              <RoundViewport lanes={tree.lanes}>
-                {tree.lanes.map((l) => (
+              <div className="event-draw">
+                {tree.lanes.length > 1 && (
+                  <>
+                    <select
+                      className="stage-select"
+                      aria-label="Tournament stage"
+                      value={activeStage.id}
+                      onChange={(e) => setStage(e.target.value)}
+                    >
+                      {tree.lanes.map((l) => (
+                        <option key={l.id} value={l.id}>
+                          {l.label} (
+                          {l.rounds.reduce((n, r) => n + r.matches.length, 0)})
+                        </option>
+                      ))}
+                    </select>
+                    <div
+                      className="stage-options"
+                      role="group"
+                      aria-label="Tournament stage"
+                    >
+                      {tree.lanes.map((l) => (
+                        <Button
+                          variant={
+                            l.id === activeStage.id ? "default" : "outline"
+                          }
+                          aria-pressed={l.id === activeStage.id}
+                          key={l.id}
+                          onClick={() => setStage(l.id)}
+                        >
+                          {l.label}
+                          <span>
+                            (
+                            {l.rounds.reduce((n, r) => n + r.matches.length, 0)}
+                            )
+                          </span>
+                        </Button>
+                      ))}
+                    </div>
+                  </>
+                )}
+                <RoundViewport key={activeStage.id} lanes={[activeStage]}>
                   <BracketLane
-                    key={l.id}
-                    lane={l}
+                    lane={activeStage}
                     renderSeries={(m) => (
                       <Series
                         match={m}
@@ -227,8 +268,8 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
                       />
                     )}
                   />
-                ))}
-              </RoundViewport>
+                </RoundViewport>
+              </div>
             </>
           )}
           {!!unassigned.length && (
@@ -255,11 +296,28 @@ function EventDetail({ event, data }: { event: Event; data: DeskData }) {
           )}
         </TabsContent>
         <TabsContent value="matches">
+          {matches.length > 6 && (
+            <div className="directory-tools">
+              <SearchField
+                label="Find a team or round"
+                value={teamFilter}
+                onChange={findTeam}
+              />
+              <span role="status">
+                {visibleMatches.length} of {matches.length} series
+              </span>
+            </div>
+          )}
           <div className="match-grid">
-            {matches.length ? (
-              matches.map((m) => (
-                <Series key={m.match_id} match={m} data={data} />
+            {visibleMatches.length ? (
+              visibleMatches.map((m) => (
+                <Series key={m.match_id} match={m} data={data} showRound />
               ))
+            ) : teamFilter ? (
+              <State
+                title="No matching series"
+                description="Try another team or round."
+              />
             ) : (
               <State
                 title="No published matches yet"
@@ -314,8 +372,10 @@ export function EventList({ data }: { data: DeskData }) {
   const rows = unique
     .filter(
       (e) =>
-        e.name.toLowerCase().includes(query.toLowerCase()) &&
-        eventPhase(e) === filter,
+        [e.name, e.location]
+          .join(" ")
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()) && eventPhase(e) === filter,
     )
     .sort((a, b) => {
       if (filter === "archive")
@@ -367,24 +427,23 @@ export function EventList({ data }: { data: DeskData }) {
             )}
           </TabsList>
         </Tabs>
-        <Field className="search-field">
-          <FieldLabel className="sr-only" htmlFor="event-search">
-            Search events
-          </FieldLabel>
-          <div className="search-input">
-            <Search aria-hidden="true" />
-            <Input
-              id="event-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find a tournament"
-            />
-          </div>
-        </Field>
+        <SearchField
+          label="Search events"
+          id="event-search"
+          value={query}
+          onChange={setQuery}
+          placeholder="Find a tournament"
+        />
       </div>
       <div className="event-list">
         {rows.map((e) => {
-          const field = participantNames(e.participants || []);
+          const field = participantNames([
+            ...(e.participants || []),
+            ...eventMatches(e, data).flatMap((m) => [
+              m.team1_name,
+              m.team2_name,
+            ]),
+          ]);
           const past = eventPhase(e) === "archive";
           return (
             <Link
@@ -413,7 +472,9 @@ export function EventList({ data }: { data: DeskData }) {
                 <p>
                   {e.product_tier === "tier_2" ? "Tier 2" : "Tier 1"}
                   {e.format?.label &&
-                  !/event schedule|pending/i.test(e.format.label)
+                  !/event schedule|pending|^(grand )?final$/i.test(
+                    e.format.label,
+                  )
                     ? " · " + e.format.label
                     : ""}
                 </p>
@@ -426,21 +487,25 @@ export function EventList({ data }: { data: DeskData }) {
                     />
                   ))}
                   <span>
-                    {field.length ? `${field.length} teams` : "Field pending"}
+                    {field.length
+                      ? `${field.length} teams`
+                      : past
+                        ? "Teams unavailable"
+                        : "Field pending"}
                   </span>
                 </div>
               </div>
               <div className="event-state">
                 <span>
                   {past
-                    ? "Archived event"
+                    ? "Archived"
                     : e.status === "finished"
                       ? "Finished in source"
                       : e.start_date && Date.parse(e.start_date) > Date.now()
                         ? "Upcoming"
                         : "Status not confirmed"}
                 </span>
-                <span>{e.location || "Location pending"}</span>
+                {e.location && <span>{e.location}</span>}
               </div>
               <ArrowUpRight className="event-arrow" aria-hidden="true" />
             </Link>

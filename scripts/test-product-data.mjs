@@ -346,3 +346,7 @@ assert.equal(
 assert.ok(
   desk.matchPriority({ ...match, starts_at: "2020-01-01", status: "live" }) > 3,
 );
+
+assert.equal(desk.timeLabel("2026-03-30"), "Time pending");
+assert.equal(desk.matchPriority({ ...match, status: "delayed" }), 4);
+assert.equal(desk.probability({ ...match, status: "delayed" }), null);

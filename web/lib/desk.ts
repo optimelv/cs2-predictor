@@ -87,6 +87,7 @@ export interface Player {
   };
   map_profile?: {
     map_name: string;
+    last_date?: string;
     average_rating?: number;
     maps?: number;
     average_adr?: number;
@@ -104,6 +105,7 @@ export interface TeamRating {
   ranking_date?: string;
 }
 export interface Snapshot {
+  major_projection?: { event_id?: string; event_name?: string };
   generated_at_utc?: string;
   coverage: {
     events: Event[];
@@ -198,7 +200,7 @@ export const isFinal = (m: Match) =>
   /^(finished|completed|ended|final|locked)$/i.test(m.status || "");
 export const probability = (m: Match) => {
   if (
-    /cancelled|canceled|postponed/i.test(m.status || "") ||
+    /cancelled|canceled|postponed|delayed/i.test(m.status || "") ||
     m.model_coverage === "limited"
   )
     return null;
@@ -221,11 +223,11 @@ export const dateLabel = (s?: string) =>
       }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T12:00:00" : s))
     : "Date to be announced";
 export const timeLabel = (s?: string) =>
-  s && Number.isFinite(Date.parse(s))
+  s && !/^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
     ? new Intl.DateTimeFormat("en-GB", {
         hour: "2-digit",
         minute: "2-digit",
-      }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T12:00:00" : s))
+      }).format(new Date(s))
     : "Time pending";
 export function sourceAge(stamp?: string, now = Date.now()) {
   const v = Date.parse(stamp || "");
@@ -242,7 +244,7 @@ export function matchState(m: Match, now = Date.now()) {
 export function matchPriority(m: Match, now = Date.now()) {
   if (m.status === "live" && !(Date.parse(m.starts_at || "") < now - 86400000))
     return 0;
-  if (/cancelled|canceled|postponed/i.test(m.status || "")) return 4;
+  if (/cancelled|canceled|postponed|delayed/i.test(m.status || "")) return 4;
   if (isFinal(m)) return 3;
   return Date.parse(m.starts_at || "") >= now - 86400000 ? 1 : 5;
 }
@@ -320,6 +322,12 @@ export function allMatches(data: DeskData) {
     data.snapshot.upcoming_predictions || [],
     data.snapshot.coverage.daily_matches,
   );
+}
+export function simulatorPath(data: DeskData | null) {
+  const id = data?.snapshot.major_projection?.event_id;
+  return id
+    ? "/legacy.html?event=" + encodeURIComponent(id) + "#featured"
+    : "/legacy.html#featured";
 }
 export const canonicalEventId = (id?: string) =>
   id ? (eventAliases as Record<string, string>)[id] || id : undefined;
