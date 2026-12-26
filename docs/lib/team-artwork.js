@@ -24,9 +24,10 @@ const alternate = {
   "aurora gaming": "aurora",
 };
 
+const vectors = new Set(["mouz", "natus_vincere", "furia", "liquid", "astralis", "sinners"]);
 export function bundledCrest(key) {
   const file = alternate[key] || key.replaceAll(" ", "_");
   return logoFiles.has(file)
-    ? "/assets/logos/" + file + (file === "sinners" ? ".svg" : ".png")
+    ? "/assets/logos/" + file + (vectors.has(file) ? ".svg" : ".png")
     : undefined;
 }

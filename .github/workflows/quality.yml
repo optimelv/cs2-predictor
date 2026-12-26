@@ -45,6 +45,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify map and player reports offline
+        run: python scripts/test_scorecards.py
+
       - name: Install model and worker test dependencies
         run: python -m pip install --disable-pip-version-check numpy scikit-learn lxml pip-audit -r infra/oracle/worker/requirements.txt
 

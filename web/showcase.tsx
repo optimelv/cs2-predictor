@@ -1,3 +1,4 @@
+import { PlayerTiles } from "@/components/lineup";
 import { Scoreboard, MapResults } from "@/components/scoreboard";
 import { MatchRow } from "@/components/match-row";
 import { useState } from "react";
@@ -473,14 +474,36 @@ export function Showcase() {
             <h3>Don't</h3>
             <p>
               Call an old sample current, use 0 for a missing score, advance a
-              predicted winner as a real result, or flatten artwork with
-              brightness filters.
+              predicted winner as a real result, or crop an emblem to fit a
+              square.
             </p>
           </div>
         </div>
       </section>
       <section data-testid="product-specimens">
         <h2>Product geometry and boundary states</h2>
+        <section className="series-summary match-lineups">
+          <h3>Recorded lineup</h3>
+          <p className="subline">
+            Five fictional players. Zero and unavailable stats stay distinct.
+            Scroll horizontally on small screens.
+          </p>
+          <PlayerTiles
+            label="Sample lineup"
+            members={["Pilot", "SecondPlayer", "Three", "South", "Last"].map(
+              (nickname) => ({ nickname, player_id: "" }),
+            )}
+            lines={["Pilot", "SecondPlayer", "Three", "South", "Last"].map(
+              (nickname, i) => ({
+                nickname,
+                kills: i * 4,
+                deaths: 12,
+                assists: i === 2 ? null : i,
+                adr: i === 3 ? null : i * 26.1,
+              }),
+            )}
+          />
+        </section>
         <Scoreboard match={specimen} data={null} />
         <MapResults
           match={specimen}

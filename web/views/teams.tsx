@@ -6,11 +6,10 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpDown,
-  ExternalLink,
   UsersRound,
 } from "lucide-react";
 import { rosterFor } from "@/lib/roster";
-import { Portrait } from "@/components/portrait";
+import { PlayerTiles } from "@/components/lineup";
 import { MatchRow } from "@/components/match-row";
 import { SearchField } from "@/components/search-field";
 import { Button } from "@/components/ui/button";
@@ -185,22 +184,13 @@ function Roster({ name, data }: { name: string; data: DeskData }) {
                   : "Team roster"}
           </h2>
           <p>
-            {source ? (
-              <a href={source} target="_blank" rel="noopener noreferrer">
-                {label} ↗
-              </a>
-            ) : (
-              label
-            )}
+            {label}
             {asOf ? " as of " + dateLabel(asOf) : ""}
           </p>
         </div>
         {coach && (
-          <a
+          <span
             className="coach-link"
-            href={coach[1]}
-            target="_blank"
-            rel="noopener noreferrer"
             title={"Coach record, " + dateLabel(coach[2])}
           >
             <UsersRound />
@@ -208,38 +198,11 @@ function Roster({ name, data }: { name: string; data: DeskData }) {
               ? "Coach"
               : "Singapore 2026 coach"}{" "}
             <strong>{coach[0]}</strong>
-            <ExternalLink />
-          </a>
+          </span>
         )}
       </div>
       {members.length ? (
-        <ul className="roster-five" aria-label="Players">
-          {members.map((p, i) => {
-            const content = (
-              <>
-                <Portrait player={p} />
-                <span className="roster-name">
-                  <bdi>{p.nickname}</bdi>
-                  {p.player_id && <ArrowRight />}
-                </span>
-              </>
-            );
-            return (
-              <li key={p.nickname + i}>
-                {p.player_id ? (
-                  <Link
-                    className="roster-member"
-                    to={"/players/" + encodeURIComponent(p.player_id)}
-                  >
-                    {content}
-                  </Link>
-                ) : (
-                  <div className="roster-member">{content}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <PlayerTiles members={members} label="Players" />
       ) : (
         <p className="subline">
           There is no verified roster for this team yet.

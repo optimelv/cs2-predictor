@@ -118,6 +118,24 @@ export function mergeHistoryMatches(snapshot, incomingMatches = []) {
       // A corrected score can invalidate the previous map sequence.
       for (const key of ["maps", "game_results", "map_source"]) delete existing[key];
     }
+    // A previous box score is only valid for the same map sequence and sides.
+    const changedMaps = match.maps?.length && (match.maps.length !== existing.maps?.length
+      || match.maps.some((m,i) => ["map_name","score1","score2"].some(k => m[k] !== existing.maps[i][k])));
+    const changedLineup = ["team1","team2"].some(s => match.lineups?.[s]?.length
+      && JSON.stringify(match.lineups[s]) !== JSON.stringify(existing.lineups?.[s]));
+    const changedWinners = match.game_results?.length && existing.game_results?.length
+      && (match.game_results.length!==existing.game_results.length
+        || match.game_results.some((g) => g.winner_name !== existing.game_results.find((r)=>r.position===g.position)?.winner_name));
+    if (changedWinners || match.forfeit) {
+      for (const k of ["maps","map_source","game_results"]) delete existing[k];
+    }
+    if (existing.box_scores && (!existing.maps?.length || changedMaps || changedLineup)) {
+      if (existing.lineup_source === existing.box_scores.source) {
+        delete existing.lineups;
+        delete existing.lineup_source;
+      }
+      delete existing.box_scores;
+    }
     if (match.maps?.length && !match.map_source) delete existing.map_source;
     if (match.lineups?.team1?.length && match.lineups?.team2?.length && !match.lineup_source) delete existing.lineup_source;
     if (match.forfeit || (existing.forecast && !(Date.parse(existing.forecast.recorded_at) < Date.parse(match.starts_at || existing.starts_at)))) delete existing.forecast;

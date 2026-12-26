@@ -11,7 +11,21 @@ import {
 } from "../../docs/lib/snapshot.js";
 import { mergePlayerProfile } from "../../docs/lib/player-history.js";
 
+export interface PlayerLine {
+  nickname: string;
+  kills: number;
+  deaths: number;
+  assists: number | null;
+  adr: number | null;
+}
+export type PlayerBox = { team1: PlayerLine[]; team2: PlayerLine[] };
 export interface Match {
+  box_scores?: {
+    source: string;
+    by_map: (PlayerBox | null)[];
+    series?: PlayerBox;
+  };
+  player_maps?: (PlayerLine & { map_name: string; position: number })[];
   match_id: string;
   event_id?: string;
   event_name: string;
@@ -125,6 +139,15 @@ export interface Snapshot {
     daily_matches: Match[];
     last_verified_utc?: string;
     fixture_provider?: string;
+    reports?: {
+      through?: string;
+      series: number;
+      complete: number;
+      maps: number;
+      playerMaps: number;
+      playerSeries: number;
+      forecasts: number;
+    };
     vrs?: {
       as_of?: string;
       teams?: {
@@ -183,6 +206,13 @@ export interface DeskData {
   assets: Record<string, { logo_url?: string }>;
   warnings: string[];
   profilesRequested?: boolean;
+  identitiesRequested?: boolean;
+  participants?: {
+    team_name: string;
+    nickname: string;
+    label: string;
+    asOf: string;
+  }[];
   feedUnavailable?: boolean;
   pollAfterMs?: number;
 }
@@ -437,14 +467,20 @@ export function eventMatches(e: Event, data: DeskData) {
 export async function loadDesk(
   signal: AbortSignal,
   includeProfiles = true,
+  includeIdentities = false,
 ): Promise<DeskData> {
   const results = await Promise.allSettled([
     json("/next/desk.json", signal),
     includeProfiles
       ? json("/data/players.json", signal)
-      : Promise.resolve({ players: [] }),
+      : includeIdentities
+        ? json("/next/identities.json", signal)
+        : Promise.resolve({ players: [] }),
     json("/data/team-assets.json", signal),
     json("/data/circuit.json", signal),
+    includeProfiles || includeIdentities
+      ? json("/next/participant-index.json", signal)
+      : Promise.resolve([]),
   ]);
   const raw = results[0].status === "fulfilled" ? results[0].value : null;
   if (
@@ -497,6 +533,18 @@ export async function loadDesk(
       upcoming_predictions: matches(raw.upcoming_predictions),
     } as Snapshot,
     profilesRequested: includeProfiles,
+    identitiesRequested: includeIdentities || includeProfiles,
+    participants:
+      results[4].status === "fulfilled" && Array.isArray(results[4].value)
+        ? results[4].value.filter(
+            (p) =>
+              p &&
+              typeof p.team_name === "string" &&
+              typeof p.nickname === "string" &&
+              typeof p.label === "string" &&
+              typeof p.asOf === "string",
+          )
+        : undefined,
     players:
       record(profiles) && Array.isArray(profiles.players)
         ? profiles.players
@@ -606,7 +654,12 @@ export function mergeDesk(
   incoming: DeskData,
 ): DeskData {
   if (!current) return incoming;
-  const byId = new Map(current.players.map((p) => [p.player_id, p]));
+  // Lightweight identity records must never be treated as full profiles after a failed route transition.
+  const loadingDetails =
+    incoming.profilesRequested && !current.profilesRequested;
+  const byId = new Map(
+    (loadingDetails ? [] : current.players).map((p) => [p.player_id, p]),
+  );
   for (const p of incoming.players)
     byId.set(p.player_id, {
       ...mergePlayerProfile(byId.get(p.player_id), p),
@@ -622,6 +675,7 @@ export function mergeDesk(
   return {
     ...incoming,
     circuit: incoming.circuit ?? current.circuit,
+    participants: incoming.participants ?? current.participants,
     snapshot,
     players: [...byId.values()],
     assets: { ...current.assets, ...incoming.assets },

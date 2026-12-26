@@ -1,5 +1,6 @@
 import { organization } from "../../docs/lib/club-aliases.js";
 import type { DeskData, Player } from "./desk";
+import extraPhotos from "../../docs/data/portrait-index.json";
 
 // URLs only. Club and player identities were matched on the linked roster or player pages.
 // Never take a name match on another team as a player ID.
@@ -290,12 +291,20 @@ const portraits: Record<string, [string, string]> = {
     "https://blast.tv/cs/team/15189efb/9z",
   ],
 };
+// The photo directory is keyed by both the team and the nickname. A directory
+// thumbnail is a fallback after the original team or provider photograph.
+export function extraPortrait(player: Player) {
+  const key =
+    organization(player.team_name) + "|" + player.nickname.toLowerCase();
+  const pair = (extraPhotos as Record<string, string[]>)[key];
+  return pair ? { src: pair[0], source: pair[1] } : undefined;
+}
 export function rosterPortrait(player: Player) {
   const pair =
     portraits[
       organization(player.team_name) + "|" + player.nickname.toLowerCase()
     ];
-  return pair ? { src: pair[0], source: pair[1] } : undefined;
+  return pair ? { src: pair[0], source: pair[1] } : extraPortrait(player);
 }
 type Entry = {
   members: string[];
@@ -418,6 +427,20 @@ export function rosterDirectory(data: DeskData) {
   for (const [club, name] of names) {
     for (const player of rosterFor(data, name, byClub.get(club) ?? []).members)
       if (player.roster) additional.set(player.player_id, player);
+  }
+  for (const row of data.participants || []) {
+    const club = organization(row.team_name);
+    const nick = row.nickname.toLowerCase();
+    if (byClub.get(club)?.some((p) => p.nickname.toLowerCase() === nick))
+      continue;
+    const id = "roster:" + club + ":" + nick;
+    if (!additional.has(id))
+      additional.set(id, {
+        player_id: id,
+        nickname: row.nickname,
+        team_name: row.team_name,
+        roster: { label: row.label, asOf: row.asOf },
+      });
   }
   return [...data.players, ...additional.values()];
 }

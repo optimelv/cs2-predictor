@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Portrait } from "@/components/portrait";
+import { eventLine, majorDate, majorEvent, majorMetrics } from "@/lib/major";
 import { dateLabel, number, type Player } from "@/lib/data";
 import { comparePlayerProfiles } from "../../docs/lib/player-compare.js";
 
@@ -107,6 +108,7 @@ export function Comparison({
   editing: number | null;
 }) {
   const ids = players.map((p) => p.player_id);
+  const [a, b] = players.map(eventLine);
   const read =
     players.length === 2 ? comparePlayerProfiles(players[0], players[1]) : null;
   const dateNotes = (traits = false) => (
@@ -187,12 +189,31 @@ export function Comparison({
         )}
       </div>
       {read && editing === null && (
-        <Tabs defaultValue="summary">
+        <Tabs key={String(!!a && !!b)} defaultValue="summary">
           <TabsList aria-label="Comparison stats">
             <TabsTrigger value="summary">Overview</TabsTrigger>
             <TabsTrigger value="style">Playing style</TabsTrigger>
             <TabsTrigger value="maps">Maps</TabsTrigger>
+            {a && b && <TabsTrigger value="major">Singapore</TabsTrigger>}
           </TabsList>
+          {a && b && (
+            <TabsContent value="major">
+              <Matrix
+                players={players}
+                caption={majorEvent}
+                rows={majorMetrics.map(([key, label, digits]) => ({
+                  label,
+                  left: a[key],
+                  right: b[key],
+                  digits,
+                }))}
+              />
+              <p className="compare-note">
+                {majorEvent} through {dateLabel(majorDate)}. Both players are
+                shown for this tournament only.
+              </p>
+            </TabsContent>
+          )}
           <TabsContent value="summary">
             {dateNotes()}
             <Matrix

@@ -23,6 +23,7 @@ import {
 import { readLocal } from "@/lib/storage";
 import { FollowProvider } from "@/components/follow";
 import "./styles.css";
+import "./reports.css";
 const Home = lazy(() =>
   import("@/views/home").then((m) => ({ default: m.Home })),
 );
@@ -114,9 +115,8 @@ function RouteFocus() {
 }
 function App() {
   const { pathname } = useLocation();
-  const needsProfiles = /^\/(?:players|teams\/|evidence|matches\/)/.test(
-    pathname,
-  );
+  const needsProfiles = /^\/(?:players|evidence)/.test(pathname);
+  const needsIdentities = /^\/(?:teams|history|matches)\//.test(pathname);
   const [dark, setDark] = useState(
     () => readLocal<string>("strikesignal.next.theme", "dark") !== "light",
   );
@@ -125,7 +125,9 @@ function App() {
   const [loading, setLoading] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const loaded = useRef<DeskData | null>(null);
-  const waitingForProfiles = needsProfiles && !data?.profilesRequested;
+  const waitingForProfiles =
+    (needsProfiles && !data?.profilesRequested) ||
+    (needsIdentities && !data?.identitiesRequested && !data?.profilesRequested);
   const [clock, setClock] = useState(Date.now());
   async function refresh() {
     if (controller.current) return;
@@ -135,10 +137,12 @@ function App() {
     setLoading(true);
     // Fetch profiles when an opened route actually needs them.
     const withProfiles = needsProfiles || !!loaded.current?.profilesRequested;
+    const withIdentities =
+      needsIdentities || !!loaded.current?.identitiesRequested;
     try {
       let incoming = mergeDesk(
         loaded.current,
-        await loadDesk(request.signal, withProfiles),
+        await loadDesk(request.signal, withProfiles, withIdentities),
       );
       if (request.signal.aborted) return;
       loaded.current = incoming;
@@ -161,6 +165,7 @@ function App() {
           loaded.current = {
             ...loaded.current,
             profilesRequested: withProfiles,
+            identitiesRequested: withIdentities,
             feedUnavailable: true,
           };
           setData(loaded.current);
@@ -204,7 +209,7 @@ function App() {
       window.removeEventListener("online", wake);
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [data?.pollAfterMs, needsProfiles]);
+  }, [data?.pollAfterMs, needsProfiles, needsIdentities]);
   useEffect(() => {
     document.documentElement.classList.add("theme-switching");
     document.documentElement.classList.toggle("dark", dark);

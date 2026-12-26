@@ -5,13 +5,7 @@ import { Button } from "./ui/button";
 import { MatchRow } from "./match-row";
 import { type DeskData, type Player, type Match } from "@/lib/data";
 
-export function Appearances({
-  player,
-  data,
-}: {
-  player: Player;
-  data: DeskData;
-}) {
+export function useAppearances(player: Player) {
   const [records, setRecords] = useState<Match[]>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
@@ -53,6 +47,19 @@ export function Appearances({
       });
     return () => ctl.abort();
   }, [player.nickname, team, attempt]);
+  return { records, failed, retry, total, limit, extend };
+}
+export function Appearances({
+  player,
+  data,
+  view,
+}: {
+  player: Player;
+  data: DeskData;
+  view: ReturnType<typeof useAppearances>;
+}) {
+  const { records, failed, retry, total, limit, extend } = view;
+  const team = player.team_name;
   if (!team || (!player.roster && records?.length === 0)) return null;
   return (
     <section className="appearances">

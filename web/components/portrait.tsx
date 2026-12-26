@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { rosterPortrait } from "@/lib/roster";
+import { rosterPortrait, extraPortrait } from "@/lib/roster";
 import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { type Player } from "@/lib/data";
@@ -18,15 +18,19 @@ export function Portrait({ player }: { player: Player }) {
   const file = bundledPortraits[player.player_id];
   const [failed, setFailed] = useState<string[]>([]);
   const ref = rosterPortrait(player);
+  const alternate = extraPortrait(player)?.src;
   const src = [
     file ? "/assets/players/" + file : undefined,
-    ref?.src,
+    ref?.src?.includes("/media/avatars/") ? undefined : ref?.src,
     player.provider_image,
+    alternate,
     playerPortraitFor(player)?.src,
   ].find((candidate) => !!candidate && !failed.includes(candidate));
   return (
     <Avatar
       className="player-portrait"
+      data-thumbnail={src?.includes("/media/avatars/") || undefined}
+      aria-hidden="true"
       data-bundled={src?.startsWith("/assets/players/") ?? false}
     >
       {src && (

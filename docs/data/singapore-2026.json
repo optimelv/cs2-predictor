@@ -1,0 +1,1351 @@
+{
+  "event": "PGL Major Singapore 2026",
+  "end_date": "2026-12-13",
+  "source": "https://www.cs2majors.com/singapore-2026/",
+  "teams": {
+    "100 thieves": [
+      {
+        "nickname": "poiii",
+        "maps": 25,
+        "kills": 377,
+        "kd": 1.18,
+        "adr": 76.4,
+        "rating": 1.14
+      },
+      {
+        "nickname": "dev1ce",
+        "maps": 25,
+        "kills": 349,
+        "kd": 1.12,
+        "adr": 73.3,
+        "rating": 1.11
+      },
+      {
+        "nickname": "sirah",
+        "maps": 25,
+        "kills": 346,
+        "kd": 1.04,
+        "adr": 68.5,
+        "rating": 1.01
+      },
+      {
+        "nickname": "Gizmy",
+        "maps": 25,
+        "kills": 324,
+        "kd": 0.9,
+        "adr": 71.5,
+        "rating": 0.99
+      },
+      {
+        "nickname": "rain",
+        "maps": 25,
+        "kills": 323,
+        "kd": 0.97,
+        "adr": 70.9,
+        "rating": 1.05
+      }
+    ],
+    "1win": [
+      {
+        "nickname": "fame",
+        "maps": 23,
+        "kills": 336,
+        "kd": 1.02,
+        "adr": 69.4,
+        "rating": 1.09
+      },
+      {
+        "nickname": "Ax1Le",
+        "maps": 23,
+        "kills": 332,
+        "kd": 0.99,
+        "adr": 77.3,
+        "rating": 1.09
+      },
+      {
+        "nickname": "ArtFr0st",
+        "maps": 23,
+        "kills": 328,
+        "kd": 1.26,
+        "adr": 64.9,
+        "rating": 1.05
+      },
+      {
+        "nickname": "nafany",
+        "maps": 23,
+        "kills": 300,
+        "kd": 0.83,
+        "adr": 68.1,
+        "rating": 0.97
+      },
+      {
+        "nickname": "BELCHONOKK",
+        "maps": 23,
+        "kills": 293,
+        "kd": 0.82,
+        "adr": 68.4,
+        "rating": 0.93
+      }
+    ],
+    "9z": [
+      {
+        "nickname": "HUASOPEEK",
+        "maps": 7,
+        "kills": 102,
+        "kd": 1.02,
+        "adr": 84.1,
+        "rating": 1.27
+      },
+      {
+        "nickname": "luchov",
+        "maps": 7,
+        "kills": 101,
+        "kd": 0.97,
+        "adr": 87.2,
+        "rating": 1.21
+      },
+      {
+        "nickname": "history",
+        "maps": 7,
+        "kills": 86,
+        "kd": 0.98,
+        "adr": 64.7,
+        "rating": 0.93
+      },
+      {
+        "nickname": "dgt",
+        "maps": 7,
+        "kills": 84,
+        "kd": 0.99,
+        "adr": 65.2,
+        "rating": 0.98
+      },
+      {
+        "nickname": "max",
+        "maps": 7,
+        "kills": 82,
+        "kd": 0.94,
+        "adr": 64.0,
+        "rating": 1.04
+      }
+    ],
+    "astralis": [
+      {
+        "nickname": "phzy",
+        "maps": 14,
+        "kills": 222,
+        "kd": 1.09,
+        "adr": 73.8,
+        "rating": 1.07
+      },
+      {
+        "nickname": "ryu",
+        "maps": 14,
+        "kills": 216,
+        "kd": 1.04,
+        "adr": 76.2,
+        "rating": 1.21
+      },
+      {
+        "nickname": "Staehr",
+        "maps": 14,
+        "kills": 200,
+        "kd": 0.9,
+        "adr": 78.3,
+        "rating": 1.01
+      },
+      {
+        "nickname": "Anlelele",
+        "maps": 14,
+        "kills": 198,
+        "kd": 0.93,
+        "adr": 68.2,
+        "rating": 1.0
+      },
+      {
+        "nickname": "siuhy",
+        "maps": 14,
+        "kills": 154,
+        "kd": 0.67,
+        "adr": 60.8,
+        "rating": 0.82
+      }
+    ],
+    "aurora": [
+      {
+        "nickname": "Wicadia",
+        "maps": 12,
+        "kills": 238,
+        "kd": 1.25,
+        "adr": 80.3,
+        "rating": 1.2
+      },
+      {
+        "nickname": "Jimpphat",
+        "maps": 12,
+        "kills": 199,
+        "kd": 1.16,
+        "adr": 74.6,
+        "rating": 1.13
+      },
+      {
+        "nickname": "XANTARES",
+        "maps": 12,
+        "kills": 175,
+        "kd": 0.89,
+        "adr": 73.8,
+        "rating": 0.97
+      },
+      {
+        "nickname": "woxic",
+        "maps": 12,
+        "kills": 146,
+        "kd": 0.82,
+        "adr": 59.1,
+        "rating": 0.8
+      },
+      {
+        "nickname": "kyxsan",
+        "maps": 12,
+        "kills": 144,
+        "kd": 0.73,
+        "adr": 63.1,
+        "rating": 0.93
+      }
+    ],
+    "bc game": [
+      {
+        "nickname": "Senzu",
+        "maps": 5,
+        "kills": 72,
+        "kd": 0.99,
+        "adr": 86.1,
+        "rating": 1.13
+      },
+      {
+        "nickname": "s1mple",
+        "maps": 5,
+        "kills": 64,
+        "kd": 0.98,
+        "adr": 67.7,
+        "rating": 1.07
+      },
+      {
+        "nickname": "mzinho",
+        "maps": 5,
+        "kills": 50,
+        "kd": 0.76,
+        "adr": 60.4,
+        "rating": 0.89
+      },
+      {
+        "nickname": "Magisk",
+        "maps": 5,
+        "kills": 45,
+        "kd": 0.68,
+        "adr": 52.9,
+        "rating": 0.77
+      },
+      {
+        "nickname": "asap",
+        "maps": 5,
+        "kills": 44,
+        "kd": 0.63,
+        "adr": 58.6,
+        "rating": 0.77
+      }
+    ],
+    "betboom": [
+      {
+        "nickname": "Magnojez",
+        "maps": 11,
+        "kills": 169,
+        "kd": 0.98,
+        "adr": 81.2,
+        "rating": 1.09
+      },
+      {
+        "nickname": "zorte",
+        "maps": 11,
+        "kills": 151,
+        "kd": 1.0,
+        "adr": 68.4,
+        "rating": 1.0
+      },
+      {
+        "nickname": "d1Ledez",
+        "maps": 11,
+        "kills": 140,
+        "kd": 0.88,
+        "adr": 65.1,
+        "rating": 0.99
+      },
+      {
+        "nickname": "Boombl4",
+        "maps": 11,
+        "kills": 134,
+        "kd": 0.79,
+        "adr": 66.9,
+        "rating": 0.93
+      },
+      {
+        "nickname": "s1ren",
+        "maps": 11,
+        "kills": 132,
+        "kd": 0.79,
+        "adr": 66.0,
+        "rating": 0.92
+      }
+    ],
+    "chinggis warriors": [
+      {
+        "nickname": "sk0R",
+        "maps": 8,
+        "kills": 131,
+        "kd": 1.01,
+        "adr": 83.8,
+        "rating": 1.1
+      },
+      {
+        "nickname": "cool4st",
+        "maps": 8,
+        "kills": 126,
+        "kd": 1.05,
+        "adr": 71.5,
+        "rating": 1.06
+      },
+      {
+        "nickname": "tikuak",
+        "maps": 8,
+        "kills": 112,
+        "kd": 0.85,
+        "adr": 68.9,
+        "rating": 0.96
+      },
+      {
+        "nickname": "ROUX",
+        "maps": 8,
+        "kills": 93,
+        "kd": 0.7,
+        "adr": 59.0,
+        "rating": 0.87
+      },
+      {
+        "nickname": "fury5k",
+        "maps": 8,
+        "kills": 90,
+        "kd": 0.68,
+        "adr": 60.7,
+        "rating": 0.81
+      }
+    ],
+    "dendele": [
+      {
+        "nickname": "doc",
+        "maps": 4,
+        "kills": 49,
+        "kd": 0.8,
+        "adr": 76.5,
+        "rating": 0.88
+      },
+      {
+        "nickname": "koala",
+        "maps": 4,
+        "kills": 47,
+        "kd": 0.84,
+        "adr": 70.8,
+        "rating": 1.01
+      },
+      {
+        "nickname": "rdnzao",
+        "maps": 4,
+        "kills": 40,
+        "kd": 0.68,
+        "adr": 65.1,
+        "rating": 0.81
+      },
+      {
+        "nickname": "maxxkor",
+        "maps": 4,
+        "kills": 39,
+        "kd": 0.7,
+        "adr": 54.9,
+        "rating": 0.72
+      },
+      {
+        "nickname": "gafolo",
+        "maps": 4,
+        "kills": 35,
+        "kd": 0.64,
+        "adr": 53.5,
+        "rating": 0.8
+      }
+    ],
+    "eternal fire": [
+      {
+        "nickname": "jottAAA",
+        "maps": 13,
+        "kills": 218,
+        "kd": 1.31,
+        "adr": 85.4,
+        "rating": 1.28
+      },
+      {
+        "nickname": "regali",
+        "maps": 13,
+        "kills": 195,
+        "kd": 1.32,
+        "adr": 72.5,
+        "rating": 1.14
+      },
+      {
+        "nickname": "MisteM",
+        "maps": 13,
+        "kills": 185,
+        "kd": 1.11,
+        "adr": 69.7,
+        "rating": 1.09
+      },
+      {
+        "nickname": "Kvem",
+        "maps": 13,
+        "kills": 174,
+        "kd": 1.04,
+        "adr": 77.2,
+        "rating": 1.11
+      },
+      {
+        "nickname": "soulfly",
+        "maps": 13,
+        "kills": 159,
+        "kd": 0.93,
+        "adr": 68.2,
+        "rating": 1.01
+      }
+    ],
+    "falcons": [
+      {
+        "nickname": "m0NESY",
+        "maps": 10,
+        "kills": 202,
+        "kd": 1.52,
+        "adr": 86.0,
+        "rating": 1.39
+      },
+      {
+        "nickname": "kyousuke",
+        "maps": 10,
+        "kills": 167,
+        "kd": 1.08,
+        "adr": 77.2,
+        "rating": 1.11
+      },
+      {
+        "nickname": "NiKo",
+        "maps": 10,
+        "kills": 139,
+        "kd": 0.9,
+        "adr": 73.0,
+        "rating": 0.97
+      },
+      {
+        "nickname": "TeSeS",
+        "maps": 10,
+        "kills": 119,
+        "kd": 0.81,
+        "adr": 60.9,
+        "rating": 0.91
+      },
+      {
+        "nickname": "karrigan",
+        "maps": 10,
+        "kills": 99,
+        "kd": 0.63,
+        "adr": 52.7,
+        "rating": 0.76
+      }
+    ],
+    "faze": [
+      {
+        "nickname": "frozen",
+        "maps": 6,
+        "kills": 86,
+        "kd": 1.28,
+        "adr": 82.1,
+        "rating": 1.29
+      },
+      {
+        "nickname": "Twistzz",
+        "maps": 6,
+        "kills": 77,
+        "kd": 0.99,
+        "adr": 70.2,
+        "rating": 1.08
+      },
+      {
+        "nickname": "jcobbb",
+        "maps": 6,
+        "kills": 69,
+        "kd": 0.84,
+        "adr": 72.0,
+        "rating": 0.97
+      },
+      {
+        "nickname": "JBOEN",
+        "maps": 6,
+        "kills": 66,
+        "kd": 0.92,
+        "adr": 54.6,
+        "rating": 0.9
+      },
+      {
+        "nickname": "Neityu",
+        "maps": 6,
+        "kills": 66,
+        "kd": 0.88,
+        "adr": 61.8,
+        "rating": 0.89
+      }
+    ],
+    "flyquest": [
+      {
+        "nickname": "nettik",
+        "maps": 13,
+        "kills": 197,
+        "kd": 1.0,
+        "adr": 77.4,
+        "rating": 1.16
+      },
+      {
+        "nickname": "Vexite",
+        "maps": 13,
+        "kills": 188,
+        "kd": 0.93,
+        "adr": 74.4,
+        "rating": 1.1
+      },
+      {
+        "nickname": "jks",
+        "maps": 13,
+        "kills": 174,
+        "kd": 0.97,
+        "adr": 65.8,
+        "rating": 1.09
+      },
+      {
+        "nickname": "INS",
+        "maps": 13,
+        "kills": 160,
+        "kd": 0.86,
+        "adr": 63.9,
+        "rating": 0.95
+      },
+      {
+        "nickname": "aliStair",
+        "maps": 13,
+        "kills": 149,
+        "kd": 0.8,
+        "adr": 55.9,
+        "rating": 0.87
+      }
+    ],
+    "furia": [
+      {
+        "nickname": "molodoy",
+        "maps": 16,
+        "kills": 310,
+        "kd": 1.73,
+        "adr": 89.7,
+        "rating": 1.44
+      },
+      {
+        "nickname": "KSCERATO",
+        "maps": 16,
+        "kills": 249,
+        "kd": 1.39,
+        "adr": 80.3,
+        "rating": 1.34
+      },
+      {
+        "nickname": "FalleN",
+        "maps": 16,
+        "kills": 220,
+        "kd": 1.02,
+        "adr": 69.6,
+        "rating": 1.09
+      },
+      {
+        "nickname": "YEKINDAR",
+        "maps": 16,
+        "kills": 203,
+        "kd": 0.85,
+        "adr": 77.4,
+        "rating": 0.96
+      },
+      {
+        "nickname": "yuurih",
+        "maps": 16,
+        "kills": 191,
+        "kd": 1.09,
+        "adr": 63.9,
+        "rating": 1.0
+      }
+    ],
+    "fut": [
+      {
+        "nickname": "dem0n",
+        "maps": 13,
+        "kills": 221,
+        "kd": 1.28,
+        "adr": 82.4,
+        "rating": 1.28
+      },
+      {
+        "nickname": "xfl0ud",
+        "maps": 13,
+        "kills": 187,
+        "kd": 1.09,
+        "adr": 71.1,
+        "rating": 1.18
+      },
+      {
+        "nickname": "Krabeni",
+        "maps": 13,
+        "kills": 185,
+        "kd": 0.99,
+        "adr": 78.8,
+        "rating": 1.09
+      },
+      {
+        "nickname": "dziugss",
+        "maps": 13,
+        "kills": 179,
+        "kd": 1.02,
+        "adr": 76.3,
+        "rating": 1.09
+      },
+      {
+        "nickname": "SunPayus",
+        "maps": 13,
+        "kills": 174,
+        "kd": 1.18,
+        "adr": 65.6,
+        "rating": 1.08
+      }
+    ],
+    "g2": [
+      {
+        "nickname": "HeavyGod",
+        "maps": 21,
+        "kills": 339,
+        "kd": 1.12,
+        "adr": 82.0,
+        "rating": 1.25
+      },
+      {
+        "nickname": "r1nkle",
+        "maps": 21,
+        "kills": 312,
+        "kd": 1.13,
+        "adr": 67.9,
+        "rating": 1.11
+      },
+      {
+        "nickname": "matys",
+        "maps": 21,
+        "kills": 302,
+        "kd": 0.97,
+        "adr": 72.4,
+        "rating": 1.08
+      },
+      {
+        "nickname": "NertZ",
+        "maps": 21,
+        "kills": 285,
+        "kd": 0.9,
+        "adr": 71.8,
+        "rating": 1.0
+      },
+      {
+        "nickname": "huNter-",
+        "maps": 21,
+        "kills": 278,
+        "kd": 0.83,
+        "adr": 71.5,
+        "rating": 0.94
+      }
+    ],
+    "heroic": [
+      {
+        "nickname": "Chr1zN",
+        "maps": 8,
+        "kills": 110,
+        "kd": 1.08,
+        "adr": 81.6,
+        "rating": 1.15
+      },
+      {
+        "nickname": "nilo",
+        "maps": 8,
+        "kills": 107,
+        "kd": 1.08,
+        "adr": 73.5,
+        "rating": 1.09
+      },
+      {
+        "nickname": "Martinez",
+        "maps": 8,
+        "kills": 105,
+        "kd": 1.15,
+        "adr": 65.8,
+        "rating": 1.03
+      },
+      {
+        "nickname": "Brollan",
+        "maps": 8,
+        "kills": 103,
+        "kd": 0.93,
+        "adr": 75.0,
+        "rating": 1.02
+      },
+      {
+        "nickname": "susp",
+        "maps": 8,
+        "kills": 101,
+        "kd": 1.0,
+        "adr": 72.6,
+        "rating": 1.07
+      }
+    ],
+    "imperial": [
+      {
+        "nickname": "saadzin",
+        "maps": 14,
+        "kills": 234,
+        "kd": 1.4,
+        "adr": 72.3,
+        "rating": 1.22
+      },
+      {
+        "nickname": "decenty",
+        "maps": 14,
+        "kills": 216,
+        "kd": 1.05,
+        "adr": 73.6,
+        "rating": 1.02
+      },
+      {
+        "nickname": "noway",
+        "maps": 14,
+        "kills": 195,
+        "kd": 0.92,
+        "adr": 60.0,
+        "rating": 0.96
+      },
+      {
+        "nickname": "VINI",
+        "maps": 14,
+        "kills": 188,
+        "kd": 0.84,
+        "adr": 74.7,
+        "rating": 1.01
+      },
+      {
+        "nickname": "chelo",
+        "maps": 14,
+        "kills": 184,
+        "kd": 0.8,
+        "adr": 65.7,
+        "rating": 0.9
+      }
+    ],
+    "legacy": [
+      {
+        "nickname": "dumau",
+        "maps": 13,
+        "kills": 244,
+        "kd": 1.19,
+        "adr": 87.4,
+        "rating": 1.26
+      },
+      {
+        "nickname": "latto",
+        "maps": 13,
+        "kills": 214,
+        "kd": 1.09,
+        "adr": 76.3,
+        "rating": 1.11
+      },
+      {
+        "nickname": "try",
+        "maps": 13,
+        "kills": 192,
+        "kd": 1.05,
+        "adr": 67.2,
+        "rating": 0.96
+      },
+      {
+        "nickname": "arT",
+        "maps": 13,
+        "kills": 180,
+        "kd": 0.81,
+        "adr": 64.8,
+        "rating": 0.9
+      },
+      {
+        "nickname": "ksloks",
+        "maps": 13,
+        "kills": 174,
+        "kd": 0.84,
+        "adr": 61.7,
+        "rating": 0.89
+      }
+    ],
+    "liquid": [
+      {
+        "nickname": "EliGE",
+        "maps": 11,
+        "kills": 167,
+        "kd": 0.99,
+        "adr": 77.1,
+        "rating": 1.11
+      },
+      {
+        "nickname": "Jorko",
+        "maps": 11,
+        "kills": 161,
+        "kd": 1.1,
+        "adr": 73.0,
+        "rating": 1.08
+      },
+      {
+        "nickname": "malbsMd",
+        "maps": 11,
+        "kills": 161,
+        "kd": 0.95,
+        "adr": 72.4,
+        "rating": 1.06
+      },
+      {
+        "nickname": "NAF",
+        "maps": 11,
+        "kills": 150,
+        "kd": 1.04,
+        "adr": 74.1,
+        "rating": 1.11
+      },
+      {
+        "nickname": "JT",
+        "maps": 11,
+        "kills": 120,
+        "kd": 0.76,
+        "adr": 61.2,
+        "rating": 0.91
+      }
+    ],
+    "lynn vision": [
+      {
+        "nickname": "Starry",
+        "maps": 11,
+        "kills": 159,
+        "kd": 1.07,
+        "adr": 75.8,
+        "rating": 1.1
+      },
+      {
+        "nickname": "westmelon",
+        "maps": 11,
+        "kills": 125,
+        "kd": 0.76,
+        "adr": 66.5,
+        "rating": 0.94
+      },
+      {
+        "nickname": "EmiliaQAQ",
+        "maps": 11,
+        "kills": 124,
+        "kd": 0.81,
+        "adr": 61.8,
+        "rating": 0.92
+      },
+      {
+        "nickname": "z4kr",
+        "maps": 11,
+        "kills": 123,
+        "kd": 0.83,
+        "adr": 63.8,
+        "rating": 0.89
+      },
+      {
+        "nickname": "C4LLM3SU3",
+        "maps": 11,
+        "kills": 121,
+        "kd": 0.75,
+        "adr": 64.4,
+        "rating": 0.81
+      }
+    ],
+    "m80": [
+      {
+        "nickname": "Swisher",
+        "maps": 9,
+        "kills": 119,
+        "kd": 0.92,
+        "adr": 77.4,
+        "rating": 1.12
+      },
+      {
+        "nickname": "JBa",
+        "maps": 9,
+        "kills": 117,
+        "kd": 0.98,
+        "adr": 74.5,
+        "rating": 1.13
+      },
+      {
+        "nickname": "Lake",
+        "maps": 9,
+        "kills": 101,
+        "kd": 0.81,
+        "adr": 60.8,
+        "rating": 0.88
+      },
+      {
+        "nickname": "slaxz-",
+        "maps": 9,
+        "kills": 93,
+        "kd": 0.81,
+        "adr": 59.4,
+        "rating": 0.9
+      },
+      {
+        "nickname": "s1n",
+        "maps": 9,
+        "kills": 92,
+        "kd": 0.79,
+        "adr": 61.5,
+        "rating": 0.83
+      }
+    ],
+    "mibr": [
+      {
+        "nickname": "nqz",
+        "maps": 7,
+        "kills": 126,
+        "kd": 1.33,
+        "adr": 71.9,
+        "rating": 1.17
+      },
+      {
+        "nickname": "insani",
+        "maps": 7,
+        "kills": 123,
+        "kd": 1.0,
+        "adr": 84.9,
+        "rating": 1.12
+      },
+      {
+        "nickname": "LNZ",
+        "maps": 7,
+        "kills": 105,
+        "kd": 0.93,
+        "adr": 75.7,
+        "rating": 1.09
+      },
+      {
+        "nickname": "venomzera",
+        "maps": 7,
+        "kills": 104,
+        "kd": 0.87,
+        "adr": 70.9,
+        "rating": 1.08
+      },
+      {
+        "nickname": "tomaszin",
+        "maps": 7,
+        "kills": 101,
+        "kd": 0.87,
+        "adr": 67.0,
+        "rating": 0.96
+      }
+    ],
+    "mouz": [
+      {
+        "nickname": "Spinx",
+        "maps": 14,
+        "kills": 209,
+        "kd": 1.15,
+        "adr": 79.1,
+        "rating": 1.21
+      },
+      {
+        "nickname": "xertioN",
+        "maps": 14,
+        "kills": 194,
+        "kd": 0.98,
+        "adr": 80.3,
+        "rating": 1.05
+      },
+      {
+        "nickname": "xelex",
+        "maps": 14,
+        "kills": 169,
+        "kd": 0.83,
+        "adr": 68.5,
+        "rating": 0.92
+      },
+      {
+        "nickname": "torzsi",
+        "maps": 14,
+        "kills": 163,
+        "kd": 0.91,
+        "adr": 56.4,
+        "rating": 0.83
+      },
+      {
+        "nickname": "PR",
+        "maps": 14,
+        "kills": 160,
+        "kd": 0.89,
+        "adr": 69.1,
+        "rating": 0.99
+      }
+    ],
+    "natus vincere": [
+      {
+        "nickname": "w0nderful",
+        "maps": 29,
+        "kills": 482,
+        "kd": 1.26,
+        "adr": 72.6,
+        "rating": 1.15
+      },
+      {
+        "nickname": "makazze",
+        "maps": 29,
+        "kills": 466,
+        "kd": 1.07,
+        "adr": 83.8,
+        "rating": 1.19
+      },
+      {
+        "nickname": "b1t",
+        "maps": 29,
+        "kills": 465,
+        "kd": 1.14,
+        "adr": 81.0,
+        "rating": 1.19
+      },
+      {
+        "nickname": "iM",
+        "maps": 29,
+        "kills": 428,
+        "kd": 0.97,
+        "adr": 74.8,
+        "rating": 1.03
+      },
+      {
+        "nickname": "Aleksib",
+        "maps": 29,
+        "kills": 330,
+        "kd": 0.85,
+        "adr": 59.2,
+        "rating": 0.93
+      }
+    ],
+    "nemiga": [
+      {
+        "nickname": "KaiR0N-",
+        "maps": 18,
+        "kills": 276,
+        "kd": 1.0,
+        "adr": 76.5,
+        "rating": 1.06
+      },
+      {
+        "nickname": "SYPH0",
+        "maps": 18,
+        "kills": 266,
+        "kd": 1.04,
+        "adr": 75.2,
+        "rating": 1.15
+      },
+      {
+        "nickname": "khaN",
+        "maps": 18,
+        "kills": 263,
+        "kd": 1.08,
+        "adr": 68.3,
+        "rating": 1.03
+      },
+      {
+        "nickname": "Xant3r",
+        "maps": 18,
+        "kills": 233,
+        "kd": 0.89,
+        "adr": 69.4,
+        "rating": 1.02
+      },
+      {
+        "nickname": "robo",
+        "maps": 18,
+        "kills": 212,
+        "kd": 0.78,
+        "adr": 67.0,
+        "rating": 0.86
+      }
+    ],
+    "ninjas in pyjamas": [
+      {
+        "nickname": "stavn",
+        "maps": 24,
+        "kills": 365,
+        "kd": 1.19,
+        "adr": 71.4,
+        "rating": 1.11
+      },
+      {
+        "nickname": "xKacpersky",
+        "maps": 24,
+        "kills": 348,
+        "kd": 0.94,
+        "adr": 78.8,
+        "rating": 1.07
+      },
+      {
+        "nickname": "sjuush",
+        "maps": 24,
+        "kills": 342,
+        "kd": 0.99,
+        "adr": 71.9,
+        "rating": 1.01
+      },
+      {
+        "nickname": "Krimbo",
+        "maps": 24,
+        "kills": 331,
+        "kd": 1.06,
+        "adr": 69.1,
+        "rating": 1.09
+      },
+      {
+        "nickname": "adamb",
+        "maps": 24,
+        "kills": 329,
+        "kd": 0.92,
+        "adr": 69.9,
+        "rating": 1.0
+      }
+    ],
+    "parivision": [
+      {
+        "nickname": "FL1T",
+        "maps": 12,
+        "kills": 197,
+        "kd": 1.18,
+        "adr": 81.2,
+        "rating": 1.23
+      },
+      {
+        "nickname": "xiELO",
+        "maps": 12,
+        "kills": 180,
+        "kd": 0.98,
+        "adr": 69.8,
+        "rating": 1.01
+      },
+      {
+        "nickname": "Jame",
+        "maps": 12,
+        "kills": 176,
+        "kd": 1.21,
+        "adr": 65.6,
+        "rating": 1.03
+      },
+      {
+        "nickname": "zweih",
+        "maps": 12,
+        "kills": 171,
+        "kd": 1.01,
+        "adr": 67.4,
+        "rating": 1.01
+      },
+      {
+        "nickname": "HObbit",
+        "maps": 12,
+        "kills": 166,
+        "kd": 0.95,
+        "adr": 71.2,
+        "rating": 1.09
+      }
+    ],
+    "spirit": [
+      {
+        "nickname": "donk",
+        "maps": 15,
+        "kills": 265,
+        "kd": 1.2,
+        "adr": 87.6,
+        "rating": 1.24
+      },
+      {
+        "nickname": "tN1R",
+        "maps": 15,
+        "kills": 244,
+        "kd": 1.12,
+        "adr": 75.1,
+        "rating": 1.1
+      },
+      {
+        "nickname": "sh1ro",
+        "maps": 15,
+        "kills": 242,
+        "kd": 1.21,
+        "adr": 68.7,
+        "rating": 1.06
+      },
+      {
+        "nickname": "magixx",
+        "maps": 15,
+        "kills": 219,
+        "kd": 1.02,
+        "adr": 73.3,
+        "rating": 1.08
+      },
+      {
+        "nickname": "zont1x",
+        "maps": 15,
+        "kills": 206,
+        "kd": 0.94,
+        "adr": 71.7,
+        "rating": 1.02
+      }
+    ],
+    "the mongolz": [
+      {
+        "nickname": "Techno4K",
+        "maps": 9,
+        "kills": 164,
+        "kd": 1.25,
+        "adr": 75.9,
+        "rating": 1.23
+      },
+      {
+        "nickname": "cobrazera",
+        "maps": 9,
+        "kills": 157,
+        "kd": 1.16,
+        "adr": 83.7,
+        "rating": 1.17
+      },
+      {
+        "nickname": "910",
+        "maps": 9,
+        "kills": 154,
+        "kd": 1.23,
+        "adr": 72.9,
+        "rating": 1.13
+      },
+      {
+        "nickname": "bLitz",
+        "maps": 9,
+        "kills": 133,
+        "kd": 0.96,
+        "adr": 79.6,
+        "rating": 1.12
+      },
+      {
+        "nickname": "nin9",
+        "maps": 9,
+        "kills": 102,
+        "kd": 0.69,
+        "adr": 60.1,
+        "rating": 0.8
+      }
+    ],
+    "vitality": [
+      {
+        "nickname": "ZywOo",
+        "maps": 12,
+        "kills": 250,
+        "kd": 1.46,
+        "adr": 91.0,
+        "rating": 1.43
+      },
+      {
+        "nickname": "ropz",
+        "maps": 12,
+        "kills": 213,
+        "kd": 1.21,
+        "adr": 82.3,
+        "rating": 1.22
+      },
+      {
+        "nickname": "flameZ",
+        "maps": 12,
+        "kills": 186,
+        "kd": 0.96,
+        "adr": 77.4,
+        "rating": 1.11
+      },
+      {
+        "nickname": "mezii",
+        "maps": 12,
+        "kills": 171,
+        "kd": 0.94,
+        "adr": 63.2,
+        "rating": 0.98
+      },
+      {
+        "nickname": "apEX",
+        "maps": 12,
+        "kills": 139,
+        "kd": 0.74,
+        "adr": 63.3,
+        "rating": 0.85
+      }
+    ],
+    "wildcard": [
+      {
+        "nickname": "reck",
+        "maps": 9,
+        "kills": 144,
+        "kd": 1.06,
+        "adr": 71.7,
+        "rating": 1.08
+      },
+      {
+        "nickname": "HexT",
+        "maps": 9,
+        "kills": 143,
+        "kd": 1.04,
+        "adr": 72.9,
+        "rating": 1.06
+      },
+      {
+        "nickname": "fr3nd",
+        "maps": 9,
+        "kills": 141,
+        "kd": 1.18,
+        "adr": 64.7,
+        "rating": 1.0
+      },
+      {
+        "nickname": "nEMANHA",
+        "maps": 9,
+        "kills": 128,
+        "kd": 0.85,
+        "adr": 77.9,
+        "rating": 1.02
+      },
+      {
+        "nickname": "Cxzi",
+        "maps": 9,
+        "kills": 127,
+        "kd": 0.8,
+        "adr": 71.5,
+        "rating": 0.92
+      }
+    ]
+  }
+}

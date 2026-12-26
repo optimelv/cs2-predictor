@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { teamKey } from "@/lib/data";
 import { bundledCrest } from "../../docs/lib/team-artwork.js";
 export function Crest({ name, src }: { name: string; src?: string }) {
   const local = bundledCrest(teamKey(name));
   src = local || src;
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [src]);
+  const [failed, setFailed] = useState<string>();
   const initials = name
     .split(/\s+/)
     .map((s) => s[0])
@@ -17,14 +16,15 @@ export function Crest({ name, src }: { name: string; src?: string }) {
     <span
       className="crest"
       data-art={local ? "club" : "source"}
-      data-ink={local?.endsWith("/ninjas_in_pyjamas.png") || undefined}
+      data-mark={local?.split("/").pop()?.split(".")[0]}
       aria-hidden="true"
     >
-      {src && !failed ? (
+      {src && failed !== src ? (
         <img
           src={src.startsWith("./") ? "/" + src.slice(2) : src}
           alt=""
-          onError={() => setFailed(true)}
+          onError={() => setFailed(src)}
+          decoding="async"
           loading="lazy"
           referrerPolicy="no-referrer"
         />

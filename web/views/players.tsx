@@ -1,7 +1,8 @@
-import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
+import { eventLine, majorDate, majorEvent, majorMetrics } from "@/lib/major";
+import { MapForm, SeriesForm } from "@/components/map-form";
 import { useEffect, useMemo, useState } from "react";
-import { rosterDirectory, rosterPortrait } from "@/lib/roster";
-import { Appearances } from "@/components/appearances";
+import { rosterDirectory } from "@/lib/roster";
+import { Appearances, useAppearances } from "@/components/appearances";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -29,7 +30,8 @@ function PlayerDetail({
   data: DeskData;
   comparison: string;
 }) {
-  const photo = rosterPortrait(player);
+  const event = eventLine(player);
+  const view = useAppearances(player);
   const traits = Object.entries(player.traits || {}).filter(
     ([, value]) => number(value) !== null,
   );
@@ -44,7 +46,11 @@ function PlayerDetail({
     <>
       <Link className="back-link" to={"/players" + comparison}>
         <ArrowLeft />
-        {comparison ? "Back to comparison" : "All players"}
+        {comparison.includes("compare=")
+          ? "Back to comparison"
+          : comparison
+            ? "Singapore Major"
+            : "All players"}
       </Link>
       <header className="object-header">
         <div className="profile-heading">
@@ -78,6 +84,25 @@ function PlayerDetail({
           <Follow kind="players" id={player.player_id} name={player.nickname} />
         </div>
       </header>
+      {event && (
+        <section className="series-summary major-stats">
+          <div className="section-heading roster-head">
+            <h2>{majorEvent}</h2>
+            <p>Event totals through {dateLabel(majorDate)}</p>
+          </div>
+          <dl>
+            {majorMetrics.map(([key, label, digits]) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd>{stat(event[key], digits)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {view.records && player.team_name && (
+        <MapForm records={view.records} team={player.team_name} />
+      )}
       {player.roster ? (
         <section className="series-summary">
           <h2>
@@ -87,31 +112,8 @@ function PlayerDetail({
               : ""}
           </h2>
           <p className="subline">
-            The roster confirms {player.nickname}’s place on the team. No
-            individual rating or map statistics were published with this record.
+            This team record does not include a three-month rating.
           </p>
-          <div className="profile-actions">
-            {player.roster.source && (
-              <a
-                href={player.roster.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="action-link"
-              >
-                Roster source ↗
-              </a>
-            )}
-            {photo && (
-              <a
-                href={photo.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="action-link"
-              >
-                Photo source ↗
-              </a>
-            )}
-          </div>
         </section>
       ) : (
         <>
@@ -131,24 +133,6 @@ function PlayerDetail({
           </div>
           <p className="subline profile-source">
             Three-month sample. N/A means the source has no recorded value.
-            {photo && (
-              <a href={photo.source} target="_blank" rel="noopener noreferrer">
-                {" "}
-                Photo source ↗
-              </a>
-            )}
-            {!photo && playerPortraitFor(player) && (
-              <>
-                {" "}
-                <a
-                  href={playerPortraitFor(player)!.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Profile source ↗
-                </a>
-              </>
-            )}
           </p>
           <Tabs defaultValue="profile">
             <TabsList aria-label="Player view">
@@ -199,6 +183,7 @@ function PlayerDetail({
                   Only matches stored with a source date and rating are shown.
                 </p>
               </div>
+              <SeriesForm records={timeline} />
               {timeline.length ? (
                 <div className="data-table">
                   <div className="data-row table-head">
@@ -263,7 +248,7 @@ function PlayerDetail({
           </Tabs>
         </>
       )}
-      <Appearances player={player} data={data} />
+      <Appearances player={player} data={data} view={view} />
     </>
   );
 }
@@ -282,7 +267,9 @@ export function Players({ data }: { data: DeskData }) {
         data.players.map((p) => p.player_id),
       )
     : [];
+  const major = !compare.length && params.get("sample") === "singapore";
   const rows = (compare.length ? data.players : directory)
+    .filter((p) => !major || !!eventLine(p))
     .filter((p) =>
       (p.nickname + " " + (p.team_name || ""))
         .toLowerCase()
@@ -293,11 +280,15 @@ export function Players({ data }: { data: DeskData }) {
         (order === "name"
           ? 0
           : order === "maps"
-            ? (number(b.maps_3m) ?? -1) - (number(a.maps_3m) ?? -1)
-            : (number(b.rating_3_0) ?? -1) - (number(a.rating_3_0) ?? -1)) ||
+            ? major
+              ? eventLine(b)!.maps - eventLine(a)!.maps
+              : (number(b.maps_3m) ?? -1) - (number(a.maps_3m) ?? -1)
+            : major
+              ? eventLine(b)!.rating - eventLine(a)!.rating
+              : (number(b.rating_3_0) ?? -1) - (number(a.rating_3_0) ?? -1)) ||
         a.nickname.localeCompare(b.nickname),
     );
-  useEffect(() => setLimit(36), [query, order]);
+  useEffect(() => setLimit(36), [query, order, major]);
   const duel = compare.map((id) =>
     data.players.find((p) => p.player_id === id)!,
   );
@@ -349,7 +340,11 @@ export function Players({ data }: { data: DeskData }) {
         player={current}
         data={data}
         comparison={
-          duel.length ? "?compare=" + encodeURIComponent(compare.join(",")) : ""
+          duel.length
+            ? "?compare=" + encodeURIComponent(compare.join(","))
+            : major
+              ? "?sample=singapore"
+              : ""
         }
       />
     );
@@ -383,7 +378,11 @@ export function Players({ data }: { data: DeskData }) {
         <div>
           <h1 tabIndex={-1}>{duel.length ? "Compare players" : "Players"}</h1>
           {!duel.length && (
-            <p>Open a profile or choose two players to compare.</p>
+            <p>
+              {major
+                ? "Explore player stats from the " + majorEvent + "."
+                : "Open a profile or choose two players to compare."}
+            </p>
           )}
         </div>
         {!duel.length && (
@@ -423,6 +422,19 @@ export function Players({ data }: { data: DeskData }) {
               )}
             </div>
           )}
+          {!duel.length && (
+            <nav aria-label="Player sample" className="sample-nav">
+              <Link aria-current={!major ? "page" : undefined} to="/players">
+                All profiles
+              </Link>
+              <Link
+                aria-current={major ? "page" : undefined}
+                to="/players?sample=singapore"
+              >
+                Singapore Major
+              </Link>
+            </nav>
+          )}
           <div className="directory-tools">
             <SearchField
               id="player-search"
@@ -441,20 +453,21 @@ export function Players({ data }: { data: DeskData }) {
             </select>
           </div>
           <p className="results-count" role="status">
-            {rows.length} {rows.length === 1 ? "profile" : "profiles"}. Ratings
-            cover three months.
+            {rows.length} {rows.length === 1 ? "profile" : "profiles"}
+            {major ? " from one tournament." : ". Ratings cover three months."}
           </p>
           {!!rows.length && (
-            <div className="player-grid">
+            <div className="player-grid" data-major={major}>
               <div className="directory-columns" aria-hidden="true">
                 <span>Player / Team</span>
-                <span>Rating 3.0</span>
+                <span>{major ? "Rating" : "Rating 3.0"}</span>
                 <span>Maps</span>
-                <span>Stats through</span>
-                <span>Compare</span>
+                <span>{major ? "ADR" : "Stats through"}</span>
+                <span>{major ? "K/D" : "Compare"}</span>
               </div>
               {rows.slice(0, limit).map((player) => {
                 const chosen = compare.includes(player.player_id);
+                const line = major ? eventLine(player) : null;
                 return (
                   <article className="player-card" key={player.player_id}>
                     <Link
@@ -464,7 +477,9 @@ export function Players({ data }: { data: DeskData }) {
                         encodeURIComponent(player.player_id) +
                         (duel.length
                           ? "?compare=" + encodeURIComponent(compare.join(","))
-                          : "")
+                          : major
+                            ? "?sample=singapore"
+                            : "")
                       }
                     >
                       <Portrait player={player} />
@@ -475,8 +490,29 @@ export function Players({ data }: { data: DeskData }) {
                         <p>{player.team_name || "Team unknown"}</p>
                       </div>
                     </Link>
-                    {player.roster ? (
-                      <span className="roster-details">Roster only</span>
+                    {line ? (
+                      <>
+                        <strong>
+                          <span className="sr-only">Rating </span>
+                          {stat(line.rating, 2)}
+                        </strong>
+                        <span>
+                          <span className="sr-only">Maps </span>
+                          {line.maps}
+                        </span>
+                        <span className="stat-date">
+                          <span className="sr-only">ADR </span>
+                          {stat(line.adr, 1)}
+                        </span>
+                        <span className="event-kd">
+                          <span className="sr-only">K/D </span>
+                          {stat(line.kd, 2)}
+                        </span>
+                      </>
+                    ) : player.roster ? (
+                      <span className="roster-details">
+                        {eventLine(player) ? "Tournament stats" : "Roster only"}
+                      </span>
                     ) : (
                       <>
                         <strong>
