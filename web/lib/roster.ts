@@ -4,7 +4,16 @@ import extraPhotos from "../../docs/data/portrait-index.json";
 
 // URLs only. Club and player identities were matched on the linked roster or player pages.
 // Never take a name match on another team as a player ID.
+// Tournament substitutes retain their historical affiliation. These are not current roster additions.
 const portraits: Record<string, [string, string]> = {
+  "fut|coolio": [
+    "https://futesports.gg/images/03%20-%20CS2/coolio.png",
+    "https://futesports.gg/teams/cs2",
+  ],
+  "wildcard|fr3nd": [
+    "https://prosettings.net/wp-content/uploads/fr3nd-220x220-fitcontain-q99-gb283-s1.webp",
+    "https://prosettings.net/players/fr3nd/",
+  ],
   "furia|fallen": [
     "https://assets.blast.tv/images/players/db7f1e2c-ccfe-47d5-b005-1bc69519c129?height=384&format=auto",
     "https://blast.tv/cs/team/f239109c/furia",
@@ -410,6 +419,15 @@ export function rosterFor(data: DeskData, name: string, profiles?: Player[]) {
   return { ...entry, members, officialCount: official?.length };
 }
 
+// The Major archive uses the extended handles. Keep these matches team-specific.
+export function participantKey(team: string | undefined, nickname: string) {
+  const name = nickname.toLowerCase();
+  const club = organization(team);
+  if (club === "100 thieves" && name === "dev1ce") return "device";
+  if (club === "the mongolz" && name === "techno4k") return "techno";
+  return name;
+}
+
 export function rosterDirectory(data: DeskData) {
   const names = new Map<string, string>();
   for (const t of data.circuit?.teams || [])
@@ -430,8 +448,10 @@ export function rosterDirectory(data: DeskData) {
   }
   for (const row of data.participants || []) {
     const club = organization(row.team_name);
-    const nick = row.nickname.toLowerCase();
-    if (byClub.get(club)?.some((p) => p.nickname.toLowerCase() === nick))
+    const nick = participantKey(club, row.nickname);
+    if (
+      byClub.get(club)?.some((p) => participantKey(club, p.nickname) === nick)
+    )
       continue;
     const id = "roster:" + club + ":" + nick;
     if (!additional.has(id))

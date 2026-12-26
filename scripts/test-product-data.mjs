@@ -398,6 +398,14 @@ assert.equal(desk.probability({ ...match, status: "delayed" }), null);
     /\/player\/image\/23805\//,
   );
   assert.equal(desk.clubKey("GOSH"), desk.clubKey("BC.Game Esports"));
+  const archived = rosterDirectory({ ...source,
+    players: [{ nickname:"device", player_id:"test:1", team_name:"100 Thieves" },{ nickname:"Techno", player_id:"test:2", team_name:"The MongolZ" }],
+    participants:[{ team_name:"100 Thieves", nickname:"dev1ce" },{ team_name:"TheMongolz", nickname:"Techno4K" },{ team_name:"Other", nickname:"Techno4K" }] });
+  assert.equal(archived.filter(p=>p.nickname==="Techno4K").length, 1);
+  assert.equal(archived.find(p=>p.nickname==="Techno4K").team_name, "Other");
+  assert.equal(archived.filter(p=>p.nickname==="dev1ce").length, 0);
+  assert.match(rosterPortrait({team_name:"FUT Esports",nickname:"coolio"}).src,/futesports\.gg/);
+  assert.match(rosterPortrait({team_name:"Wildcard",nickname:"fr3nd"}).src,/prosettings\.net/);
   assert.equal(
     rosterPortrait({ team_name: "FURIA Academy", nickname: "FalleN" }),
     undefined,

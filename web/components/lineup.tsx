@@ -5,7 +5,7 @@ import { majorEvent, majorSquad, type EventLine } from "@/lib/major";
 import { Team } from "./common";
 import { Portrait } from "./portrait";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { rosterDirectory } from "@/lib/roster";
+import { participantKey, rosterDirectory } from "@/lib/roster";
 import {
   clubKey,
   type Player,
@@ -179,12 +179,13 @@ function identify(
   entry: RosterEntry,
 ): Player {
   const nickname = playerName(entry);
+  const nick = participantKey(team, nickname);
   const same = directory.filter((p) =>
     typeof entry !== "string" && entry.player_id
       ? p.player_id === entry.player_id &&
         p.nickname.toLowerCase() === nickname.toLowerCase()
       : clubKey(p.team_name || "") === clubKey(team) &&
-        p.nickname.toLowerCase() === nickname.toLowerCase(),
+        participantKey(team, p.nickname) === nick,
   );
   return same.length === 1
     ? { ...same[0], nickname }

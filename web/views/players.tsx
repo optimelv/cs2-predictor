@@ -72,10 +72,18 @@ function PlayerDetail({
           </div>
         </div>
         <div className="profile-actions">
-          {!player.roster && (
+          {(!player.roster || event) && (
             <Link
               className="action-link"
-              to={"/players?compare=" + encodeURIComponent(player.player_id)}
+              to={
+                "/players?" +
+                (event &&
+                (player.roster || comparison.includes("sample=singapore"))
+                  ? "sample=singapore&"
+                  : "") +
+                "compare=" +
+                encodeURIComponent(player.player_id)
+              }
             >
               <ArrowLeftRight />
               Compare
@@ -261,17 +269,26 @@ export function Players({ data }: { data: DeskData }) {
   const [order, setOrder] = useState("rating");
   const directory = useMemo(() => rosterDirectory(data), [data]);
   const current = directory.find((p) => p.player_id === selected);
-  const compare = data.players.length
+  const major = params.get("sample") === "singapore";
+  const sample = major ? directory.filter((p) => !!eventLine(p)) : directory;
+  const eligible = major ? sample : data.players;
+  const compare = eligible.length
     ? parsePlayerCompare(
         params.get("compare"),
-        data.players.map((p) => p.player_id),
+        eligible.map((p) => p.player_id),
       )
     : [];
-  const major = !compare.length && params.get("sample") === "singapore";
-  const rows = (compare.length ? data.players : directory)
-    .filter((p) => !major || !!eventLine(p))
+  const context = (ids: string[]) => {
+    const query = new URLSearchParams();
+    if (major) query.set("sample", "singapore");
+    if (ids.length) query.set("compare", ids.join(","));
+    return query.size ? "?" + query.toString() : "";
+  };
+  const rows = (compare.length ? eligible : sample)
     .filter((p) =>
-      (p.nickname + " " + (p.team_name || ""))
+      [p.nickname, p.team_name, eventLine(p)?.nickname]
+        .filter(Boolean)
+        .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
     )
@@ -289,9 +306,7 @@ export function Players({ data }: { data: DeskData }) {
         a.nickname.localeCompare(b.nickname),
     );
   useEffect(() => setLimit(36), [query, order, major]);
-  const duel = compare.map((id) =>
-    data.players.find((p) => p.player_id === id)!,
-  );
+  const duel = compare.map((id) => eligible.find((p) => p.player_id === id)!);
   const slot = duel.length === 2 ? editing : null;
   function focusPicker() {
     requestAnimationFrame(() =>
@@ -339,13 +354,7 @@ export function Players({ data }: { data: DeskData }) {
         key={current.player_id}
         player={current}
         data={data}
-        comparison={
-          duel.length
-            ? "?compare=" + encodeURIComponent(compare.join(","))
-            : major
-              ? "?sample=singapore"
-              : ""
-        }
+        comparison={context(compare)}
       />
     );
   if (selected)
@@ -364,14 +373,14 @@ export function Players({ data }: { data: DeskData }) {
       {duel.length > 0 && (
         <Link
           className="back-link"
-          to="/players"
+          to={"/players" + context([])}
           onClick={() => {
             setEditing(null);
             setQuery("");
           }}
         >
           <ArrowLeft />
-          All players
+          {major ? "Singapore Major" : "All players"}
         </Link>
       )}
       <header className="page-heading" data-comparing={!!duel.length}>
@@ -386,12 +395,13 @@ export function Players({ data }: { data: DeskData }) {
           )}
         </div>
         {!duel.length && (
-          <span className="count">{directory.length} profiles</span>
+          <span className="count">{sample.length} profiles</span>
         )}
       </header>
       {duel.length > 0 && (
         <Comparison
           players={duel}
+          tournamentOnly={major}
           onChange={update}
           editing={slot}
           onPick={(i) => {
@@ -463,7 +473,8 @@ export function Players({ data }: { data: DeskData }) {
                 <span>{major ? "Rating" : "Rating 3.0"}</span>
                 <span>Maps</span>
                 <span>{major ? "ADR" : "Stats through"}</span>
-                <span>{major ? "K/D" : "Compare"}</span>
+                {major && <span className="event-kd">K/D</span>}
+                <span>Compare</span>
               </div>
               {rows.slice(0, limit).map((player) => {
                 const chosen = compare.includes(player.player_id);
@@ -475,17 +486,13 @@ export function Players({ data }: { data: DeskData }) {
                       to={
                         "/players/" +
                         encodeURIComponent(player.player_id) +
-                        (duel.length
-                          ? "?compare=" + encodeURIComponent(compare.join(","))
-                          : major
-                            ? "?sample=singapore"
-                            : "")
+                        context(compare)
                       }
                     >
                       <Portrait player={player} />
                       <div>
                         <h2 id={"profile-name-" + player.player_id}>
-                          {player.nickname}
+                          {line?.nickname ?? player.nickname}
                         </h2>
                         <p>{player.team_name || "Team unknown"}</p>
                       </div>
@@ -527,28 +534,30 @@ export function Players({ data }: { data: DeskData }) {
                           <span className="sr-only">Stats through </span>
                           {asOf(player.stats_through_date)}
                         </span>
-                        <Button
-                          variant={chosen ? "default" : "outline"}
-                          size="icon"
-                          aria-label={
-                            chosen
-                              ? "Remove from comparison"
-                              : slot !== null
-                                ? "Choose " + player.nickname
-                                : "Compare player"
-                          }
-                          title={
-                            chosen
-                              ? "Remove " + player.nickname
-                              : "Compare " + player.nickname
-                          }
-                          aria-pressed={chosen}
-                          aria-describedby={"profile-name-" + player.player_id}
-                          onClick={() => toggleCompare(player.player_id)}
-                        >
-                          {chosen ? <Check /> : <Plus />}
-                        </Button>
                       </>
+                    )}
+                    {(line || !player.roster) && (
+                      <Button
+                        variant={chosen ? "default" : "outline"}
+                        size="icon"
+                        aria-label={
+                          chosen
+                            ? "Remove from comparison"
+                            : slot !== null
+                              ? "Choose " + player.nickname
+                              : "Compare player"
+                        }
+                        title={
+                          chosen
+                            ? "Remove " + player.nickname
+                            : "Compare " + player.nickname
+                        }
+                        aria-pressed={chosen}
+                        aria-describedby={"profile-name-" + player.player_id}
+                        onClick={() => toggleCompare(player.player_id)}
+                      >
+                        {chosen ? <Check /> : <Plus />}
+                      </Button>
                     )}
                   </article>
                 );

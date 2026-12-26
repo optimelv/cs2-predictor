@@ -1,3 +1,4 @@
+import { participantKey } from "./roster";
 import major from "../../docs/data/singapore-2026.json";
 import { clubKey, type Player } from "./data";
 export const majorEvent = major.event;
@@ -9,11 +10,13 @@ export function majorSquad(team: string) {
 const index = new Map<string, EventLine>();
 for (const [team, lines] of Object.entries(major.teams)) {
   for (const line of lines)
-    index.set(team + "|" + line.nickname.toLowerCase(), line);
+    index.set(team + "|" + participantKey(team, line.nickname), line);
 }
 export function eventLine(player: Player) {
   return index.get(
-    clubKey(player.team_name || "") + "|" + player.nickname.toLowerCase(),
+    clubKey(player.team_name || "") +
+      "|" +
+      participantKey(player.team_name, player.nickname),
   );
 }
 export const majorMetrics = [

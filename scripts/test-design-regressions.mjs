@@ -362,6 +362,48 @@ try {
   await fits();
   await open("players?sample=singapore");
   await page.getByText("160 profiles from one tournament.").waitFor();
+  assert.equal(
+    await page.locator(".page-heading .count").textContent(),
+    "160 profiles",
+  );
+  const searchTournament = page.getByLabel("Find a player or team");
+  await searchTournament.fill("Techno4K");
+  assert.match(
+    await page.locator(".player-profile-link").first().getAttribute("href"),
+    /hltv%3A20275/,
+  );
+  await searchTournament.fill("dev1ce");
+  assert.match(
+    await page.locator(".player-profile-link").first().getAttribute("href"),
+    /hltv%3A7592/,
+  );
+  await searchTournament.fill("fr3nd");
+  await page
+    .getByRole("button", { name: "Compare player", exact: true })
+    .click();
+  await page.getByRole("heading", { name: "Choose an opponent" }).waitFor();
+  await searchTournament.fill("molodoy");
+  await page
+    .getByRole("button", { name: "Compare player", exact: true })
+    .click();
+  await page
+    .locator(".compare-matrix")
+    .getByText("1.44", { exact: true })
+    .first()
+    .waitFor();
+  await page.getByRole("link", { name: "fr3nd", exact: true }).click();
+  await page.getByRole("link", { name: "Back to comparison" }).click();
+  await page
+    .locator(".compare-matrix")
+    .getByText("1.44", { exact: true })
+    .first()
+    .waitFor();
+  await fits();
+  await page
+    .getByRole("link", { name: "Singapore Major", exact: true })
+    .first()
+    .click();
+  await page.getByText("160 profiles from one tournament.").waitFor();
   await page.getByLabel("Find a player or team").fill("molodoy");
   await page.locator(".player-profile-link").first().click();
   await page.locator(".major-stats").waitFor();

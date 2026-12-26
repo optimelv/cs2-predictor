@@ -197,15 +197,16 @@
   border-bottom-color: var(--signal);
   color: var(--foreground);
 }
-.player-grid[data-major="true"] .directory-columns span:last-child {
-  text-align: right;
-  font-size: inherit;
+.player-grid[data-major="true"] :is(.directory-columns, .player-card) {
+  grid-template-columns: minmax(0, 1fr) repeat(4, minmax(4rem, 0.22fr)) 4.5rem;
 }
-.player-grid[data-major="true"] .directory-columns span:last-child:before {
-  content: none;
-}
-.player-grid[data-major="true"] .player-profile-link:after {
-  right: 0;
+@media (max-width: 680px) {
+  .player-grid[data-major="true"] :is(.directory-columns, .player-card) {
+    grid-template-columns: minmax(0, 1fr) 3.125rem 2.25rem 2.75rem;
+  }
+  .player-grid[data-major="true"] .event-kd {
+    display: none;
+  }
 }
 .major-stats,
 .player-form {

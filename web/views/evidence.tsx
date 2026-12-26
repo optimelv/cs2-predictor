@@ -243,7 +243,9 @@ export function Evidence({ data }: { data: DeskData }) {
           </p>
           <p>
             Team marks and portraits come from the teams, PandaScore, BLAST,
-            ProSettings, previous profile records and{" "}
+            <a href="https://futesports.gg/teams/cs2">FUT Esports</a>,{" "}
+            <a href="https://prosettings.net/players/fr3nd/">ProSettings</a>,
+            previous profile records and{" "}
             <a href="https://www.cs2majors.com/credits/">CS2 Majors</a>.
             Initials appear when a portrait is unavailable.
           </p>
