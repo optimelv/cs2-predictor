@@ -130,6 +130,7 @@ round scrolling. Measure connectors immediately on changes in content and size.
 ## Match detail and player performance
 
 - Related links use the same 30px leading slot, 12px gap, 60px minimum row and aligned trailing arrow. Separate the rows with a single rule. Rows grow with their labels.
+- Fit complete steps when a strip first opens. In small containers show two, three or four whole player cards. Let map controls fill both rows if a single row would crowd the labels. Start charts at the latest full group of bars and keep the values accessible from the keyboard.
 - Reuse PlayerTiles in team and match views. Use one five-column lineup per side. In narrow containers keep the five positions in one horizontally scrollable row with keyboard focus visible, rather than wrapping into a second row. Portraits use contain, bottom centre and a fixed aspect ratio. Limit thumbnails to 96px. Long names wrap above a common score baseline.
 - Select a map with shadcn tabs. A missing player line never yields a zero, and an unavailable map has no stats button. Publish derived series totals only for uniform, complete fives. Derive damage averages by rounds, and preserve provider totals independently when supplied. Archive corrections invalidate incompatible reports. Show links to sources under Data & model.
 - When there is no match lineup, display an event squad only if the stored tournament and both clubs match exactly. Label it as a tournament roster, give the time window and keep it out of appearance histories and predictions.

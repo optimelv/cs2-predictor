@@ -159,7 +159,7 @@
     scroll-snap-type: x proximity;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
-    scroll-padding: var(--space-1);
+    scroll-padding: 0;
     padding: var(--space-1) 0 var(--space-2);
     scrollbar-width: thin;
   }
@@ -246,6 +246,7 @@
 }
 /* Exact values remain in the DOM. Missing entries never render as zero-height results. */
 .plot-window {
+  scroll-snap-type: x proximity;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -253,13 +254,35 @@
   padding-block: var(--space-2);
 }
 .map-plot {
+  --visible-bars: 12;
   display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(
+    calc((100% + var(--space-1)) / var(--visible-bars) - var(--space-1)),
+    1fr
+  );
   max-width: 100%;
   gap: var(--space-1);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
+@container (max-width: 46rem) {
+  .map-plot {
+    --visible-bars: 8;
+  }
+}
+@container (max-width: 33rem) {
+  .map-plot {
+    --visible-bars: 5;
+  }
+}
+@container (max-width: 20rem) {
+  .map-plot {
+    --visible-bars: 4;
+  }
+}
 .map-plot button {
+  scroll-snap-align: start;
   display: grid;
   grid-template-rows: auto 7rem auto;
   gap: var(--space-2);
@@ -378,11 +401,52 @@
     background: var(--muted);
   }
 }
+.match-lineups [data-slot="tabs"] {
+  container-type: inline-size;
+}
+@container (max-width: 28rem) {
+  .match-lineups [data-slot="tabs-list"] {
+    width: 100%;
+    gap: var(--space-1);
+  }
+  .match-lineups [data-slot="tabs-trigger"] {
+    flex: 1 0 auto;
+    padding-inline: var(--space-1);
+    font-size: 0.8125rem;
+  }
+  .match-lineups
+    [data-slot="tabs-list"]:has(> :nth-child(6))
+    [data-slot="tabs-trigger"] {
+    flex-basis: 27%;
+  }
+}
+@container (max-width: 20rem) {
+  .match-lineups
+    [data-slot="tabs-list"]:has(> :nth-child(4))
+    [data-slot="tabs-trigger"] {
+    flex-basis: 40%;
+  }
+  .match-lineups
+    [data-slot="tabs-list"]:has(> :nth-child(5))
+    [data-slot="tabs-trigger"] {
+    flex-basis: 27%;
+  }
+}
+@container (min-width: 26.001rem) and (max-width: 35rem) {
+  .tile-window .roster-five {
+    grid-template-columns: repeat(5, calc((100% - 2 * var(--space-2)) / 3));
+  }
+}
+@container (min-width: 35.001rem) and (max-width: 42.875rem) {
+  .tile-window .roster-five {
+    grid-template-columns: repeat(5, calc((100% - 3 * var(--space-2)) / 4));
+  }
+}
 @container (max-width:26rem) {
-  .match-lineups .roster-five {
+  .tile-window .roster-five {
     grid-template-columns: repeat(
       5,
-      minmax(7.7rem, calc((100% - var(--space-2)) / 2))
+      max(7.35rem, calc((100% - var(--space-2)) / 2))
     );
   }
 }

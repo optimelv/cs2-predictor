@@ -367,7 +367,27 @@ try {
   await page.locator(".major-stats").waitFor();
   await page.locator(".map-plot button").first().waitFor();
   const plot = page.locator(".map-plot:visible");
+  const selectedInView = () =>
+    page.waitForFunction(() => {
+      const strip = document.querySelector(".plot-window");
+      const selected = strip?.querySelector('[aria-pressed="true"]');
+      if (!strip || !selected) return false;
+      const outer = strip.getBoundingClientRect(),
+        bar = selected.getBoundingClientRect();
+      return bar.left >= outer.left - 1 && bar.right <= outer.right + 1;
+    });
+  await selectedInView();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForFunction(
+    () => document.querySelector(".plot-window")?.clientWidth > 900,
+  );
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.waitForFunction(
+    () => document.querySelector(".plot-window")?.clientWidth < 320,
+  );
+  await selectedInView();
   await plot.getByRole("button", { pressed: true }).press("Home");
+  await selectedInView();
   assert.equal(
     await plot.locator("button").first().getAttribute("aria-pressed"),
     "true",

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import {
@@ -34,13 +34,28 @@ function Plot({
   digits?: number;
 }) {
   const windowRef = useRef<HTMLDivElement>(null);
-  const tail = points.at(-1)?.id;
-  useEffect(() => {
-    const el = windowRef.current;
-    if (el) el.scrollLeft = el.scrollWidth;
-  }, [tail]);
   const [id, choose] = useState<string>();
   const active = points.find((p) => p.id === id) ?? points.at(-1)!;
+  useLayoutEffect(() => {
+    const el = windowRef.current;
+    const bar = el?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!el || !bar) return;
+    // Keep the selected map in view when the number of visible bars changes.
+    // Moving the local strip avoids jumping the entire profile to this chart.
+    const reveal = () => {
+      const strip = el.getBoundingClientRect();
+      const bounds = bar.getBoundingClientRect();
+      if (bounds.right > strip.right)
+        el.scrollLeft += bounds.right - strip.right;
+      else if (bounds.left < strip.left)
+        el.scrollLeft -= strip.left - bounds.left;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(el);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [active.id, points.length]);
   const ceiling = Math.max(1, ...points.map((p) => p.value ?? 0));
   const display = (p: Datum) =>
     p.value === null ? "N/A" : p.value.toFixed(digits);
@@ -56,13 +71,7 @@ function Plot({
         role="group"
         aria-label={unit + " in chronological order"}
       >
-        <div
-          className="map-plot"
-          style={{
-            gridTemplateColumns:
-              "repeat(" + points.length + ",minmax(3.5rem,1fr))",
-          }}
-        >
+        <div className="map-plot">
           {points.map((p, i) => (
             <button
               type="button"
