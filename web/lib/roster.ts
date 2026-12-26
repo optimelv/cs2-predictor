@@ -1,9 +1,19 @@
 import { organization } from "../../docs/lib/club-aliases.js";
 import type { DeskData, Player } from "./desk";
+import extraPhotos from "../../docs/data/portrait-index.json";
 
 // URLs only. Club and player identities were matched on the linked roster or player pages.
 // Never take a name match on another team as a player ID.
+// Tournament substitutes retain their historical affiliation. These are not current roster additions.
 const portraits: Record<string, [string, string]> = {
+  "fut|coolio": [
+    "https://futesports.gg/images/03%20-%20CS2/coolio.png",
+    "https://futesports.gg/teams/cs2",
+  ],
+  "wildcard|fr3nd": [
+    "https://prosettings.net/wp-content/uploads/fr3nd-220x220-fitcontain-q99-gb283-s1.webp",
+    "https://prosettings.net/players/fr3nd/",
+  ],
   "furia|fallen": [
     "https://assets.blast.tv/images/players/db7f1e2c-ccfe-47d5-b005-1bc69519c129?height=384&format=auto",
     "https://blast.tv/cs/team/f239109c/furia",
@@ -290,12 +300,20 @@ const portraits: Record<string, [string, string]> = {
     "https://blast.tv/cs/team/15189efb/9z",
   ],
 };
+// The photo directory is keyed by both the team and the nickname. A directory
+// thumbnail is a fallback after the original team or provider photograph.
+export function extraPortrait(player: Player) {
+  const key =
+    organization(player.team_name) + "|" + player.nickname.toLowerCase();
+  const pair = (extraPhotos as Record<string, string[]>)[key];
+  return pair ? { src: pair[0], source: pair[1] } : undefined;
+}
 export function rosterPortrait(player: Player) {
   const pair =
     portraits[
       organization(player.team_name) + "|" + player.nickname.toLowerCase()
     ];
-  return pair ? { src: pair[0], source: pair[1] } : undefined;
+  return pair ? { src: pair[0], source: pair[1] } : extraPortrait(player);
 }
 type Entry = {
   members: string[];
@@ -401,6 +419,15 @@ export function rosterFor(data: DeskData, name: string, profiles?: Player[]) {
   return { ...entry, members, officialCount: official?.length };
 }
 
+// The Major archive uses the extended handles. Keep these matches team-specific.
+export function participantKey(team: string | undefined, nickname: string) {
+  const name = nickname.toLowerCase();
+  const club = organization(team);
+  if (club === "100 thieves" && name === "dev1ce") return "device";
+  if (club === "the mongolz" && name === "techno4k") return "techno";
+  return name;
+}
+
 export function rosterDirectory(data: DeskData) {
   const names = new Map<string, string>();
   for (const t of data.circuit?.teams || [])
@@ -418,6 +445,22 @@ export function rosterDirectory(data: DeskData) {
   for (const [club, name] of names) {
     for (const player of rosterFor(data, name, byClub.get(club) ?? []).members)
       if (player.roster) additional.set(player.player_id, player);
+  }
+  for (const row of data.participants || []) {
+    const club = organization(row.team_name);
+    const nick = participantKey(club, row.nickname);
+    if (
+      byClub.get(club)?.some((p) => participantKey(club, p.nickname) === nick)
+    )
+      continue;
+    const id = "roster:" + club + ":" + nick;
+    if (!additional.has(id))
+      additional.set(id, {
+        player_id: id,
+        nickname: row.nickname,
+        team_name: row.team_name,
+        roster: { label: row.label, asOf: row.asOf },
+      });
   }
   return [...data.players, ...additional.values()];
 }

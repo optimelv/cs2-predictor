@@ -56,6 +56,14 @@ The Docker image installs the pinned HTTP-adapter dependencies and Compose selec
 
 `Refresh verified player profiles` publishes the authenticated Oracle profile cache independently of match collection. It runs hourly or on manual dispatch, merges through the existing profile validator, runs the full product checks, and commits only `players.json` and its browser bundle. Original field dates remain intact; an expired match snapshot still fails the separate match/model publication gate.
 
+## Match detail coverage
+
+The regular release checks the open [Cito API](https://citoapi.com/cs2-dataset/) and [cs2-api.org](https://cs2-api.org/cs2-dataset/) CS2 sample after results are verified. The sample is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). StrikeSignal filters the records, aligns the two sides, and derives totals for unchanged lineups. The free window can lag behind play. The latest coverage appears under Data & model. A failed refresh preserves existing records.
+
+The [Singapore Major archive](https://www.cs2majors.com/singapore-2026/) provides a dated set of tournament totals and supplementary map scores. The [BO3.gg final](https://bo3.gg/matches/natus-vincere-vs-furia-13-12-2026) supplies its series and four player scorecards. These are historical observations. Neither is used to infer future lineups. The photo update checks the [CS2 Majors directory](https://www.cs2majors.com/players/) for new team and nickname pairs, stores links only and never downloads portraits. The regular job does not crawl BO3.gg or HLTV for reports.
+
+Use `python3 -B scripts/test_scorecards.py` for offline checks. Replay the four CSV tables with `python3 -B scripts/sync_scorecards.py --folder <sample> --data <copy-of-docs-data>`. For a live source check replace `--folder <sample>` with `--refresh`. Duplicate identities, map conflicts and implausible scores are rejected. Only the match detail endpoint returns the full scorecard. A player appearance query returns just that player's recorded maps.
+
 ## Development
 
 Use Node.js 24 (also used by CI). JSON snapshots live in `docs/data/`; browser bundles loaded by the page live in `docs/vendor/`. The Python exporters and refresh workflow must update both together.

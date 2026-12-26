@@ -11,6 +11,7 @@ import {
   type DeskData,
 } from "@/lib/data";
 export function Evidence({ data }: { data: DeskData }) {
+  const reports = data.snapshot.coverage.reports;
   const registry = data.snapshot.model_registry,
     baseline = registry?.baseline,
     evaluation = registry?.monitoring?.champion_metrics || baseline?.metrics,
@@ -79,6 +80,54 @@ export function Evidence({ data }: { data: DeskData }) {
             Open match desk →
           </Link>
         </section>
+        {reports && reports.series > 0 && (
+          <section className="evidence-section">
+            <h2>Match detail coverage</h2>
+            <p>
+              Tracked PandaScore results through {dateLabel(reports.through)},
+              excluding forfeits. Older archives have separate coverage.
+            </p>
+            <dl className="evidence-list">
+              {[
+                [
+                  "Series with all map scores",
+                  reports.complete,
+                  reports.series,
+                ],
+                [
+                  "Series with a saved forecast",
+                  reports.forecasts,
+                  reports.series,
+                ],
+                [
+                  "Series with player stats on every map",
+                  reports.playerSeries,
+                  reports.series,
+                ],
+                [
+                  "Scored maps with player stats",
+                  reports.playerMaps,
+                  reports.maps,
+                ],
+              ].map(([label, n, total]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>
+                    {n} / {total}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              Maps and individual results can arrive later than the final score.
+              A tournament roster does not confirm who played in a specific
+              match.
+            </p>
+            <Link className="back-link" to="/history">
+              Browse results <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        )}
         <section className="evidence-section">
           <h2>Player profiles and images</h2>
           <dl className="evidence-list">
@@ -151,6 +200,55 @@ export function Evidence({ data }: { data: DeskData }) {
                 series.
               </p>
             ))}
+        </section>
+        <section className="evidence-section">
+          <h2>Match and player credits</h2>
+          <p>
+            Selected CS2 maps and scorecards come from the{" "}
+            <a href="https://citoapi.com/cs2-dataset/">Cito API</a> and{" "}
+            <a href="https://cs2-api.org/cs2-dataset/">cs2-api.org dataset</a>,
+            licensed under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            . We matched series, aligned team order and calculated series
+            totals. For series we calculate ourselves, average damage is
+            weighted by rounds.
+          </p>
+          <p>
+            The{" "}
+            <a href="https://www.cs2majors.com/singapore-2026/">
+              Singapore Major archive
+            </a>{" "}
+            supplies event totals and map results. The final’s player stats come
+            from{" "}
+            <a href="https://bo3.gg/matches/natus-vincere-vs-furia-13-12-2026">
+              BO3.gg
+            </a>
+            , including{" "}
+            <a href="https://bo3.gg/matches/natus-vincere-vs-furia-13-12-2026/dust2">
+              Dust2
+            </a>
+            ,{" "}
+            <a href="https://bo3.gg/matches/natus-vincere-vs-furia-13-12-2026/ancient">
+              Ancient
+            </a>
+            ,{" "}
+            <a href="https://bo3.gg/matches/natus-vincere-vs-furia-13-12-2026/inferno">
+              Inferno
+            </a>{" "}
+            and{" "}
+            <a href="https://bo3.gg/matches/natus-vincere-vs-furia-13-12-2026/cache">
+              Cache
+            </a>
+            . Tournament ratings have their own time window.
+          </p>
+          <p>
+            Team marks and portraits come from the teams, PandaScore, BLAST,
+            <a href="https://futesports.gg/teams/cs2">FUT Esports</a>,{" "}
+            <a href="https://prosettings.net/players/fr3nd/">ProSettings</a>,
+            previous profile records and{" "}
+            <a href="https://www.cs2majors.com/credits/">CS2 Majors</a>.
+            Initials appear when a portrait is unavailable.
+          </p>
         </section>
         <section className="evidence-section">
           <h2>Privacy and saved picks</h2>

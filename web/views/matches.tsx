@@ -1,9 +1,18 @@
 import { MatchRow } from "@/components/match-row";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, Undo2, Share2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Undo2,
+  Share2,
+  GitFork,
+  History as HistoryIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchField } from "@/components/search-field";
+import { Lineups } from "@/components/lineup";
 import { ResultDetail } from "@/components/result-detail";
 import { MapResults, Scoreboard } from "@/components/scoreboard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -297,69 +306,14 @@ function MatchDetail({
           {!done && !!match.map_results?.length && (
             <MapResults match={match} maps={match.map_results} />
           )}
-          {match.lineups?.team1?.length || match.lineups?.team2?.length ? (
-            <>
-              <div className="section-heading">
-                <h3>Lineups</h3>
-                <p>Only source-confirmed players are shown.</p>
-              </div>
-              <div className="sample-grid">
-                {(["team1", "team2"] as const).map((side, i) => (
-                  <section key={side}>
-                    <h4>{i === 0 ? match.team1_name : match.team2_name}</h4>
-                    <ul className="lineup-list">
-                      {match.lineups?.[side]?.length ? (
-                        match.lineups[side]!.map((player, i) => {
-                          const name =
-                            typeof player === "string"
-                              ? player
-                              : player.nickname;
-                          const team =
-                            side === "team1"
-                              ? match.team1_name
-                              : match.team2_name;
-                          const matching = data.players.filter((p) =>
-                            typeof player !== "string" && player.player_id
-                              ? p.player_id === player.player_id
-                              : p.nickname.toLowerCase() ===
-                                  name.toLowerCase() &&
-                                clubKey(p.team_name || "") === clubKey(team),
-                          );
-                          const profile =
-                            matching.length === 1 ? matching[0] : undefined;
-                          return (
-                            <li key={i}>
-                              {profile ? (
-                                <Link
-                                  to={
-                                    "/players/" +
-                                    encodeURIComponent(profile.player_id)
-                                  }
-                                >
-                                  {name}
-                                  <ArrowRight />
-                                </Link>
-                              ) : (
-                                name
-                              )}
-                            </li>
-                          );
-                        })
-                      ) : (
-                        <li className="subline">Lineup not confirmed</li>
-                      )}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-            </>
-          ) : (
-            !done && (
+          {!done &&
+            (match.lineups?.team1?.length || match.lineups?.team2?.length ? (
+              <Lineups match={match} data={data} />
+            ) : (
               <p className="lineup-note subline">
                 Lineups are still unconfirmed.
               </p>
-            )
-          )}
+            ))}
           <Dialog>
             <DialogTrigger render={<Button variant="outline" />}>
               Simulate map veto
@@ -376,7 +330,7 @@ function MatchDetail({
             </DialogContent>
           </Dialog>
         </section>
-        <aside className="pick-panel">
+        <aside className={done ? "pick-panel result-links" : "pick-panel"}>
           {done ? (
             <>
               <h2>{saved ? "Your pick" : "More from the circuit"}</h2>
@@ -386,7 +340,13 @@ function MatchDetail({
                   className="related-link"
                   to={"/events/" + encodeURIComponent(event.id)}
                 >
-                  Tournament bracket <ArrowRight />
+                  <span className="team">
+                    <span className="related-icon">
+                      <GitFork />
+                    </span>
+                    Tournament bracket
+                  </span>{" "}
+                  <ArrowRight />
                 </Link>
               )}
               {[match.team1_name, match.team2_name].map((n) => (
@@ -400,7 +360,13 @@ function MatchDetail({
                 </Link>
               ))}
               <Link className="related-link" to="/history">
-                Results archive <ArrowRight />
+                <span className="team">
+                  <span className="related-icon">
+                    <HistoryIcon />
+                  </span>
+                  Results archive
+                </span>{" "}
+                <ArrowRight />
               </Link>
             </>
           ) : (

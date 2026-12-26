@@ -1,6 +1,9 @@
 // Exact organization aliases only. Never collapse Academy or other roster suffixes.
 export const clubAliases = new Map([
   ["navi", "natus vincere"],
+  ["9z team", "9z"],
+  ["lynn vision gaming", "lynn vision"],
+  ["nemiga gaming", "nemiga"],
   ["fut esports", "fut"],
   ["nip", "ninjas in pyjamas"],
   ["team spirit", "spirit"],

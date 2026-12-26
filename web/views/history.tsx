@@ -128,7 +128,9 @@ export function History({ data }: { data: DeskData | null }) {
         <div>
           <h1 tabIndex={-1}>
             {id
-              ? "Stored match result"
+              ? displayed[0]
+                ? displayed[0].team1_name + " vs " + displayed[0].team2_name
+                : "Match result"
               : team
                 ? team + " results"
                 : "Results archive"}

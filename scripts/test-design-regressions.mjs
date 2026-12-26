@@ -299,10 +299,28 @@ try {
       );
     assert.equal(positions.length, 5);
     assert.equal(new Set(positions).size, 1, "Five players on one row");
-    await page.getByRole("link", { name: /coach sidde/i }).waitFor();
+    await page
+      .locator(".coach-link")
+      .filter({ hasText: /coach sidde/i })
+      .waitFor();
     await fits();
     await open("history/pandascore%3A1817185");
     await page.getByRole("heading", { name: "Recorded lineups" }).waitFor();
+    const card = page.locator(".match-lineups");
+    await card.locator(".card-figures").first().waitFor();
+    assert.equal(await card.locator("a.roster-member:visible").count(), 10);
+    assert.equal(await page.locator('main a[href^="http"]').count(), 0);
+    assert.deepEqual(await card.getByRole("tab").allTextContents(), [
+      "Series",
+      "Dust2",
+      "Ancient",
+      "Inferno",
+      "Cache",
+    ]);
+    assert.match(await card.innerText(), /77 \/ 40/);
+    await card.getByRole("tab", { name: "Dust2" }).click();
+    await card.getByText("21 / 7", { exact: true }).first().waitFor();
+    assert.equal(await card.locator(".card-figures:visible").count(), 10);
     assert.deepEqual(
       await page.locator(".map-timeline strong").allTextContents(),
       ["Dust2", "Ancient", "Inferno", "Cache"],
@@ -322,6 +340,114 @@ try {
       `Landing, switchable match preview, rounded match/event cards, date bounds, rankings at ${width}px`,
     );
   }
+  await open("history/pandascore%3A1817180");
+  await page.locator(".tournament-squads").waitFor();
+  assert.equal(
+    await page.locator(".tournament-squads .roster-member").count(),
+    10,
+  );
+  assert.match(
+    await page.locator(".tournament-squads").innerText(),
+    /Match lineups are unconfirmed/,
+  );
+  assert.equal(
+    await page.getByText("Recorded lineups", { exact: true }).count(),
+    0,
+  );
+  const squad = page.locator(".tournament-squads .tile-window").first();
+  await squad.getByRole("button", { name: /Next player/ }).click();
+  await page.waitForFunction(
+    () => document.querySelector(".tournament-squads ul")?.scrollLeft > 3,
+  );
+  await fits();
+  await open("players?sample=singapore");
+  await page.getByText("160 profiles from one tournament.").waitFor();
+  assert.equal(
+    await page.locator(".page-heading .count").textContent(),
+    "160 profiles",
+  );
+  const searchTournament = page.getByLabel("Find a player or team");
+  await searchTournament.fill("Techno4K");
+  assert.match(
+    await page.locator(".player-profile-link").first().getAttribute("href"),
+    /hltv%3A20275/,
+  );
+  await searchTournament.fill("dev1ce");
+  assert.match(
+    await page.locator(".player-profile-link").first().getAttribute("href"),
+    /hltv%3A7592/,
+  );
+  await searchTournament.fill("fr3nd");
+  await page
+    .getByRole("button", { name: "Compare player", exact: true })
+    .click();
+  await page.getByRole("heading", { name: "Choose an opponent" }).waitFor();
+  await searchTournament.fill("molodoy");
+  await page
+    .getByRole("button", { name: "Compare player", exact: true })
+    .click();
+  await page
+    .locator(".compare-matrix")
+    .getByText("1.44", { exact: true })
+    .first()
+    .waitFor();
+  await page.getByRole("link", { name: "fr3nd", exact: true }).click();
+  await page.getByRole("link", { name: "Back to comparison" }).click();
+  await page
+    .locator(".compare-matrix")
+    .getByText("1.44", { exact: true })
+    .first()
+    .waitFor();
+  await fits();
+  await page
+    .getByRole("link", { name: "Singapore Major", exact: true })
+    .first()
+    .click();
+  await page.getByText("160 profiles from one tournament.").waitFor();
+  await page.getByLabel("Find a player or team").fill("molodoy");
+  await page.locator(".player-profile-link").first().click();
+  await page.locator(".major-stats").waitFor();
+  await page.locator(".map-plot button").first().waitFor();
+  const plot = page.locator(".map-plot:visible");
+  const selectedInView = () =>
+    page.waitForFunction(() => {
+      const strip = document.querySelector(".plot-window");
+      const selected = strip?.querySelector('[aria-pressed="true"]');
+      if (!strip || !selected) return false;
+      const outer = strip.getBoundingClientRect(),
+        bar = selected.getBoundingClientRect();
+      return bar.left >= outer.left - 1 && bar.right <= outer.right + 1;
+    });
+  await selectedInView();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForFunction(
+    () => document.querySelector(".plot-window")?.clientWidth > 900,
+  );
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.waitForFunction(
+    () => document.querySelector(".plot-window")?.clientWidth < 320,
+  );
+  await selectedInView();
+  await plot.getByRole("button", { pressed: true }).press("Home");
+  await selectedInView();
+  assert.equal(
+    await plot.locator("button").first().getAttribute("aria-pressed"),
+    "true",
+  );
+  await plot.locator("button").first().press("End");
+  assert.equal(
+    await plot.locator("button").last().getAttribute("aria-pressed"),
+    "true",
+  );
+  await page.getByRole("tab", { name: "ADR", exact: true }).click();
+  await fits();
+  await open("players?compare=hltv%3A24144%2Chltv%3A2023");
+  await page.getByRole("tab", { name: "Singapore" }).click();
+  await page.getByText("1.44", { exact: true }).first().waitFor();
+  await fits();
+  checks.push(
+    "Dated player leaderboard and comparison, keyboard chart, native scorecards and map tabs",
+  );
   await page.setViewportSize({ width: 1440, height: 1000 });
   await open("teams");
   const circuitCount = await page.locator(".rank-table tbody tr").count();

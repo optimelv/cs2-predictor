@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-const css = readFileSync("web/styles.css", "utf8");
+const css = ["web/styles.css", "web/reports.css"]
+  .map((path) => readFileSync(path, "utf8"))
+  .join("\n");
 for (const declaration of css.matchAll(
   /(?:^|[;{\n])\s*(?:gap|padding(?:-inline|-block|-left|-right|-top|-bottom)?|margin(?:-inline|-block|-left|-right|-top|-bottom)?):\s*([^;{}]+);/g,
 )) {

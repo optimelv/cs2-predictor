@@ -398,8 +398,34 @@ assert.equal(desk.probability({ ...match, status: "delayed" }), null);
     /\/player\/image\/23805\//,
   );
   assert.equal(desk.clubKey("GOSH"), desk.clubKey("BC.Game Esports"));
+  const archived = rosterDirectory({ ...source,
+    players: [{ nickname:"device", player_id:"test:1", team_name:"100 Thieves" },{ nickname:"Techno", player_id:"test:2", team_name:"The MongolZ" }],
+    participants:[{ team_name:"100 Thieves", nickname:"dev1ce" },{ team_name:"TheMongolz", nickname:"Techno4K" },{ team_name:"Other", nickname:"Techno4K" }] });
+  assert.equal(archived.filter(p=>p.nickname==="Techno4K").length, 1);
+  assert.equal(archived.find(p=>p.nickname==="Techno4K").team_name, "Other");
+  assert.equal(archived.filter(p=>p.nickname==="dev1ce").length, 0);
+  assert.match(rosterPortrait({team_name:"FUT Esports",nickname:"coolio"}).src,/futesports\.gg/);
+  assert.match(rosterPortrait({team_name:"Wildcard",nickname:"fr3nd"}).src,/prosettings\.net/);
   assert.equal(
     rosterPortrait({ team_name: "FURIA Academy", nickname: "FalleN" }),
     undefined,
   );
+}
+
+{
+ const compiled=await build({entryPoints:["web/lib/box-score.ts"],bundle:true,format:"esm",platform:"node",write:false});
+ const {aggregateBox}=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
+ const five=prefix=>Array.from({length:5},(_,i)=>({nickname:prefix+i,kills:i,deaths:12,assists:0,adr:50}));
+ const map={team1:five("a"),team2:five("b")},second=structuredClone(map);
+ second.team1[0].adr=100;second.team2[0].adr=null;second.team2[0].assists=null;
+ second.team1.reverse();
+ const all=aggregateBox([map,second],[15,20]);
+ assert.deepEqual(all.team1[0],{nickname:"a0",kills:0,deaths:24,assists:0,adr:78.6});
+ assert.equal(all.team2[0].adr,null);
+ assert.equal(all.team2[0].assists,null);
+ assert.equal(aggregateBox([map,null],[15,20]),undefined);
+ second.team2[0].nickname="sub";
+ assert.equal(aggregateBox([map,second],[15,20]),undefined);
+ const thin={...data,players:[{nickname:"Test",player_id:"1"}],identitiesRequested:true,profilesRequested:false};
+ assert.deepEqual(desk.mergeDesk(thin,{...data,profilesRequested:true}).players,[],"Never promote a thin identity to a statistical profile");
 }

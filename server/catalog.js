@@ -40,8 +40,22 @@ function dateInRange(row, params) {
 }
 
 function matchSummary(row) {
-  const { lineups: _lineups, map_results: _mapResults, veto_text: _vetoText, ...summary } = row;
+  const { lineups: _lineups, map_results: _mapResults, veto_text: _vetoText, box_scores: _boxes, ...summary } = row;
   return summary;
+}
+
+// A profile request may only see its own team's player line, not all ten.
+function appearanceSummary(row, params) {
+  const summary = matchSummary(row);
+  if (!params.history || !params.team || !params.player || !row.box_scores?.by_map) return summary;
+  const side = organization(row.team1_name) === organization(params.team) ? "team1" : "team2";
+  const nick = params.player.trim().toLowerCase();
+  const player_maps = row.box_scores.by_map.flatMap((box, i) => {
+    const lines = box?.[side]?.filter(r => r.nickname.toLowerCase() === nick);
+    const name = row.maps?.[i]?.map_name;
+    return name && lines?.length === 1 ? [{...lines[0], map_name:name, position:i+1}] : [];
+  });
+  return player_maps.length ? {...summary, player_maps} : summary;
 }
 
 function playerSummary(row) {
@@ -329,7 +343,7 @@ export function queryCatalog(resource, datasets, rawParams = {}) {
   const limit = boundedLimit(rawParams.limit);
   const page = filtered.slice(offset, offset + limit).map((row) => {
     if (params.detail === "full") return row;
-    if (resource === "matches") return matchSummary(row);
+    if (resource === "matches") return appearanceSummary(row, params);
     if (resource === "players") return playerSummary(row);
     return row;
   });

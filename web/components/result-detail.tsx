@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   dateLabel,
   timeLabel,
@@ -10,6 +10,7 @@ import {
   type Match,
 } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { Lineups } from "./lineup";
 import { Crest } from "./crest";
 
 type MapRow = NonNullable<Match["map_results"]>[number] & {
@@ -106,27 +107,19 @@ export function ResultDetail({
       : undefined;
   const teams = [match.team1_name, match.team2_name];
   const count = maps.length || games.length;
-  const archivedTeams = row.lineups;
-  const hasTeams =
-    (stored ||
-      (!match.lineups?.team1?.length && !match.lineups?.team2?.length)) &&
-    !!(archivedTeams?.team1?.length || archivedTeams?.team2?.length);
+  const lineups = {
+    team1: row.lineups?.team1?.length
+      ? row.lineups.team1
+      : match.lineups?.team1,
+    team2: row.lineups?.team2?.length
+      ? row.lineups.team2
+      : match.lineups?.team2,
+  };
   return (
     <div className="post-match">
       <section className="series-summary">
         <div className="section-heading roster-head">
           <h3>Map breakdown</h3>
-          {row.map_source?.startsWith("https://egamersworld.com/") && (
-            <a
-              href={row.map_source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="action-link"
-            >
-              Match report
-              <ExternalLink />
-            </a>
-          )}
         </div>
         {count ? (
           <ol className="map-timeline">
@@ -189,13 +182,12 @@ export function ResultDetail({
         )}
         {count > 0 && !maps.length && (
           <p className="subline">
-            Map winners and duration from PandaScore. Map names and round scores
-            were not supplied.
+            Only map winners and durations are available.
           </p>
         )}
         {maps.length > 0 && (
           <p className="subline">
-            Round scores follow the scoreboard order, {teams[0]} first.
+            Round scores show {teams[0]} first and {teams[1]} second.
           </p>
         )}
       </section>
@@ -239,33 +231,13 @@ export function ResultDetail({
           </p>
         )}
       </section>
-      {hasTeams && (
-        <section className="series-summary">
-          <div className="section-heading roster-head">
-            <h3>Recorded lineups</h3>
-            {row.lineup_source?.startsWith("https://bo3.gg/matches/") && (
-              <a
-                className="action-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={row.lineup_source}
-              >
-                Lineup source <ExternalLink />
-              </a>
-            )}
-          </div>
-          {(["team1", "team2"] as const).map((side, i) =>
-            archivedTeams?.[side]?.length ? (
-              <p key={side}>
-                <strong>{teams[i]}</strong>{" "}
-                {archivedTeams[side]
-                  ?.map((p) => (typeof p === "string" ? p : p.nickname))
-                  .join(", ")}
-              </p>
-            ) : null,
-          )}
-        </section>
-      )}
+      <Lineups
+        key={row.match_id + String(!!row.box_scores)}
+        match={{ ...row, lineups }}
+        maps={maps}
+        data={data}
+        recorded
+      />
       {error && (
         <div role="status">
           Archive unavailable.{" "}

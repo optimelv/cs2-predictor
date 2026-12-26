@@ -114,7 +114,6 @@
   --space-16: 64px;
   --space-20: 80px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --crest-edge: rgb(0 0 0 / 65%);
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -125,7 +124,6 @@
   --sidebar-ring: var(--ring);
 }
 .dark {
-  --crest-edge: rgb(255 255 255 / 62%);
   color-scheme: dark;
   --background: #101113;
   --foreground: #f6f5f2;
@@ -328,33 +326,38 @@ h1:focus {
   height: 30px;
   flex: 0 0 30px;
   display: inline-grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   vertical-align: middle;
   line-height: 1;
   place-items: center;
-  background: var(--secondary);
-  border-radius: 4px;
-  overflow: hidden;
-  color: var(--foreground);
   font-size: 10px;
   font-weight: 600;
 }
-.crest:has(img) {
-  background: transparent;
+.crest:not(:has(img)) {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-radius: var(--radius-sm);
 }
 .crest img {
-  display: block;
-  min-width: 0;
-  min-height: 0;
-  box-sizing: border-box;
-  object-position: center;
-  align-self: center;
-  justify-self: center;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: none;
-  padding: var(--space-1);
+  display:block;
+  min-width:0;
+  min-height:0;
+  object-fit:contain;
+  object-position:center;
+  width:84%;
+  height:84%;
 }
+.dark .crest:is([data-mark="b8"],[data-mark="eyeballers"],[data-mark="hotu"],[data-mark="the_one"],[data-mark="ninjas_in_pyjamas"],[data-mark="nemesis"]) img {
+  filter:brightness(0) invert(1);
+}
+html:not(.dark) .crest:is([data-mark="spirit"],[data-mark="big"],[data-mark="mibr"],[data-mark="fut"],[data-mark="pain"]) img {
+  filter:brightness(.22);
+}
+/* A single neutral hairline gives unknown black or white artwork a visible edge. */
+.crest[data-art="source"] img { filter: drop-shadow(0 0 .65px rgb(22 22 22 / 85%)); }
+.dark .crest[data-art="source"] img { filter: drop-shadow(0 0 .65px rgb(245 245 245 / 85%)); }
+.dark .crest[data-mark="100_thieves"] img { filter:invert(1) hue-rotate(180deg); }
+html:not(.dark) .crest[data-mark="vitality"] img { filter:brightness(.62); }
 .event-state {
   display: flex;
   flex-direction: column;
@@ -2317,20 +2320,6 @@ html[data-input="keyboard"] .series-details {
 .duel > div:first-child {
   max-width: 58%;
 }
-.crest[data-art="club"]:has(img) {
-  background: transparent;
-}
-.crest[data-art="club"] img {
-  padding: 0;
-  object-fit: contain;
-  filter: none;
-}
-.crest:has(img) {
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-}
-.crest {
-  border-radius: var(--radius-sm);
-}
 .event-date strong {
   font: 400 27px/1.1 var(--poster);
   letter-spacing: 0;
@@ -4057,9 +4046,6 @@ button.duel-centre {
   font-size: 0.75rem;
   margin-top: var(--space-1);
 }
-.dark .crest[data-ink="true"] img {
-  filter: brightness(0) invert(1);
-}
 .compare-matrix td small + small {
   font-size: 0.72rem;
 }
@@ -4069,9 +4055,6 @@ button.duel-centre {
 #root > .canvas { width:100%; flex:1; display:flex; flex-direction:column; min-width:0 }
 .route-content { flex:1 0 auto; min-width:0 }
 .canvas > .site-footer { margin-bottom:0; align-items:center; padding-bottom:max(var(--space-6),env(safe-area-inset-bottom)) }
-.crest[data-art]:has(img){ background:none }
-.crest[data-art] img { padding:0; filter: drop-shadow(0 0 .7px var(--crest-edge)) drop-shadow(0 0 .5px var(--crest-edge)) }
-.crest:not(:has(img)){background:var(--muted); color:var(--muted-foreground)}
 .ranking-tools {justify-content:flex-start}
 .ranking-scope {display:flex;align-items:center;gap:var(--space-1);max-width:100%}
 .ranking-scope button {min-height:44px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-control);font-size:.875rem;font-weight:600;line-height:1.35;color:var(--muted-foreground);cursor:pointer;transition:background-color 140ms var(--ease-out),color 140ms var(--ease-out)}
@@ -4147,7 +4130,6 @@ button.duel-centre {
   a.roster-member:hover {border-color:var(--muted-foreground)}
   a.roster-member:hover img {transform:scale(1.04)}
   a.roster-member:hover .roster-name svg {transform:translateX(2px);color:var(--signal)}
-  .coach-link:hover strong {text-decoration:underline;text-underline-offset:.2em}
 }
 @media (prefers-reduced-motion:no-preference) {
   a.roster-member:active{transform:scale(.985)}

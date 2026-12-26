@@ -137,4 +137,11 @@ assert.equal(queryCatalog("brackets",aliased,{event:"blast-rivals-s2-2026"}).ok,
   assert.equal(count("1win","Fallen"),0);
   assert.equal(count("FURIA","fallen"),1);
   assert.equal(count("FURIA Academy","fallen"),0);
+  match.box_scores={source:"fixture",by_map:[{team1:[{nickname:"fame",kills:0}],team2:[{nickname:"FalleN",kills:15}]}]};
+  const query=(params)=>queryCatalog("matches",data,{history:"1",...params}).data[0];
+  assert.deepEqual(query({team:"1win",player:"fame"}).player_maps,[{map_name:"Nuke",position:1,nickname:"fame",kills:0}]);
+  assert.equal(query({team:"FURIA",player:"FalleN"}).player_maps[0].kills,15);
+  for(const params of [{},{team:"1win"},{player:"fame"},{team:"1win",player:"fame"}])assert.equal("box_scores" in query(params),false);
+  assert.equal(query({}).player_maps,undefined);
+  assert.deepEqual(query({id:match.match_id,detail:"full"}).box_scores,match.box_scores);
 }

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Portrait } from "@/components/portrait";
+import { eventLine, majorDate, majorEvent, majorMetrics } from "@/lib/major";
 import { dateLabel, number, type Player } from "@/lib/data";
 import { comparePlayerProfiles } from "../../docs/lib/player-compare.js";
 
@@ -97,18 +98,40 @@ function Matrix({
 }
 export function Comparison({
   players,
+  tournamentOnly,
   onChange,
   onPick,
   editing,
 }: {
   players: Player[];
+  tournamentOnly?: boolean;
   onChange: (ids: string[]) => void;
   onPick: (i: number) => void;
   editing: number | null;
 }) {
   const ids = players.map((p) => p.player_id);
+  const [a, b] = players.map(eventLine);
   const read =
     players.length === 2 ? comparePlayerProfiles(players[0], players[1]) : null;
+  const tournamentMatrix =
+    a && b ? (
+      <>
+        <Matrix
+          players={players}
+          caption={majorEvent}
+          rows={majorMetrics.map(([key, label, digits]) => ({
+            label,
+            left: a[key],
+            right: b[key],
+            digits,
+          }))}
+        />
+        <p className="compare-note">
+          {majorEvent} through {dateLabel(majorDate)}. Both players are shown
+          for this tournament only.
+        </p>
+      </>
+    ) : null;
   const dateNotes = (traits = false) => (
     <div className="compare-dates">
       {asOf(
@@ -136,7 +159,9 @@ export function Comparison({
                 to={
                   "/players/" +
                   encodeURIComponent(p.player_id) +
-                  "?compare=" +
+                  (tournamentOnly
+                    ? "?sample=singapore&compare="
+                    : "?compare=") +
                   encodeURIComponent(ids.join(","))
                 }
               >
@@ -186,13 +211,18 @@ export function Comparison({
           <span className="duel-centre">VS</span>
         )}
       </div>
-      {read && editing === null && (
-        <Tabs defaultValue="summary">
+      {read && editing === null && tournamentOnly && tournamentMatrix}
+      {read && editing === null && !tournamentOnly && (
+        <Tabs key={String(!!a && !!b)} defaultValue="summary">
           <TabsList aria-label="Comparison stats">
             <TabsTrigger value="summary">Overview</TabsTrigger>
             <TabsTrigger value="style">Playing style</TabsTrigger>
             <TabsTrigger value="maps">Maps</TabsTrigger>
+            {a && b && <TabsTrigger value="major">Singapore</TabsTrigger>}
           </TabsList>
+          {a && b && (
+            <TabsContent value="major">{tournamentMatrix}</TabsContent>
+          )}
           <TabsContent value="summary">
             {dateNotes()}
             <Matrix
@@ -208,8 +238,8 @@ export function Comparison({
             />
             <p className="compare-note">
               Rating 3.0 covers three months. Recent form and ADR use their own
-              series dates. ADR is average damage per round. A dash means no
-              data.
+              series dates. ADR is average damage per round. N/A means the value
+              was unavailable.
             </p>
           </TabsContent>
           <TabsContent value="style">
@@ -221,8 +251,8 @@ export function Comparison({
               caption="Playing style out of 100"
             />
             <p className="compare-note">
-              Each trait uses a 0–100 scale. A dash means the source has no
-              value for that player.
+              Each trait uses a 0–100 scale. N/A means the source has no value
+              for that player.
             </p>
           </TabsContent>
           <TabsContent value="maps">
@@ -249,7 +279,7 @@ export function Comparison({
                 />
                 <p className="compare-note">
                   Average rating, sample size and last recorded date on each
-                  map. A dash means no recorded rating.
+                  map. N/A means no recorded rating.
                 </p>
               </>
             ) : (

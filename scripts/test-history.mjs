@@ -78,3 +78,20 @@ assert.equal(inferred.champion_name, "Alpha");
 assert.deepEqual(inferred.bracket.rounds.map((round) => round.name).slice(-3), ["Semifinals", "Third place", "Grand final"]);
 assert.equal(inferred.bracket.rounds.find((round) => round.name === "Grand final").matches[0].best_of, 5);
 console.log("historical playoff inference tests ok");
+
+{
+  const side = ["team1","team2"];
+  const games = ["MOUZ", "Spirit", "MOUZ"].map((winner_name,i)=>({winner_name,position:i+1}));
+  const row = {...observed, source:"pandascore", maps:games.map(g=>({map_name:"Map"+g.position,winner_name:g.winner_name})),
+    game_results:games, lineups:{team1:["a"],team2:["b"]},lineup_source:"verified",map_source:"verified",
+    box_scores:{source:"verified",by_map:[{},{},{}]}};
+  const replay = patch=>mergeHistoryMatches({contract_version:"1.0",matches:[row]},[{...observed,...patch}]).matches[0];
+  assert.ok(replay({maps:[],lineups:{}}).box_scores);
+  assert.ok(replay({game_results:games.slice().reverse()}).box_scores,"Provider order may change while positions stay identical");
+  for(const patch of [{game_results:games.slice(0,2)}, {forfeit:true}, {game_results:[{position:1,winner_name:"Spirit"},...games.slice(1)]}, {score1:1,score2:2,winner_name:"Spirit"}]){
+    const merged=replay(patch);
+    assert.ok(!merged.maps?.length&&!merged.box_scores&&!merged.map_source);
+    assert.ok(side.every(s=>!merged.lineups[s].length));
+  }
+  assert.ok(!replay({lineups:{team1:["sub"]}}).box_scores);
+}

@@ -1,0 +1,464 @@
+/* One rail for mixed navigation and team identities. */
+.pick-panel.result-links {
+  gap: 0;
+  min-width: 0;
+  padding-block-end: var(--space-2);
+}
+.result-links h2,
+.result-links > p {
+  padding-bottom: var(--space-4);
+}
+.result-links .related-link {
+  min-height: 3.75rem;
+  padding-block: var(--space-2);
+  gap: var(--space-3);
+}
+.result-links .team {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.related-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--muted-foreground);
+}
+.related-link > svg {
+  flex: none;
+  color: var(--muted-foreground);
+  transition: transform 150ms var(--ease-out);
+}
+.related-link .related-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.evidence-section p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Player cards in a team page and in the narrower match column. */
+.tile-window,
+.player-form {
+  min-width: 0;
+  container-type: inline-size;
+}
+.tile-window .roster-five {
+  margin-block: var(--space-3) 0;
+}
+.tile-window .roster-member {
+  justify-content: flex-start;
+}
+.match-lineups .roster-member {
+  background: color-mix(in srgb, var(--background) 50%, var(--card));
+}
+.match-lineups .roster-member .player-portrait {
+  background: linear-gradient(155deg, var(--card), var(--muted));
+  aspect-ratio: 1.15;
+}
+.roster-member .player-portrait[data-thumbnail] img {
+  max-height: 96px;
+  max-width: 96px;
+  align-self: flex-end;
+  margin-inline: auto;
+  object-position: center bottom;
+}
+.roster-member .roster-name {
+  min-height: 3rem;
+}
+.match-lineups .roster-name {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.9rem;
+  justify-content: space-between;
+  text-align: left;
+  line-height: 1.3;
+}
+.roster-name bdi {
+  min-width: 0;
+}
+.match-lineups .roster-name svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.card-figures {
+  margin-top: auto;
+  margin-inline: var(--space-3);
+  padding-block: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.785rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.card-figures div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.card-figures dt,
+.major-stats dt {
+  color: var(--muted-foreground);
+}
+.card-figures abbr {
+  text-decoration: none;
+}
+.card-figures dd {
+  font-weight: 620;
+  white-space: nowrap;
+}
+.card-figures [data-positive="true"] {
+  color: var(--signal);
+}
+.lineup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+.tournament-squads .lineup-grid {
+  margin-top: var(--space-4);
+}
+.lineup-side {
+  min-width: 0;
+}
+.lineup-side h4 {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.lineup-side h4 a {
+  width: fit-content;
+  max-width: 100%;
+}
+.match-lineups [data-slot="tabs"],
+.match-lineups [data-slot="tabs-content"],
+.player-form [data-slot="tabs-content"] {
+  min-width: 0;
+}
+.match-lineups [data-slot="tabs-list"],
+.player-form [data-slot="tabs-list"] {
+  max-width: 100%;
+  height: auto;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+.match-lineups [data-slot="tabs-trigger"],
+.player-form [data-slot="tabs-trigger"] {
+  flex: none;
+  min-height: 2.75rem;
+}
+@container (max-width:50rem) {
+  .tile-window .roster-five {
+    gap: var(--space-2);
+    grid-template-columns: repeat(5, minmax(8.15rem, 1fr));
+    scroll-snap-type: x proximity;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding: 0;
+    padding: var(--space-1) 0 var(--space-2);
+    scrollbar-width: thin;
+  }
+  .tile-window .roster-name {
+    padding-inline: var(--space-2);
+    font-size: 0.85rem;
+  }
+  .tile-window .roster-five li {
+    scroll-snap-align: start;
+  }
+  .tile-window .roster-member:focus-visible {
+    outline-offset: -3px;
+  }
+  .tile-window .card-figures {
+    margin-inline: var(--space-2);
+  }
+}
+.sample-nav {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  font-weight: 610;
+  flex-wrap: wrap;
+}
+.sample-nav a {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--muted-foreground);
+  border-bottom: 2px solid transparent;
+  font-size: 0.925rem;
+}
+.sample-nav [aria-current="page"] {
+  border-bottom-color: var(--signal);
+  color: var(--foreground);
+}
+.player-grid[data-major="true"] :is(.directory-columns, .player-card) {
+  grid-template-columns: minmax(0, 1fr) repeat(4, minmax(4rem, 0.22fr)) 4.5rem;
+}
+@media (max-width: 680px) {
+  .player-grid[data-major="true"] :is(.directory-columns, .player-card) {
+    grid-template-columns: minmax(0, 1fr) 3.125rem 2.25rem 2.75rem;
+  }
+  .player-grid[data-major="true"] .event-kd {
+    display: none;
+  }
+}
+.major-stats,
+.player-form {
+  margin-bottom: var(--space-6);
+}
+.major-stats h2,
+.player-form h2 {
+  font-size: 1.125rem;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+.major-stats dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+.major-stats dt {
+  font-size: 0.8rem;
+}
+.major-stats dd {
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  font-weight: 640;
+}
+.comparison
+  [data-slot="tabs-list"]:has(> :nth-child(4)[data-slot="tabs-trigger"]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 36rem) {
+  .comparison
+    [data-slot="tabs-list"]:has(> :nth-child(4)[data-slot="tabs-trigger"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .major-stats dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+}
+/* Exact values remain in the DOM. Missing entries never render as zero-height results. */
+.plot-window {
+  scroll-snap-type: x proximity;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding-block: var(--space-2);
+}
+.map-plot {
+  --visible-bars: 12;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(
+    calc((100% + var(--space-1)) / var(--visible-bars) - var(--space-1)),
+    1fr
+  );
+  max-width: 100%;
+  gap: var(--space-1);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 46rem) {
+  .map-plot {
+    --visible-bars: 8;
+  }
+}
+@container (max-width: 33rem) {
+  .map-plot {
+    --visible-bars: 5;
+  }
+}
+@container (max-width: 20rem) {
+  .map-plot {
+    --visible-bars: 4;
+  }
+}
+.map-plot button {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-rows: auto 7rem auto;
+  gap: var(--space-2);
+  justify-items: center;
+  min-width: 0;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  color: var(--muted-foreground);
+  padding-block: var(--space-2);
+  line-height: 1.4;
+}
+.map-plot button span:last-child {
+  font-size: 0.75rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.map-plot button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.plot-bar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+.plot-bar i {
+  display: block;
+  width: min(2.5rem, 60%);
+  background: color-mix(in srgb, var(--muted-foreground) 70%, var(--card));
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.plot-bar i[data-empty="true"] {
+  border-bottom: 2px dashed var(--muted-foreground);
+}
+.map-plot button[aria-pressed="true"] {
+  color: var(--foreground);
+  background: var(--muted);
+  font-weight: 650;
+}
+.map-plot button[aria-pressed="true"] i {
+  background: var(--signal);
+}
+.plot-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.plot-key div {
+  display: grid;
+  gap: var(--space-1);
+}
+.plot-key span {
+  color: var(--muted-foreground);
+  font-size: 0.825rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sample-nav a:hover,
+  .lineup-side h4 a:hover {
+    color: var(--signal);
+  }
+  .map-plot button:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .related-link:hover > svg {
+    transform: translateX(2px);
+  }
+  .map-plot button,
+  .plot-bar i {
+    transition:
+      background-color 160ms var(--ease-out),
+      color 140ms var(--ease-out);
+  }
+}
+
+.roster-steps {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.roster-steps button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.roster-steps button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.roster-steps svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile-window .roster-five {
+    scroll-behavior: smooth;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .roster-steps button:not(:disabled):hover {
+    background: var(--muted);
+  }
+}
+.match-lineups [data-slot="tabs"] {
+  container-type: inline-size;
+}
+@container (max-width: 28rem) {
+  .match-lineups [data-slot="tabs-list"] {
+    width: 100%;
+    gap: var(--space-1);
+  }
+  .match-lineups [data-slot="tabs-trigger"] {
+    flex: 1 0 auto;
+    padding-inline: var(--space-1);
+    font-size: 0.8125rem;
+  }
+  .match-lineups
+    [data-slot="tabs-list"]:has(> :nth-child(6))
+    [data-slot="tabs-trigger"] {
+    flex-basis: 27%;
+  }
+}
+@container (max-width: 20rem) {
+  .match-lineups
+    [data-slot="tabs-list"]:has(> :nth-child(4))
+    [data-slot="tabs-trigger"] {
+    flex-basis: 40%;
+  }
+  .match-lineups
+    [data-slot="tabs-list"]:has(> :nth-child(5))
+    [data-slot="tabs-trigger"] {
+    flex-basis: 27%;
+  }
+}
+@container (min-width: 26.001rem) and (max-width: 35rem) {
+  .tile-window .roster-five {
+    grid-template-columns: repeat(5, calc((100% - 2 * var(--space-2)) / 3));
+  }
+}
+@container (min-width: 35.001rem) and (max-width: 42.875rem) {
+  .tile-window .roster-five {
+    grid-template-columns: repeat(5, calc((100% - 3 * var(--space-2)) / 4));
+  }
+}
+@container (max-width:26rem) {
+  .tile-window .roster-five {
+    grid-template-columns: repeat(
+      5,
+      max(7.35rem, calc((100% - var(--space-2)) / 2))
+    );
+  }
+}
+@media (max-width: 22rem) {
+  .major-stats dt {
+    font-size: 0.72rem;
+  }
+  .major-stats dd {
+    font-size: 0.9rem;
+  }
+  .major-stats dl {
+    gap: var(--space-1);
+  }
+}
