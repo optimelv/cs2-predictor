@@ -78,6 +78,7 @@ export interface Player {
   team_name?: string;
   portrait_url?: string;
   provider_image?: string;
+  roster?: { label: string; asOf?: string; source?: string };
   provider_id?: number;
   rating_3_0?: number | null;
   maps_3m?: number | null;

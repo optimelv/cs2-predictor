@@ -227,6 +227,7 @@ function bracketState(datasets, eventQuery) {
 function filteredRows(resource, rows, params) {
   const query = normalize(params.q);
   const team = organization(params.team);
+  const player = String(params.player || "").trim().toLowerCase();
   const event = normalize(params.event);
   const status = normalize(params.status);
   const region = normalize(params.region);
@@ -237,6 +238,16 @@ function filteredRows(resource, rows, params) {
       if (rowId !== id) return false;
     }
     if (team && ![row.team_name, row.team1_name, row.team2_name].some((value) => organization(value) === team)) return false;
+    if (player && resource === "matches") {
+      const confirmed = ["team1", "team2"].some((side) =>
+        (!team || organization(row[side + "_name"]) === team)
+        && Array.isArray(row.lineups?.[side])
+        && row.lineups[side].some((entry) => {
+          const nick = typeof entry === "string" ? entry : entry?.nickname;
+          return typeof nick === "string" && nick.trim().toLowerCase() === player;
+        }));
+      if (!confirmed) return false;
+    }
     if (event && ![row.event_id, row.event_name, row.id, row.name].some((value) => {
       const normalized = normalize(value);
       const words = new Set(normalized.split(" ").filter(Boolean));
@@ -285,6 +296,7 @@ export function queryCatalog(resource, datasets, rawParams = {}) {
   const params = {
     q: first(rawParams.q) || "",
     team: first(rawParams.team) || "",
+    player: first(rawParams.player) || "",
     event: first(rawParams.event) || "",
     status: first(rawParams.status) || "",
     region: first(rawParams.region) || "",

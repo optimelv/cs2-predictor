@@ -323,6 +323,43 @@ try {
     );
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
+  // Primary URLs fail in this isolated browser. Satisfy the secondary provider
+  // locally to exercise actual lazy loading and fallback without fetching photos.
+  const secondary = "https://cdn-api.pandascore.co/images/player/image/**";
+  await page.route(secondary, (r) =>
+    r.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="180"><rect width="100%" height="180" fill="white"/></svg>',
+    }),
+  );
+  await open("teams/FURIA");
+  const alternate = page
+    .locator('.roster-member img[src*="cdn-api.pandascore.co"]')
+    .first();
+  await alternate.waitFor({ timeout: 5000 });
+  assert.ok(await alternate.evaluate((i) => i.naturalWidth === 100));
+  await page.unroute(secondary);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open("teams/B8");
+  await page
+    .locator(".roster-member")
+    .filter({ hasText: /npl/i })
+    .first()
+    .click({ timeout: 5000 });
+  await page
+    .locator(".appearances .match-row")
+    .first()
+    .waitFor({ timeout: 6000 });
+  assert.equal(
+    (await page.locator("main h1").innerText()).toLowerCase(),
+    "npl",
+  );
+  assert.match(await page.locator(".appearances").innerText(), /B8 lineup/);
+  await fits();
+  checks.push(
+    "Portrait failover, mobile roster links and confirmed player appearances",
+  );
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await open("system");
   // Exercise the real media slot with wide/tall/square original artwork dimensions.
   for (const [w, h] of [

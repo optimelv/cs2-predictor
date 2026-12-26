@@ -17,6 +17,11 @@ export const clubAliases = new Map([
   ["pvision", "parivision"],
   ["luminosity gaming", "luminosity"],
   ["1win team", "1win"],
+  // Singapore Major competition names. Keep the actual names on scorecards.
+  // https://pley.gg/cs2/bc-game-become-gosh-and-1win-the-one-for-the-singapore-major/
+  ["the one", "1win"],
+  ["gosh", "bc game"],
+  ["dendele cs", "dendele"],
   ["pain gaming", "pain"],
   ["imperial esports", "imperial"],
 ]);
