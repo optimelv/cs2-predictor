@@ -21,6 +21,7 @@ export const clubAliases = new Map([
   // https://pley.gg/cs2/bc-game-become-gosh-and-1win-the-one-for-the-singapore-major/
   ["the one", "1win"],
   ["gosh", "bc game"],
+  ["bc game esports", "bc game"],
   ["dendele cs", "dendele"],
   ["pain gaming", "pain"],
   ["imperial esports", "imperial"],

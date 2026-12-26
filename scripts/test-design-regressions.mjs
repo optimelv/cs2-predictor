@@ -323,6 +323,50 @@ try {
     );
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await open("teams");
+  const circuitCount = await page.locator(".rank-table tbody tr").count();
+  const ranks = async () =>
+    page
+      .locator(".rank-table tbody tr")
+      .evaluateAll((rows) =>
+        Object.fromEntries(
+          rows.map((row) => [
+            row.querySelector("bdi").textContent,
+            row.querySelector("[data-column=rank]").textContent,
+          ]),
+        ),
+      );
+  const before = await ranks();
+  await page.getByRole("button", { name: "All teams", exact: true }).click();
+  await page
+    .locator('.ranking-scope [aria-pressed="true"]')
+    .filter({ hasText: "All teams" })
+    .waitFor();
+  assert.ok(
+    (await page.locator(".rank-table tbody tr").count()) >= circuitCount,
+  );
+  await page.getByRole("button", { name: /^Show more teams/ }).waitFor();
+  const after = await ranks();
+  for (const name in before)
+    if (name in after) assert.equal(after[name], before[name]);
+  await page.locator("#team-search").pressSequentially("GOSH", { delay: 3 });
+  assert.equal(await page.locator("#team-search").inputValue(), "GOSH");
+  await page
+    .locator(".rank-table tbody a")
+    .filter({ hasText: /GOSH|BC.Game/i })
+    .first()
+    .click();
+  await page.getByRole("link", { name: "Team rankings", exact: true }).click();
+  assert.equal(await page.locator("#team-search").inputValue(), "GOSH");
+  assert.equal(
+    await page
+      .getByRole("button", { name: "All teams", exact: true })
+      .getAttribute("aria-pressed"),
+    "true",
+  );
+  checks.push(
+    "Circuit and archive filters preserve global Elo ranks and search on return",
+  );
   // Primary URLs fail in this isolated browser. Satisfy the secondary provider
   // locally to exercise actual lazy loading and fallback without fetching photos.
   const secondary = "https://cdn-api.pandascore.co/images/player/image/**";
