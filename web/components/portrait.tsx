@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { rosterPortrait } from "@/lib/roster";
 import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { type Player } from "@/lib/data";
@@ -15,21 +16,33 @@ const bundledPortraits: Record<string, string> = {
 };
 export function Portrait({ player }: { player: Player }) {
   const file = bundledPortraits[player.player_id];
-  const [failed, setFailed] = useState("");
-  const primary = file ? "/assets/players/" + file : player.provider_image;
-  const src =
-    primary && primary !== failed ? primary : playerPortraitFor(player)?.src;
+  const [failed, setFailed] = useState<string[]>([]);
+  const ref = rosterPortrait(player);
+  const src = [
+    file ? "/assets/players/" + file : undefined,
+    ref?.src,
+    player.provider_image,
+    playerPortraitFor(player)?.src,
+  ].find((candidate) => !!candidate && !failed.includes(candidate));
   return (
-    <Avatar className="player-portrait" data-bundled={!!file}>
-      <AvatarImage
-        src={src}
-        onError={() => {
-          if (primary && src === primary) setFailed(primary);
-        }}
-        alt=""
-        referrerPolicy="no-referrer"
-        loading="lazy"
-      />
+    <Avatar
+      className="player-portrait"
+      data-bundled={src?.startsWith("/assets/players/") ?? false}
+    >
+      {src && (
+        <AvatarImage
+          keepMounted
+          src={src}
+          onLoadingStatusChange={(status) => {
+            if (status === "error")
+              setFailed((old) => (old.includes(src) ? old : [...old, src]));
+          }}
+          alt=""
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <AvatarFallback>
         {player.nickname.slice(0, 2).toUpperCase()}
       </AvatarFallback>

@@ -888,6 +888,12 @@ a.skip-link:focus {
   flex-shrink: 0;
   background: var(--secondary);
 }
+.player-portrait img[data-loading],
+.player-portrait img[data-error] {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
 .player-portrait img {
   object-fit: contain;
   object-position: bottom;
@@ -4187,3 +4193,9 @@ button.duel-centre {
   .map-timeline .map-winner{grid-column:2}
   .map-timeline li>div, .map-timeline .map-winner {grid-row:1/3}
 }
+
+.roster-details { grid-column:2/-1; display:inline-flex; align-items:center; justify-self:end; gap:var(--space-2); color:var(--muted-foreground); font-size:.875rem; min-height:44px }
+.appearances {margin-top:var(--space-8)}
+.series-summary .profile-actions:not(:empty){margin-top:var(--space-4)}
+.series-summary .profile-actions:empty{display:none}
+.roster-head p a {text-decoration:underline;text-underline-offset:.2em}

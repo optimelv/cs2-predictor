@@ -314,12 +314,19 @@ function MatchDetail({
                             typeof player === "string"
                               ? player
                               : player.nickname;
-                          const profile = data.players.find(
-                            (p) =>
-                              (typeof player !== "string" &&
-                                p.player_id === player.player_id) ||
-                              teamKey(p.nickname) === teamKey(name),
+                          const team =
+                            side === "team1"
+                              ? match.team1_name
+                              : match.team2_name;
+                          const matching = data.players.filter((p) =>
+                            typeof player !== "string" && player.player_id
+                              ? p.player_id === player.player_id
+                              : p.nickname.toLowerCase() ===
+                                  name.toLowerCase() &&
+                                clubKey(p.team_name || "") === clubKey(team),
                           );
+                          const profile =
+                            matching.length === 1 ? matching[0] : undefined;
                           return (
                             <li key={i}>
                               {profile ? (

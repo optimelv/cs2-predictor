@@ -1,3 +1,5 @@
+import { rosterPortrait, rosterDirectory } from "@/lib/roster";
+import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
 import { Link } from "react-router-dom";
 import {
   dateLabel,
@@ -14,7 +16,10 @@ export function Evidence({ data }: { data: DeskData }) {
     evaluation = registry?.monitoring?.champion_metrics || baseline?.metrics,
     slices = registry?.monitoring?.champion_slices || baseline?.slices,
     profiles = data.players.filter((p) => number(p.rating_3_0) !== null),
-    portraits = data.players.filter((p) => p.portrait_url),
+    directory = rosterDirectory(data),
+    portraits = directory.filter(
+      (p) => rosterPortrait(p) || p.provider_image || playerPortraitFor(p),
+    ),
     matches = allMatches(data);
   return (
     <>
@@ -80,6 +85,10 @@ export function Evidence({ data }: { data: DeskData }) {
             <div>
               <dt>Cached profiles</dt>
               <dd>{data.players.length}</dd>
+            </div>
+            <div>
+              <dt>Additional roster profiles</dt>
+              <dd>{directory.length - data.players.length}</dd>
             </div>
             <div>
               <dt>Profiles with stored Rating 3.0</dt>

@@ -94,6 +94,7 @@ exceptions require a shared composition or token. do not add one-off offsets.
 ## Roster and result details
 
 - Five roster cards stay on one row. On narrow screens slide the row horizontally or tab to the next linked profile. Keep the date and source visible. Display the coach separately with a source and the relevant tournament. Never infer a coach from an extra player.
+- Match photos and player profiles by team and nickname together. Try the next verified image if one fails. Reserve the portrait space before loading. A roster-only link opens a dated profile with confirmed appearances on the correct side. Never show team results as individual appearances or invent statistics for comparison.
 - Keep transparent artwork centered in both themes. A narrow, neutral outline follows the silhouette. Use initials only if artwork is missing or fails. Keep text readable when motion is reduced.
 - Keep series score, map winners, time played, round scores, recorded lineups and pre-match forecast independent. Do not infer missing maps, substitute an updated roster or display a retrospective calculation as an earlier pick.
 - Use the S mark for the browser tab and page header. Use spacing, commas or separate rows for metadata. The footer follows all content and reaches the viewport bottom on short pages.

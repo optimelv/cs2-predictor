@@ -127,3 +127,14 @@ assert.equal(httpBody.data.length, 1, "Repeated parameters retain the original f
 const aliased = structuredClone(datasets);
 aliased.live.events = [{id:"pandascore:series:11137",name:"BLAST Rivals Fall 2026",product_tier:"tier_1"}];
 assert.equal(queryCatalog("brackets",aliased,{event:"blast-rivals-s2-2026"}).ok,true);
+
+{
+  const match = {...datasets.history.matches[0], team1_name:"THE ONE", team2_name:"FURIA", lineups:{team1:["fame"],team2:[{nickname:"FalleN"}]}};
+  const data = {...datasets,history:{matches:[match]}};
+  const count = (team,player) => queryCatalog("matches",data,{team,player,history:"1"}).pagination.total;
+  assert.equal(count("1win","FAME"),1);
+  assert.equal(count("1win","fame junior"),0);
+  assert.equal(count("1win","Fallen"),0);
+  assert.equal(count("FURIA","fallen"),1);
+  assert.equal(count("FURIA Academy","fallen"),0);
+}

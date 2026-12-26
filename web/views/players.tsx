@@ -1,5 +1,7 @@
 import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { rosterDirectory, rosterPortrait } from "@/lib/roster";
+import { Appearances } from "@/components/appearances";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -20,11 +22,14 @@ import { parsePlayerCompare } from "../../docs/lib/player-compare.js";
 
 function PlayerDetail({
   player,
+  data,
   comparison,
 }: {
   player: Player;
+  data: DeskData;
   comparison: string;
 }) {
+  const photo = rosterPortrait(player);
   const traits = Object.entries(player.traits || {}).filter(
     ([, value]) => number(value) !== null,
   );
@@ -45,7 +50,9 @@ function PlayerDetail({
         <div className="profile-heading">
           <Portrait player={player} />
           <div>
-            <p className="subline">Player profile</p>
+            <p className="subline">
+              {player.roster ? "Roster profile" : "Player profile"}
+            </p>
             <h1 tabIndex={-1}>{player.nickname}</h1>
             {player.team_name && (
               <Link
@@ -59,146 +66,204 @@ function PlayerDetail({
           </div>
         </div>
         <div className="profile-actions">
-          <Link
-            className="action-link"
-            to={"/players?compare=" + encodeURIComponent(player.player_id)}
-          >
-            <ArrowLeftRight />
-            Compare
-          </Link>
+          {!player.roster && (
+            <Link
+              className="action-link"
+              to={"/players?compare=" + encodeURIComponent(player.player_id)}
+            >
+              <ArrowLeftRight />
+              Compare
+            </Link>
+          )}
           <Follow kind="players" id={player.player_id} name={player.nickname} />
         </div>
       </header>
-      <div className="profile-facts">
-        <div>
-          <span>Rating 3.0</span>
-          <strong>{stat(player.rating_3_0, 2)}</strong>
-        </div>
-        <div>
-          <span>Maps in sample</span>
-          <strong>{stat(player.maps_3m)}</strong>
-        </div>
-        <div>
-          <span>Statistics through</span>
-          <strong>{asOf(player.stats_through_date)}</strong>
-        </div>
-      </div>
-      <p className="subline profile-source">
-        Three-month sample. N/A means the source has no recorded value.
-        {playerPortraitFor(player) && (
-          <>
-            {" "}
-            <a
-              href={playerPortraitFor(player)!.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Profile source ↗
-            </a>
-          </>
-        )}
-      </p>
-      <Tabs defaultValue="profile">
-        <TabsList aria-label="Player view">
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="form">
-            Recorded form ({timeline.length})
-          </TabsTrigger>
-          <TabsTrigger value="maps">
-            Maps ({player.map_profile?.length || 0})
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="profile">
-          <div className="section-heading">
-            <h2>Playing style</h2>
-            <p>
-              Source date {asOf(player.traits_through_date)}. Scores out of 100.
-            </p>
+      {player.roster ? (
+        <section className="series-summary">
+          <h2>
+            {player.roster.label}
+            {player.roster.asOf
+              ? " as of " + dateLabel(player.roster.asOf)
+              : ""}
+          </h2>
+          <p className="subline">
+            The roster confirms {player.nickname}’s place on the team. No
+            individual rating or map statistics were published with this record.
+          </p>
+          <div className="profile-actions">
+            {player.roster.source && (
+              <a
+                href={player.roster.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="action-link"
+              >
+                Roster source ↗
+              </a>
+            )}
+            {photo && (
+              <a
+                href={photo.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="action-link"
+              >
+                Photo source ↗
+              </a>
+            )}
           </div>
-          {traits.length ? (
-            <div className="traits">
-              {traits.map(([name, value]) => (
-                <div className="trait" key={name}>
-                  <span>{name[0].toUpperCase() + name.slice(1)}</span>
-                  <div className="trait-track">
-                    <span
-                      style={{
-                        width: Math.min(100, Math.max(0, Number(value))) + "%",
-                      }}
-                    />
-                  </div>
-                  <strong>{stat(value)}</strong>
-                </div>
-              ))}
+        </section>
+      ) : (
+        <>
+          <div className="profile-facts">
+            <div>
+              <span>Rating 3.0</span>
+              <strong>{stat(player.rating_3_0, 2)}</strong>
             </div>
-          ) : (
-            <State
-              title="Playing-style data is unavailable"
-              description="The cache has no verified traits for this player. Try another profile from the player directory."
-            />
-          )}
-        </TabsContent>
-        <TabsContent value="form">
-          <div className="section-heading">
-            <h2>Recorded series</h2>
-            <p>Only matches stored with a source date and rating are shown.</p>
+            <div>
+              <span>Maps in sample</span>
+              <strong>{stat(player.maps_3m)}</strong>
+            </div>
+            <div>
+              <span>Statistics through</span>
+              <strong>{asOf(player.stats_through_date)}</strong>
+            </div>
           </div>
-          {timeline.length ? (
-            <div className="data-table">
-              <div className="data-row table-head">
-                <span>Date</span>
-                <span>Opponent</span>
-                <span>Rating</span>
+          <p className="subline profile-source">
+            Three-month sample. N/A means the source has no recorded value.
+            {photo && (
+              <a href={photo.source} target="_blank" rel="noopener noreferrer">
+                {" "}
+                Photo source ↗
+              </a>
+            )}
+            {!photo && playerPortraitFor(player) && (
+              <>
+                {" "}
+                <a
+                  href={playerPortraitFor(player)!.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Profile source ↗
+                </a>
+              </>
+            )}
+          </p>
+          <Tabs defaultValue="profile">
+            <TabsList aria-label="Player view">
+              <TabsTrigger value="profile">Profile</TabsTrigger>
+              <TabsTrigger value="form">
+                Recorded form ({timeline.length})
+              </TabsTrigger>
+              <TabsTrigger value="maps">
+                Maps ({player.map_profile?.length || 0})
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="profile">
+              <div className="section-heading">
+                <h2>Playing style</h2>
+                <p>
+                  Source date {asOf(player.traits_through_date)}. Scores out of
+                  100.
+                </p>
               </div>
-              {timeline
-                .slice()
-                .reverse()
-                .map((row, i) => (
-                  <div className="data-row" key={row.date + i}>
-                    <span>{dateLabel(row.date)}</span>
-                    <span>{row.opponent_name || "Opponent not recorded"}</span>
-                    <strong>{stat(row.rating ?? row.average_rating, 2)}</strong>
-                  </div>
-                ))}
-            </div>
-          ) : (
-            <State
-              title="No verified form history"
-              description="The profile values above remain available with their own source dates. Return to Profile to view them."
-            />
-          )}
-        </TabsContent>
-        <TabsContent value="maps">
-          <div className="section-heading">
-            <h2>Map profile</h2>
-            <p>Average rating and last recorded date on each map.</p>
-          </div>
-          {player.map_profile?.length ? (
-            <div className="data-table">
-              <div className="data-row table-head">
-                <span>Map</span>
-                <span>Sample</span>
-                <span>Rating</span>
-              </div>
-              {player.map_profile.map((row) => (
-                <div className="data-row" key={row.map_name}>
-                  <span>
-                    {row.map_name}
-                    <small className="map-stamp">{asOf(row.last_date)}</small>
-                  </span>
-                  <span>{stat(row.maps)} maps</span>
-                  <strong>{stat(row.average_rating, 2)}</strong>
+              {traits.length ? (
+                <div className="traits">
+                  {traits.map(([name, value]) => (
+                    <div className="trait" key={name}>
+                      <span>{name[0].toUpperCase() + name.slice(1)}</span>
+                      <div className="trait-track">
+                        <span
+                          style={{
+                            width:
+                              Math.min(100, Math.max(0, Number(value))) + "%",
+                          }}
+                        />
+                      </div>
+                      <strong>{stat(value)}</strong>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          ) : (
-            <State
-              title="No verified map splits"
-              description="The source cache has no map-level records for this player. Return to Profile for the available statistics."
-            />
-          )}
-        </TabsContent>
-      </Tabs>
+              ) : (
+                <State
+                  title="Playing-style data is unavailable"
+                  description="The cache has no verified traits for this player. Try another profile from the player directory."
+                />
+              )}
+            </TabsContent>
+            <TabsContent value="form">
+              <div className="section-heading">
+                <h2>Recorded series</h2>
+                <p>
+                  Only matches stored with a source date and rating are shown.
+                </p>
+              </div>
+              {timeline.length ? (
+                <div className="data-table">
+                  <div className="data-row table-head">
+                    <span>Date</span>
+                    <span>Opponent</span>
+                    <span>Rating</span>
+                  </div>
+                  {timeline
+                    .slice()
+                    .reverse()
+                    .map((row, i) => (
+                      <div className="data-row" key={row.date + i}>
+                        <span>{dateLabel(row.date)}</span>
+                        <span>
+                          {row.opponent_name || "Opponent not recorded"}
+                        </span>
+                        <strong>
+                          {stat(row.rating ?? row.average_rating, 2)}
+                        </strong>
+                      </div>
+                    ))}
+                </div>
+              ) : (
+                <State
+                  title="No verified form history"
+                  description="The profile values above remain available with their own source dates. Return to Profile to view them."
+                />
+              )}
+            </TabsContent>
+            <TabsContent value="maps">
+              <div className="section-heading">
+                <h2>Map profile</h2>
+                <p>Average rating and last recorded date on each map.</p>
+              </div>
+              {player.map_profile?.length ? (
+                <div className="data-table">
+                  <div className="data-row table-head">
+                    <span>Map</span>
+                    <span>Sample</span>
+                    <span>Rating</span>
+                  </div>
+                  {player.map_profile.map((row) => (
+                    <div className="data-row" key={row.map_name}>
+                      <span>
+                        {row.map_name}
+                        <small className="map-stamp">
+                          {asOf(row.last_date)}
+                        </small>
+                      </span>
+                      <span>{stat(row.maps)} maps</span>
+                      <strong>{stat(row.average_rating, 2)}</strong>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <State
+                  title="No verified map splits"
+                  description="The source cache has no map-level records for this player. Return to Profile for the available statistics."
+                />
+              )}
+            </TabsContent>
+          </Tabs>
+        </>
+      )}
+      <Appearances player={player} data={data} />
     </>
   );
 }
@@ -209,14 +274,15 @@ export function Players({ data }: { data: DeskData }) {
     [limit, setLimit] = useState(36);
   const [editing, setEditing] = useState<number | null>(null);
   const [order, setOrder] = useState("rating");
-  const current = data.players.find((p) => p.player_id === selected);
+  const directory = useMemo(() => rosterDirectory(data), [data]);
+  const current = directory.find((p) => p.player_id === selected);
   const compare = data.players.length
     ? parsePlayerCompare(
         params.get("compare"),
         data.players.map((p) => p.player_id),
       )
     : [];
-  const rows = data.players
+  const rows = (compare.length ? data.players : directory)
     .filter((p) =>
       (p.nickname + " " + (p.team_name || ""))
         .toLowerCase()
@@ -260,7 +326,7 @@ export function Players({ data }: { data: DeskData }) {
       return update(compare.map((x, i) => (slot === i ? id : x)));
     if (compare.length < 2) update([...compare, id]);
   }
-  if (!data.players.length)
+  if (!data.players.length && !current?.roster)
     return (
       <>
         <header className="page-heading">
@@ -281,6 +347,7 @@ export function Players({ data }: { data: DeskData }) {
       <PlayerDetail
         key={current.player_id}
         player={current}
+        data={data}
         comparison={
           duel.length ? "?compare=" + encodeURIComponent(compare.join(",")) : ""
         }
@@ -320,7 +387,7 @@ export function Players({ data }: { data: DeskData }) {
           )}
         </div>
         {!duel.length && (
-          <span className="count">{data.players.length} profiles</span>
+          <span className="count">{directory.length} profiles</span>
         )}
       </header>
       {duel.length > 0 && (
@@ -374,8 +441,8 @@ export function Players({ data }: { data: DeskData }) {
             </select>
           </div>
           <p className="results-count" role="status">
-            {rows.length} {rows.length === 1 ? "profile" : "profiles"}
-            Three-month samples
+            {rows.length} {rows.length === 1 ? "profile" : "profiles"}. Ratings
+            cover three months.
           </p>
           {!!rows.length && (
             <div className="player-grid">
@@ -408,39 +475,45 @@ export function Players({ data }: { data: DeskData }) {
                         <p>{player.team_name || "Team unknown"}</p>
                       </div>
                     </Link>
-                    <strong>
-                      <span className="sr-only">Rating 3.0 </span>
-                      {stat(player.rating_3_0, 2)}
-                    </strong>
-                    <span>
-                      <span className="sr-only">Maps </span>
-                      {stat(player.maps_3m)}
-                    </span>
-                    <span className="stat-date">
-                      <span className="sr-only">Stats through </span>
-                      {asOf(player.stats_through_date)}
-                    </span>
-                    <Button
-                      variant={chosen ? "default" : "outline"}
-                      size="icon"
-                      aria-label={
-                        chosen
-                          ? "Remove from comparison"
-                          : slot !== null
-                            ? "Choose " + player.nickname
-                            : "Compare player"
-                      }
-                      title={
-                        chosen
-                          ? "Remove " + player.nickname
-                          : "Compare " + player.nickname
-                      }
-                      aria-pressed={chosen}
-                      aria-describedby={"profile-name-" + player.player_id}
-                      onClick={() => toggleCompare(player.player_id)}
-                    >
-                      {chosen ? <Check /> : <Plus />}
-                    </Button>
+                    {player.roster ? (
+                      <span className="roster-details">Roster only</span>
+                    ) : (
+                      <>
+                        <strong>
+                          <span className="sr-only">Rating 3.0 </span>
+                          {stat(player.rating_3_0, 2)}
+                        </strong>
+                        <span>
+                          <span className="sr-only">Maps </span>
+                          {stat(player.maps_3m)}
+                        </span>
+                        <span className="stat-date">
+                          <span className="sr-only">Stats through </span>
+                          {asOf(player.stats_through_date)}
+                        </span>
+                        <Button
+                          variant={chosen ? "default" : "outline"}
+                          size="icon"
+                          aria-label={
+                            chosen
+                              ? "Remove from comparison"
+                              : slot !== null
+                                ? "Choose " + player.nickname
+                                : "Compare player"
+                          }
+                          title={
+                            chosen
+                              ? "Remove " + player.nickname
+                              : "Compare " + player.nickname
+                          }
+                          aria-pressed={chosen}
+                          aria-describedby={"profile-name-" + player.player_id}
+                          onClick={() => toggleCompare(player.player_id)}
+                        >
+                          {chosen ? <Check /> : <Plus />}
+                        </Button>
+                      </>
+                    )}
                   </article>
                 );
               })}

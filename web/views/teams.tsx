@@ -9,6 +9,7 @@ import {
   ExternalLink,
   UsersRound,
 } from "lucide-react";
+import { rosterFor } from "@/lib/roster";
 import { Portrait } from "@/components/portrait";
 import { MatchRow } from "@/components/match-row";
 import { SearchField } from "@/components/search-field";
@@ -25,12 +26,29 @@ import {
   number,
   isFinal,
   type DeskData,
-  type Player,
   type Match,
 } from "@/lib/data";
 
 // Staff need explicit evidence. A sixth provider player is not necessarily a coach.
 const staff: Record<string, [string, string, string]> = {
+  big: ["xenn", "https://bigclan.gg/pages/team/cs2", "2026-12-26"],
+  b8: [
+    "Maddened",
+    "https://players.com.ua/en/news/b8-and-fnatic-at-stake-ranked-episode-4-ukrainian-rosters-begin-the-battle-for-100-000-in-barcelona/",
+    "2026-12-26",
+  ],
+  fnatic: [
+    "Independent",
+    "https://fnatic.com/esports/counter-strike",
+    "2026-12-26",
+  ],
+  sinners: ["Bfull", "https://www.sinners.gg/en/teams", "2026-12-26"],
+  luminosity: [
+    "kakafu",
+    "https://www.dust2.us/news/77208/luminosity-acquire-yxngstxr-to-replace-bymas",
+    "2026-08-25",
+  ],
+  hotu: ["mou", "https://liquipedia.net/counterstrike/HOTU", "2026-12-26"],
   furia: ["sidde", "https://us.furia.gg/teams/cs2", "2026-12-26"],
   "natus vincere": [
     "B1ad3",
@@ -89,6 +107,7 @@ const headers: [Column, string, string][] = [
 function buildRanking(data: DeskData) {
   const official = data.snapshot.coverage.vrs;
   const names = participantNames([
+    ...(data.circuit?.teams || []).filter((t) => t?.name).map((t) => t.name),
     ...data.snapshot.coverage.events.flatMap((e) => e.participants || []),
     ...allMatches(data).flatMap((m) => [m.team1_name, m.team2_name]),
     ...(data.snapshot.model_state?.teams || []).map((t) => t.team_name),
@@ -139,68 +158,35 @@ function Gap({ value }: { value: number | null }) {
   );
 }
 function Roster({ name, data }: { name: string; data: DeskData }) {
-  const key = clubKey(name),
-    vrs = data.snapshot.coverage.vrs;
-  const ranking = vrs?.teams?.filter((t) => clubKey(t.team_name) === key) || [];
-  const provider = data.circuit?.teams
-    .filter((t) => clubKey(t.name) === key)
-    .sort((a, b) => b.players.length - a.players.length)[0];
-  const affiliations = data.players.filter(
-    (p) => clubKey(p.team_name || "") === key,
-  );
-  const official =
-    ranking.length === 1 && ranking[0].players?.length
-      ? ranking[0].players
-      : null;
-  const supplied = provider?.players?.length
-    ? provider.players.map((p) => p.name)
-    : null;
-  const roster = official ?? supplied ?? affiliations.map((p) => p.nickname);
+  const key = clubKey(name);
+  const { members, officialCount, label, asOf, source } = rosterFor(data, name);
   const coach =
     staff[key] ??
     (singaporeCoaches[key]
       ? [singaporeCoaches[key], singaporeSource, "2026-11-06"]
       : undefined);
-  const snapshot = official
-    ? vrs?.as_of
-    : supplied
-      ? data.circuit?.checked_at_utc
-      : undefined;
-  const members = roster.map((nick) => {
-    const exact = (n: string) => n.toLowerCase() === nick.toLowerCase();
-    const source = provider?.players?.find((p) => exact(p.name));
-    const candidates = affiliations.filter((p) => exact(p.nickname));
-    const profile = candidates.length === 1 ? candidates[0] : undefined;
-    const photo = source?.image_url?.startsWith(
-      "https://cdn-api.pandascore.co/images/player/image/" + source.id + "/",
-    )
-      ? source.image_url
-      : undefined;
-    const player: Player = {
-      ...(profile || { player_id: "", team_name: name }),
-      nickname: nick,
-      provider_image: photo ?? profile?.provider_image,
-    };
-    return player;
-  });
   return (
     <section className="squad-section" aria-label="Team roster">
       <div className="section-heading roster-head">
         <div>
           <h2>
-            {official
-              ? "Ranked roster"
-              : supplied
-                ? "Team roster"
-                : "Player profiles"}
+            {source
+              ? "Tournament roster"
+              : label === "Valve Regional Standings"
+                ? "Ranked roster"
+                : label === "Last known affiliations"
+                  ? "Player profiles"
+                  : "Team roster"}
           </h2>
           <p>
-            {official
-              ? "Valve Regional Standings"
-              : supplied
-                ? "PandaScore"
-                : "Last known affiliations"}
-            {snapshot ? " as of " + dateLabel(snapshot) : ""}
+            {source ? (
+              <a href={source} target="_blank" rel="noopener noreferrer">
+                {label} ↗
+              </a>
+            ) : (
+              label
+            )}
+            {asOf ? " as of " + dateLabel(asOf) : ""}
           </p>
         </div>
         {coach && (
@@ -209,10 +195,12 @@ function Roster({ name, data }: { name: string; data: DeskData }) {
             href={coach[1]}
             target="_blank"
             rel="noopener noreferrer"
-            title={"Source dated " + dateLabel(coach[2])}
+            title={"Coach record, " + dateLabel(coach[2])}
           >
             <UsersRound />
-            {key === "furia" ? "Coach" : "Singapore 2026 coach"}{" "}
+            {staff[key] && key !== "natus vincere" && key !== "vitality"
+              ? "Coach"
+              : "Singapore 2026 coach"}{" "}
             <strong>{coach[0]}</strong>
             <ExternalLink />
           </a>
@@ -251,9 +239,10 @@ function Roster({ name, data }: { name: string; data: DeskData }) {
           There is no verified roster for this team yet.
         </p>
       )}
-      {official && official.length < 5 && (
+      {officialCount !== undefined && officialCount < 5 && (
         <p className="subline">
-          Valve lists {official.length} players for this ranking date.
+          Valve lists {officialCount} players for this ranking date.{" "}
+          {source && "The cards show the five players at the Major."}
         </p>
       )}
     </section>

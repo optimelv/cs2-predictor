@@ -350,3 +350,51 @@ assert.ok(
 assert.equal(desk.timeLabel("2026-03-30"), "Time pending");
 assert.equal(desk.matchPriority({ ...match, status: "delayed" }), 4);
 assert.equal(desk.probability({ ...match, status: "delayed" }), null);
+
+// Realistic but isolated inputs, independent of next month's ranking or transfers.
+{
+  const bundle = await build({
+    entryPoints: ["web/lib/roster.ts"],
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    write: false,
+  });
+  const { rosterFor, rosterDirectory, rosterPortrait } = await import(
+    "data:text/javascript;base64," +
+      Buffer.from(bundle.outputFiles[0].text).toString("base64")
+  );
+  const vrs = {
+    as_of: "2026-12-07",
+    teams: [
+      { team_name: "Astralis", players: ["phzy", "ryu", "siuhy", "Staehr"] },
+    ],
+  };
+  const source = {
+    snapshot: { coverage: { vrs } },
+    players: [
+      { team_name: "Astralis", nickname: "RYU", player_id: "record:1" },
+      { team_name: "Other", nickname: "phzy", player_id: "record:2" },
+    ],
+  };
+  const roster = rosterFor(source, "Astralis");
+  assert.equal(roster.officialCount, 4);
+  assert.equal(roster.members.length, 5);
+  assert.ok(roster.source);
+  assert.equal(roster.members[0].player_id, "roster:astralis:phzy");
+  assert.equal(roster.members[1].player_id, "record:1");
+  const directory = rosterDirectory(source);
+  assert.equal(new Set(directory.map((p) => p.player_id)).size, 6);
+  assert.ok(
+    roster.members.every((p) =>
+      directory.some((d) => d.player_id === p.player_id),
+    ),
+  );
+  vrs.as_of = "2027-01-01";
+  assert.equal(rosterFor(source, "Astralis").members.length, 4);
+  assert.ok(rosterPortrait({ team_name: "FURIA", nickname: "FalleN" })?.source);
+  assert.equal(
+    rosterPortrait({ team_name: "FURIA Academy", nickname: "FalleN" }),
+    undefined,
+  );
+}
