@@ -71,12 +71,24 @@ try {
     0,
     "The landing page does not load the profile archive",
   );
+  async function expectPair(left, right) {
+    // The router can commit the new pair after the initiating click resolves.
+    const names = page.locator(".comparison-head a");
+    await page.waitForFunction(
+      ([first, second]) => {
+        const links = document.querySelectorAll(".comparison-head a");
+        return (
+          links[0]?.textContent === first && links[1]?.textContent === second
+        );
+      },
+      [left, right],
+      { timeout: 5000 },
+    );
+    await names.nth(1).waitFor();
+    assert.deepEqual(await names.allTextContents(), [left, right]);
+  }
   await page.locator("a.duel").click();
-  await page.locator(".comparison-head a").nth(1).waitFor();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "ZywOo",
-    "donk",
-  ]);
+  await expectPair("ZywOo", "donk");
   assert.equal(profileRequests, 1);
   checks.push("Deferred player archive loads on comparison navigation");
   for (const width of [1440, 768, 390, 320]) {
@@ -111,26 +123,16 @@ try {
     "Recorded map sample shown",
   );
   await page.getByRole("button", { name: "Swap players" }).click();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "donk",
-    "ZywOo",
-  ]);
+  await expectPair("donk", "ZywOo");
   await page.getByRole("button", { name: "Change donk" }).click();
   await page.getByLabel("Find a player or team").fill("SunPayus");
   await page
     .getByRole("button", { name: "Choose SunPayus", exact: true })
     .click();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "SunPayus",
-    "ZywOo",
-  ]);
+  await expectPair("SunPayus", "ZywOo");
   await page.locator(".comparison-head a").first().click();
   await page.getByRole("link", { name: "Back to comparison" }).click();
-  await page.locator(".comparison-head a").nth(1).waitFor();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "SunPayus",
-    "ZywOo",
-  ]);
+  await expectPair("SunPayus", "ZywOo");
   await page.setViewportSize({ width: 1280, height: 900 });
   checks.push(
     "Centred comparison, maps, swap, targeted replacement and profile round trip",
@@ -146,11 +148,7 @@ try {
     .waitFor();
   assert.equal(await page.locator(".comparison-head a").count(), 0);
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
-  await page.locator(".comparison-head a").nth(1).waitFor();
-  assert.deepEqual(await page.locator(".comparison-head a").allTextContents(), [
-    "ZywOo",
-    "donk",
-  ]);
+  await expectPair("ZywOo", "donk");
   checks.push(
     "A failed player request preserves the comparison link and recovers on refresh",
   );
