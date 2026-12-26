@@ -4,7 +4,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 const origin = process.env.PRODUCT_TEST_URL || "http://127.0.0.1:4284";
-const out = "outputs/product-readiness/event-audit";
+const out =
+  (process.env.STRIKE_QA_DIR || "outputs/product-readiness") + "/event-audit";
 await fs.mkdir(out, { recursive: true });
 const server = process.env.PRODUCT_TEST_URL
   ? null
@@ -76,7 +77,51 @@ try {
       );
       assert.equal(await page.locator('path[d*="NaN"]').count(), 0);
       const count = await page.locator(".series").count();
-      results.push({ width, name, href, visible_series: count });
+      const stages = page
+        .getByRole("group", { name: "Tournament stage" })
+        .getByRole("button");
+      const chooser = page.getByRole("combobox", { name: "Tournament stage" });
+      const compact = await chooser.isVisible();
+      const controls = compact ? chooser.locator("option") : stages;
+      const stageChecks = [];
+      for (let i = 0; i < (await controls.count()); i++) {
+        const control = controls.nth(i);
+        if (compact) await chooser.selectOption({ index: i });
+        else {
+          await control.click();
+          assert.equal(await control.getAttribute("aria-pressed"), "true");
+        }
+        const label = await page.locator(".bracket-lane h3").textContent();
+        const size = await page.locator(".bracket-lane .series").count();
+        const nameAndCount = await control.textContent();
+        assert.ok(
+          nameAndCount.includes(label),
+          name + ": correct active stage",
+        );
+        assert.ok(
+          nameAndCount.endsWith("(" + size + ")"),
+          name + ": all stage slots visible",
+        );
+        assert.equal(await page.locator('path[d*="NaN"]').count(), 0);
+        assert.equal(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth + 1,
+          ),
+          false,
+        );
+        stageChecks.push({ label, size });
+      }
+      if (stageChecks.length) {
+        if (compact) await chooser.selectOption({ index: 0 });
+        else await stages.first().click();
+      }
+      results.push({
+        width,
+        name,
+        href,
+        visible_series: count,
+        stages: stageChecks,
+      });
       if (
         /iem-beijing|blast-rivals|pgl-singapore|blast-bounty-s2-finals/.test(
           href,

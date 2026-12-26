@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Portrait } from "@/components/portrait";
+import { MatchRow } from "@/components/match-row";
+import { SearchField } from "@/components/search-field";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Follow } from "@/components/follow";
 import { State, Team } from "@/components/common";
 import {
@@ -14,7 +15,6 @@ import {
   participantNames,
   teamRating,
   number,
-  matchState,
   type DeskData,
 } from "@/lib/data";
 export function Teams({ data }: { data: DeskData }) {
@@ -93,7 +93,7 @@ export function Teams({ data }: { data: DeskData }) {
           Valve’s standings. Model Elo is not a VRS forecast.
         </p>
         <div className="section-heading">
-          <h2>Cached player affiliations</h2>
+          <h2>Player profiles</h2>
           <p>
             Profiles may come from different dates. This is not a confirmed
             match lineup.
@@ -102,10 +102,11 @@ export function Teams({ data }: { data: DeskData }) {
         <div className="team-grid">
           {players.map((p) => (
             <Link
-              className="team-tile"
+              className="team-tile squad-link"
               to={"/players/" + encodeURIComponent(p.player_id)}
               key={p.player_id}
             >
+              <Portrait player={p} />
               <span>{p.nickname}</span>
               <ArrowRight />
             </Link>
@@ -115,24 +116,11 @@ export function Teams({ data }: { data: DeskData }) {
           <p className="subline">No cached affiliations available.</p>
         )}
         <div className="section-heading">
-          <h2>Matches in this snapshot</h2>
+          <h2>Matches</h2>
         </div>
-        <div className="data-table">
+        <div className="match-list">
           {matches.map((m) => (
-            <Link
-              className="data-row"
-              key={m.match_id}
-              to={"/matches/" + encodeURIComponent(m.match_id)}
-            >
-              <span>{dateLabel(m.starts_at)}</span>
-              <span>
-                {m.team1_name} vs {m.team2_name}
-              </span>
-              <span>
-                {matchState(m)}
-                <ArrowRight />
-              </span>
-            </Link>
+            <MatchRow key={m.match_id} match={m} data={data} showDate />
           ))}
         </div>
         {!matches.length && (
@@ -158,7 +146,7 @@ export function Teams({ data }: { data: DeskData }) {
   const rows = names
     .filter(
       (n) =>
-        n.toLowerCase().includes(query.toLowerCase()) ||
+        n.toLowerCase().includes(query.trim().toLowerCase()) ||
         clubKey(n) === clubKey(query),
     )
     .sort(
@@ -173,29 +161,34 @@ export function Teams({ data }: { data: DeskData }) {
           <h1 tabIndex={-1}>Team rankings</h1>
           <p>Valve Regional Standings · {dateLabel(official?.as_of)}</p>
         </div>
-        <span className="count">{names.length} teams</span>
+        <Link to="/players" className="action-link">
+          Players
+          <ArrowRight />
+        </Link>
       </header>
-      <Field className="player-search">
-        <FieldLabel htmlFor="team-search">Find a team</FieldLabel>
-        <Input
+      <div className="directory-tools">
+        <SearchField
           id="team-search"
-          placeholder="For example, Spirit"
+          label="Find a team"
           value={query}
-          onChange={(e) => {
+          onChange={(v) => {
             setLimit(50);
-            setQuery(e.target.value);
+            setQuery(v);
           }}
         />
-      </Field>
-      <p className="profile-source subline">
-        VRS forecasts need verified roster and prize data. Until then, only
-        official ranks and separate Elo ratings are available.
+        <p className="subline" role="status">
+          {rows.length} teams
+        </p>
+      </div>
+      <p className="ranking-note">
+        <span>Predicted VRS rank</span> is unavailable until roster and prize
+        histories are complete. Elo is a separate rating.
       </p>
       <div className="data-table team-directory vrs-directory">
         <div className="data-row table-head">
           <span>Team</span>
           <span>Official VRS rank</span>
-          <span>Predicted VRS rank</span>
+          <span>VRS points</span>
           <span>Model Elo</span>
         </div>
         {rows.slice(0, limit).map((n) => {
@@ -208,7 +201,7 @@ export function Teams({ data }: { data: DeskData }) {
             >
               <Team name={n} data={data} />
               <span>{number(r?.vrs_rank) ?? "—"}</span>
-              <span aria-label="VRS forecast unavailable">—</span>
+              <span>{number(r?.vrs_points) ?? "—"}</span>
               <span>{number(r?.elo)?.toFixed(0) ?? "—"}</span>
             </Link>
           );

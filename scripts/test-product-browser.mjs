@@ -5,7 +5,8 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile, access } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 const origin = process.env.PRODUCT_TEST_URL || "http://127.0.0.1:4281";
-const output = "outputs/product-readiness/browser";
+const output =
+  (process.env.STRIKE_QA_DIR || "outputs/product-readiness") + "/browser";
 await mkdir(output, { recursive: true });
 const server = process.env.PRODUCT_TEST_URL
   ? null
@@ -476,6 +477,22 @@ try {
       await p.waitForFunction(
         () => !document.querySelector('button[type="submit"]').disabled,
       );
+      const found = await p.locator(".match-row").count();
+      assert.ok(found > 0, "A known archive query returns results");
+      await p
+        .getByRole("button", { name: "Search archive", exact: true })
+        .click();
+      assert.equal(
+        await p.locator(".match-row").count(),
+        found,
+        "Repeated search preserves results",
+      );
+      await p
+        .getByRole("button", { name: "Clear search", exact: true })
+        .click();
+      await p.waitForFunction(
+        () => document.querySelectorAll(".match-row").length === 40,
+      );
       await noOverflow(p);
       await audit(p);
       await ctx.close();
@@ -557,6 +574,41 @@ try {
         .waitFor();
       await p.goto(origin + "/#/picks");
       await p.getByRole("heading", { level: 1, name: "Your picks" }).waitFor();
+      await ctx.close();
+    },
+  );
+  await check(
+    "Result embeds show verified scores and keep team initials when artwork fails",
+    async () => {
+      const ctx = await context();
+      const p = await ctx.newPage();
+      await p.route("**/api/catalog?resource=matches*", (r) =>
+        r.fulfill({
+          json: {
+            data: [
+              {
+                match_id: "test",
+                team1_name: "NAVI",
+                team2_name: "Unknown Team",
+                status: "finished",
+                winner_name: "NAVI",
+                score1: 2,
+                score2: 0,
+                prob_team1: 0.7,
+              },
+            ],
+          },
+        }),
+      );
+      await p.goto(origin + "/embed/?match=test");
+      await p.locator(".matchup article img").first().waitFor();
+      assert.deepEqual(
+        await p.locator(".matchup article b").allTextContents(),
+        ["2", "0"],
+      );
+      assert.equal(await p.locator(".probability-track").count(), 0);
+      assert.equal(await p.locator(".team-fallback").innerText(), "UT");
+      await noOverflow(p);
       await ctx.close();
     },
   );

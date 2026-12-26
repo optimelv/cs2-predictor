@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Moon, Sun, RefreshCw } from "lucide-react";
 import {
   loadDesk,
+  simulatorPath,
   refreshFeed,
   mergeDesk,
   sourceAge,
@@ -72,9 +73,27 @@ class ErrorBoundary extends React.Component<
   }
 }
 function RouteFocus() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   useEffect(() => {
-    document.title = `StrikeSignal — ${pathname === "/" ? "CS2 intelligence" : pathname.includes("events") ? "Events" : pathname.includes("players") ? "Players" : pathname.includes("teams") ? "Teams" : pathname.includes("system") ? "Interface system" : "Match desk"}`;
+    const titles: Record<string, string> = {
+      events: "Events",
+      players: "Players",
+      teams: "Teams",
+      system: "Interface system",
+      picks: "Your picks",
+      history: "Results archive",
+      matches: "Match centre",
+      evidence: "Model evidence",
+    };
+    const compare =
+      pathname === "/players" && new URLSearchParams(search).has("compare");
+    document.title =
+      "StrikeSignal — " +
+      (compare
+        ? "Compare players"
+        : titles[pathname.split("/")[1]] || "CS2 intelligence");
+  }, [pathname, search]);
+  useEffect(() => {
     window.scrollTo(0, 0);
     const main = document.getElementById("main-content");
     const observer = new MutationObserver(focusHeading);
@@ -232,7 +251,7 @@ function App() {
             <span className="signal-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none">
                 <path
-                  d="M3 22 12 8h7L10 22H3ZM13 24 23 8h6L19 24h-6Z"
+                  d="M10 3H31L27 9H13L10.9 12H24.6L28 17L19.6 29H1L5 23H16.6L19.4 19H5L2 14.5Z"
                   fill="currentColor"
                 />
               </svg>
@@ -338,7 +357,7 @@ function App() {
             {!waitingForProfiles && (
               <Routes>
                 <Route path="/system" element={<Showcase />} />
-                <Route path="/history/*" element={<History />} />
+                <Route path="/history/*" element={<History data={data} />} />
                 <Route
                   path="/events/*"
                   element={data ? <EventList data={data} /> : null}
@@ -402,9 +421,7 @@ function App() {
           <NavLink to="/evidence">Data & model</NavLink>
           <NavLink to="/history">Results archive</NavLink>
           <NavLink to="/system">Interface system</NavLink>
-          <a href="/legacy.html#featured">
-            Tournament simulator & classic tools
-          </a>
+          <a href={simulatorPath(data)}>Tournament simulator & classic tools</a>
         </footer>
       </main>
     </TooltipProvider>
@@ -440,6 +457,10 @@ if (!location.hash.startsWith("#/")) {
       "",
       "/#/" +
         ({
+          matches: "matches",
+          teams: "teams",
+          history: "history",
+          picks: "picks",
           rankings: "teams",
           featured: "events",
           model: "evidence",

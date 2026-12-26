@@ -17,6 +17,7 @@ import { Team } from "@/components/common";
 import { eventIsProductEligible } from "../../docs/lib/snapshot.js";
 import {
   allMatches,
+  simulatorPath,
   dateLabel,
   timeLabel,
   isFinal,
@@ -399,11 +400,20 @@ export function Home({ data }: { data: DeskData | null }) {
                 </div>
                 <ArrowUpRight />
               </Link>
-              <a href="/legacy.html#featured">
+              <a href={simulatorPath(data)}>
                 <Brackets />
                 <div>
-                  <h3>Tournament simulator</h3>
-                  <p>Play out a bracket in the classic view.</p>
+                  <h3>
+                    {data?.snapshot.major_projection?.event_id
+                      ? "Tournament simulator"
+                      : "Classic tools"}
+                  </h3>
+                  <p>
+                    {data?.snapshot.major_projection?.event_name
+                      ? "Model replay · " +
+                        data.snapshot.major_projection.event_name
+                      : "Open the classic event desk."}
+                  </p>
                 </div>
                 <ArrowUpRight />
               </a>

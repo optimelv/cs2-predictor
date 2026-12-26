@@ -44,7 +44,10 @@ export function RoundViewport({
         : el.clientWidth;
     el.scrollBy({
       left: step * direction,
+      // Shared lanes need an immediate step so a pending scroll cannot
+      // carry a new stage past its first round.
       behavior:
+        lanes.length > 1 ||
         document.documentElement.dataset.input === "keyboard" ||
         matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "instant"
@@ -65,11 +68,15 @@ export function RoundViewport({
                   onClick={() => {
                     const el = ref.current;
                     if (!el) return;
-                    el.scrollLeft = 0;
                     const title =
                       el.querySelectorAll<HTMLElement>(".bracket-lane h3")[i];
                     title?.focus({ preventScroll: true });
-                    title?.scrollIntoView({ block: "start" });
+                    title?.scrollIntoView({
+                      block: "start",
+                      inline: "start",
+                      behavior: "instant",
+                    });
+                    el.scrollTo({ left: 0, behavior: "instant" });
                   }}
                 >
                   {l.label}

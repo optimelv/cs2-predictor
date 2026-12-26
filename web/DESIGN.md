@@ -57,8 +57,7 @@ The frame is 1336px wide including gutters of 16–48px. The lead grid uses a 2.
 split on wide screens. On a phone the poster precedes the scoreboard. Use multiples
 of 4px from the spacing scale, 14px on cards, 10px on controls and 6px on crest
 frames. Use a single centered contain-fit image, with initials when a logo fails.
-Keep horizontal scrolling within the labeled draw region. A stage jump resets
-horizontal position and moves focus to the selected heading.
+Keep horizontal scrolling inside the labeled draw. A stage change resets the horizontal position. Stage switches use labeled buttons or a compact native select. The gallery also exercises multi-stage jump links and keyboard focus.
 
 ## Product composition and case matrix
 
@@ -77,6 +76,13 @@ horizontal position and moves focus to the selected heading.
 | Partial archive | assigned plus unassigned results, pagination, source overlap | No stored result disappears. No fabricated round. Only exact one-to-one cross-provider duplicates collapse |
 | Player/profile | portrait missing, old stats, missing trait, comparison | Preserve source dates. Unknown and zero differ. Closing and Clutching stay separate |
 | Data recovery | initial load, refresh, API failure, retry, older snapshot | Keep verified content. Visible retry. Never relabel old data as fresh |
+| Comparison | one player, two players, swap, replace either, incomplete map, profile round trip | One shared 25% centre column, 30% on small screens. Portrait centres line up with table values. Dates belong to each source, including individual maps. No automatic third selection |
+| Directory | long names, source date, sort by rating, sample or name | Keep touch targets 44px. Pair text and portrait. Small screens keep rating, maps and the compare action. Open a profile to inspect dates |
+| Team search | alias, empty, zero points, missing forecast | One row per club. Align official rank, VRS points and Elo separately. Give missing forecast context once beside the list |
+| Scoreboard | final, no lineup, zero, maps present or unavailable | Scores between team identities. Emphasize only a known winner. Finished series link to results and tournament, with existing picks preserved |
+| Archive | repeated search, pagination, retry after failure, clear, result deep link | An identical query retains rows. Retry a failed page in place. Drop the text filter from a detail fetch |
+| Tournament | one stage, Swiss, multiple lanes, placement, unassigned | Stage counts describe slots. Show a single lane and scope scroll and arrows to it. Keep all verified results searchable by team and round in Matches |
+| Shared mark | app header, tab, classic view, embedded results | Cut S silhouette in a 32-unit square. Use orange over graphite in the browser icon. Fit club marks without cropping. A failed image retains initials |
 | Inputs/overlays | focus, disabled, selected, busy, validation, Escape | Installed Base UI primitives own behavior. Focus returns to trigger |
 
 Installed primitive families and their interaction matrix live on `/#/system`.
@@ -98,7 +104,7 @@ exceptions require a shared composition or token. do not add one-off offsets.
   loss per eliminated team and all series accounted for. Label the reconstruction.
   Publish a format guide with placeholders until a real draw is known.
 - Display the dated official Valve ranking separately from Elo. Ambiguous rosters
-  receive no arbitrary VRS rank. The predicted VRS column stays unavailable until
+  receive no arbitrary VRS rank. Predicted VRS stays unavailable until
   roster and prize inputs support a validated forecast.
 - Distinguish source checks, result dates and profile verification dates.
   A timestamp-only profile poll does not publish a release. A feed with no players

@@ -1,17 +1,10 @@
 import { MatchRow } from "@/components/match-row";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Search,
-  Check,
-  Undo2,
-  Share2,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Undo2, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { SearchField } from "@/components/search-field";
+import { MapResults, Scoreboard } from "@/components/scoreboard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
@@ -35,6 +28,7 @@ import {
   winner,
   number,
   teamKey,
+  clubKey,
   type DeskData,
   type Match,
   record,
@@ -247,8 +241,10 @@ function MatchDetail({
             {match.team1_name} vs {match.team2_name}
           </h1>
           <p>
-            {dateLabel(match.starts_at)} · {timeLabel(match.starts_at)} ·{" "}
-            {match.series_format?.toUpperCase() || "Format pending"}
+            {dateLabel(match.starts_at || match.match_date)}
+            {(!done || timeLabel(match.starts_at) !== "Time pending") &&
+              " · " + timeLabel(match.starts_at)}{" "}
+            · {match.series_format?.toUpperCase() || "Format pending"}
           </p>
         </div>
         <Button variant="outline" onClick={share}>
@@ -256,27 +252,27 @@ function MatchDetail({
           Share match
         </Button>
       </header>
-      <div className="match-layout">
+      <div className="match-layout" data-complete={done}>
         <section className="match-analysis">
           <div className="section-heading">
             <h2>{done ? "Published result" : matchState(match)}</h2>
             <p>{match.round_name || match.stage_name || "Series"}</p>
           </div>
-          {[match.team1_name, match.team2_name].map((name, i) => (
-            <div
-              className={"match-side " + (win === name ? "is-winner" : "")}
-              key={name}
-            >
-              <Team name={name} data={data} linked />
-              <strong>
-                {done
-                  ? (number(i === 0 ? match.score1 : match.score2) ?? "—")
-                  : p !== null
-                    ? percent(i === 0 ? p : 1 - p)
-                    : "—"}
-              </strong>
-            </div>
-          ))}
+          {done ? (
+            <Scoreboard match={match} data={data} />
+          ) : (
+            [match.team1_name, match.team2_name].map((name, i) => (
+              <div
+                className={"match-side " + (win === name ? "is-winner" : "")}
+                key={name}
+              >
+                <Team name={name} data={data} linked />
+                <strong>
+                  {p !== null ? percent(i === 0 ? p : 1 - p) : "—"}
+                </strong>
+              </div>
+            ))
+          )}
           {!done && (
             <p className="subline">
               {p === null
@@ -289,71 +285,63 @@ function MatchDetail({
                   ". Probabilities are not guarantees."}
             </p>
           )}
-          {match.map_results?.length ? (
+          {!!match.map_results?.length && (
+            <MapResults match={match} maps={match.map_results} />
+          )}
+          {match.lineups?.team1?.length || match.lineups?.team2?.length ? (
             <>
               <div className="section-heading">
-                <h3>Maps</h3>
+                <h3>Lineups</h3>
+                <p>Only source-confirmed players are shown.</p>
               </div>
-              <div className="data-table">
-                <div className="data-row table-head">
-                  <span>Map</span>
-                  <span>{match.team1_name}</span>
-                  <span>{match.team2_name}</span>
-                </div>
-                {match.map_results.map((m, i) => (
-                  <div className="data-row" key={m.map_name + i}>
-                    <span>{m.map_name}</span>
-                    <span>{number(m.score1) ?? "—"}</span>
-                    <span>{number(m.score2) ?? "—"}</span>
-                  </div>
+              <div className="sample-grid">
+                {(["team1", "team2"] as const).map((side, i) => (
+                  <section key={side}>
+                    <h4>{i === 0 ? match.team1_name : match.team2_name}</h4>
+                    <ul className="lineup-list">
+                      {match.lineups?.[side]?.length ? (
+                        match.lineups[side]!.map((player, i) => {
+                          const name =
+                            typeof player === "string"
+                              ? player
+                              : player.nickname;
+                          const profile = data.players.find(
+                            (p) =>
+                              (typeof player !== "string" &&
+                                p.player_id === player.player_id) ||
+                              teamKey(p.nickname) === teamKey(name),
+                          );
+                          return (
+                            <li key={i}>
+                              {profile ? (
+                                <Link
+                                  to={
+                                    "/players/" +
+                                    encodeURIComponent(profile.player_id)
+                                  }
+                                >
+                                  {name}
+                                  <ArrowRight />
+                                </Link>
+                              ) : (
+                                name
+                              )}
+                            </li>
+                          );
+                        })
+                      ) : (
+                        <li className="subline">Lineup not confirmed</li>
+                      )}
+                    </ul>
+                  </section>
                 ))}
               </div>
             </>
-          ) : null}
-          <div className="section-heading">
-            <h3>Lineups</h3>
-            <p>Only source-confirmed players are shown.</p>
-          </div>
-          <div className="sample-grid">
-            {(["team1", "team2"] as const).map((side, i) => (
-              <section key={side}>
-                <h4>{i === 0 ? match.team1_name : match.team2_name}</h4>
-                <ul className="lineup-list">
-                  {match.lineups?.[side]?.length ? (
-                    match.lineups[side]!.map((player, i) => {
-                      const name =
-                        typeof player === "string" ? player : player.nickname;
-                      const profile = data.players.find(
-                        (p) =>
-                          (typeof player !== "string" &&
-                            p.player_id === player.player_id) ||
-                          teamKey(p.nickname) === teamKey(name),
-                      );
-                      return (
-                        <li key={i}>
-                          {profile ? (
-                            <Link
-                              to={
-                                "/players/" +
-                                encodeURIComponent(profile.player_id)
-                              }
-                            >
-                              {name}
-                              <ArrowRight />
-                            </Link>
-                          ) : (
-                            name
-                          )}
-                        </li>
-                      );
-                    })
-                  ) : (
-                    <li className="subline">Lineup not confirmed</li>
-                  )}
-                </ul>
-              </section>
-            ))}
-          </div>
+          ) : (
+            <p className="lineup-note subline">
+              No confirmed lineups for this series.
+            </p>
+          )}
           <Dialog>
             <DialogTrigger render={<Button variant="outline" />}>
               Simulate map veto
@@ -371,30 +359,50 @@ function MatchDetail({
           </Dialog>
         </section>
         <aside className="pick-panel">
-          <h2>Your pick</h2>
-          <p className="subline">{eligibility.reason}</p>
-          <div className="pick-options">
-            {[match.team1_name, match.team2_name].map((name) => (
+          {done ? (
+            <>
+              <h2>{saved ? "Your pick" : "More from the circuit"}</h2>
+              {saved && <p>{saved.team_name}</p>}
+              {event && (
+                <Link
+                  className="related-link"
+                  to={"/events/" + encodeURIComponent(event.id)}
+                >
+                  Tournament bracket <ArrowRight />
+                </Link>
+              )}
+              <Link className="related-link" to="/history">
+                Results archive <ArrowRight />
+              </Link>
+            </>
+          ) : (
+            <>
+              <h2>Your pick</h2>
+              <p className="subline">{eligibility.reason}</p>
+              <div className="pick-options">
+                {[match.team1_name, match.team2_name].map((name) => (
+                  <Button
+                    key={name}
+                    variant="outline"
+                    disabled={!eligibility.allowed}
+                    aria-pressed={(draft || saved?.team_name) === name}
+                    onClick={() => setDraft(name)}
+                  >
+                    {name}
+                    {(draft || saved?.team_name) === name && <Check />}
+                  </Button>
+                ))}
+              </div>
               <Button
-                key={name}
-                variant="outline"
-                disabled={!eligibility.allowed}
-                aria-pressed={(draft || saved?.team_name) === name}
-                onClick={() => setDraft(name)}
+                disabled={
+                  !eligibility.allowed || !draft || draft === saved?.team_name
+                }
+                onClick={savePick}
               >
-                {name}
-                {(draft || saved?.team_name) === name && <Check />}
+                {saved?.team_name === draft ? "Saved" : "Save pick"}
               </Button>
-            ))}
-          </div>
-          <Button
-            disabled={
-              !eligibility.allowed || !draft || draft === saved?.team_name
-            }
-            onClick={savePick}
-          >
-            {saved?.team_name === draft ? "Saved" : "Save pick"}
-          </Button>
+            </>
+          )}
           {saved && (
             <p className="saved-note">
               {win
@@ -471,17 +479,17 @@ export function Matches({
         (!picksOnly || picks[m.match_id]) &&
         `${m.team1_name} ${m.team2_name} ${m.event_name}`
           .toLowerCase()
-          .includes(query.toLowerCase()) &&
+          .includes(query.trim().toLowerCase()) &&
         (picksOnly ||
           (filter === "results" && isFinal(m)) ||
           (filter === "cancelled" &&
-            /cancelled|canceled|postponed/i.test(m.status || "")) ||
-          (filter === "upcoming" && scheduled(m)) ||
+            /cancelled|canceled|postponed|delayed/i.test(m.status || "")) ||
+          (filter === "upcoming" && (scheduled(m) || matchPriority(m) === 5)) ||
           (filter === "following" &&
             (following.teams.some(
               (t) =>
-                teamKey(t.name) === teamKey(m.team1_name) ||
-                teamKey(t.name) === teamKey(m.team2_name),
+                clubKey(t.name) === clubKey(m.team1_name) ||
+                clubKey(t.name) === clubKey(m.team2_name),
             ) ||
               following.events.some(
                 (e) => e.id === canonicalEventId(m.event_id),
@@ -533,7 +541,12 @@ export function Matches({
               : "Fixtures, verified results and model estimates. Tier 1 and selected Tier 2."}
           </p>
         </div>
-        <span className="count">{rows.length} series in this snapshot</span>
+        {!picksOnly && (
+          <Link className="action-link" to="/history">
+            Results archive
+            <ArrowRight />
+          </Link>
+        )}
       </header>
       {storageError && <p role="alert">{storageError}</p>}
       {picksOnly && (
@@ -567,40 +580,38 @@ export function Matches({
           </div>
         </section>
       )}
-      <div className="event-toolbar">
-        {!picksOnly && (
-          <Tabs value={filter} onValueChange={(v) => setFilter(String(v))}>
-            <TabsList aria-label="Filter matches">
-              <TabsTrigger value="upcoming">Schedule</TabsTrigger>
-              <TabsTrigger value="results">Results</TabsTrigger>
-              <TabsTrigger value="following">Following</TabsTrigger>
-              <TabsTrigger value="cancelled">Cancelled</TabsTrigger>
-            </TabsList>
-          </Tabs>
-        )}
-        <Field className="search-field">
-          <FieldLabel className="sr-only" htmlFor="match-search">
-            Search matches
-          </FieldLabel>
-          <div className="search-input">
-            <Search />
-            <Input
-              id="match-search"
-              placeholder="Team or tournament"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-        </Field>
-      </div>
+      {(!picksOnly || Object.keys(picks).length > 0) && (
+        <div className="event-toolbar">
+          {!picksOnly && (
+            <Tabs value={filter} onValueChange={(v) => setFilter(String(v))}>
+              <TabsList aria-label="Filter matches">
+                <TabsTrigger value="upcoming">Schedule</TabsTrigger>
+                <TabsTrigger value="results">Results</TabsTrigger>
+                <TabsTrigger value="following">Following</TabsTrigger>
+                <TabsTrigger value="cancelled">Cancelled</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          )}
+          <SearchField
+            label="Search matches"
+            id="match-search"
+            placeholder="Team or tournament"
+            value={query}
+            onChange={setQuery}
+          />
+        </div>
+      )}
       <div className="match-list">
         {rows.slice(0, limit).map((m, index) => {
           return (
             <Fragment key={m.match_id}>
               {(index === 0 ||
-                dateLabel(rows[index - 1].starts_at) !==
-                  dateLabel(m.starts_at)) && (
-                <h2 className="match-day">{dateLabel(m.starts_at)}</h2>
+                dateLabel(
+                  rows[index - 1].starts_at || rows[index - 1].match_date,
+                ) !== dateLabel(m.starts_at || m.match_date)) && (
+                <h2 className="match-day">
+                  {dateLabel(m.starts_at || m.match_date)}
+                </h2>
               )}
               <MatchRow
                 match={m}
@@ -611,7 +622,40 @@ export function Matches({
           );
         })}
       </div>
-      {!rows.length && !picksOnly && !query && filter === "upcoming" ? (
+      {!rows.length && !query && picksOnly ? (
+        <State
+          title={
+            Object.keys(picks).length
+              ? "No picks in this schedule"
+              : "No picks yet"
+          }
+          description="Choose a team before a match starts. Your call stays on this device."
+        >
+          <Link className="action-link" to="/matches">
+            Browse matches
+            <ArrowRight />
+          </Link>
+        </State>
+      ) : !rows.length && !query && filter === "following" ? (
+        <State
+          title="No matches from followed teams or events"
+          description="Follow a team or an event to see its matches here."
+        >
+          <Link className="action-link" to="/teams">
+            Find a team
+            <ArrowRight />
+          </Link>
+        </State>
+      ) : !rows.length && !query && filter === "cancelled" ? (
+        <State
+          title="No cancellations or delays"
+          description="Cancelled and postponed matches appear here."
+        >
+          <Button variant="outline" onClick={() => setFilter("upcoming")}>
+            View schedule
+          </Button>
+        </State>
+      ) : !rows.length && !picksOnly && !query && filter === "upcoming" ? (
         <State
           title="No upcoming matches"
           description="New series appear here when the tournament schedule is published."

@@ -15,4 +15,8 @@ assert.match(app, /strikesignal:resize/);
 assert.match(app, /Open event room/);
 assert.match(css, /@media \(max-width:620px\)/);
 assert.match(css, /prefers-reduced-motion/);
+const asset=html.match(/src="([^"]*team-assets\.js[^"]*)"/)?.[1];
+assert.ok(asset);
+const assetPath=new URL(asset,new URL("../docs/embed/bracket/index.html",import.meta.url));
+assert.match(await readFile(assetPath,"utf8"),/window\.__STRIKESIGNAL_TEAM_ASSETS__/);
 console.log("bracket embed contract tests ok");

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Team } from "@/components/common";
 import {
   dateLabel,
+  timeLabel,
   matchState,
   isFinal,
   allMatches,
@@ -16,10 +17,12 @@ export function Series({
   match,
   data,
   formatGuide = false,
+  showRound = false,
 }: {
   match: Match;
   data: DeskData;
   formatGuide?: boolean;
+  showRound?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const first =
@@ -49,6 +52,18 @@ export function Series({
       data-match-id={match.match_id}
       data-slot-id={match.slot_id}
     >
+      {showRound && (
+        <p className="round-context">
+          {[
+            match.round_name || match.stage_name,
+            match.starts_at || match.match_date
+              ? dateLabel(match.starts_at || match.match_date)
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      )}
       <div className="series-meta">
         <span>
           {done
@@ -84,7 +99,10 @@ export function Series({
         <div className="series-details">
           <p>
             {match.starts_at
-              ? new Date(match.starts_at).toLocaleString("en-GB")
+              ? dateLabel(match.starts_at) +
+                (timeLabel(match.starts_at) === "Time pending"
+                  ? ""
+                  : " · " + timeLabel(match.starts_at))
               : match.match_date
                 ? dateLabel(match.match_date) + " · Time not recorded"
                 : "Start time unavailable"}

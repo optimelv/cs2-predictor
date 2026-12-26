@@ -1,61 +1,30 @@
 import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Search, X, Plus, Check } from "lucide-react";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Plus,
+  Check,
+  ArrowLeftRight,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Portrait } from "@/components/portrait";
+import { Comparison, stat, asOf } from "@/components/comparison";
+import { SearchField } from "@/components/search-field";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { State, Team } from "@/components/common";
+import { State } from "@/components/common";
 import { Follow } from "@/components/follow";
-import {
-  dateLabel,
-  number,
-  teamKey,
-  type DeskData,
-  type Player,
-} from "@/lib/data";
-import {
-  comparePlayerProfiles,
-  parsePlayerCompare,
-} from "../../docs/lib/player-compare.js";
+import { dateLabel, number, type DeskData, type Player } from "@/lib/data";
+import { parsePlayerCompare } from "../../docs/lib/player-compare.js";
 
-const stat = (n: unknown, digits = 0) =>
-  number(n) === null
-    ? "—"
-    : new Intl.NumberFormat("en-GB", {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-      }).format(Number(n));
-// Only first-party assets with an established identity mapping are bundled.
-const bundledPortraits: Record<string, string> = {
-  "hltv:11893": "zywoo.jpg",
-  "hltv:21167": "donk.jpg",
-  "hltv:19230": "m0nesy.png",
-  "hltv:16693": "flamez.jpg",
-  "hltv:11816": "ropz.jpg",
-  "hltv:13776": "jame.jpg",
-  "hltv:3741": "niko.png",
-  "hltv:7938": "xantares.jpg",
-};
-export function Portrait({ player }: { player: Player }) {
-  const file = bundledPortraits[player.player_id];
-  return (
-    <Avatar className="player-portrait" data-bundled={!!file}>
-      <AvatarImage
-        src={file ? "/assets/players/" + file : playerPortraitFor(player)?.src}
-        alt=""
-        referrerPolicy="no-referrer"
-        loading="lazy"
-      />
-      <AvatarFallback>
-        {player.nickname.slice(0, 2).toUpperCase()}
-      </AvatarFallback>
-    </Avatar>
-  );
-}
-function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
+function PlayerDetail({
+  player,
+  comparison,
+}: {
+  player: Player;
+  comparison: string;
+}) {
   const traits = Object.entries(player.traits || {}).filter(
     ([, value]) => number(value) !== null,
   );
@@ -68,9 +37,9 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
     .sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
-      <Link className="back-link" to="/players">
+      <Link className="back-link" to={"/players" + comparison}>
         <ArrowLeft />
-        All players
+        {comparison ? "Back to comparison" : "All players"}
       </Link>
       <header className="object-header">
         <div className="profile-heading">
@@ -89,7 +58,16 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
             )}
           </div>
         </div>
-        <Follow kind="players" id={player.player_id} name={player.nickname} />
+        <div className="profile-actions">
+          <Link
+            className="action-link"
+            to={"/players?compare=" + encodeURIComponent(player.player_id)}
+          >
+            <ArrowLeftRight />
+            Compare
+          </Link>
+          <Follow kind="players" id={player.player_id} name={player.nickname} />
+        </div>
       </header>
       <div className="profile-facts">
         <div>
@@ -102,24 +80,24 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
         </div>
         <div>
           <span>Statistics through</span>
-          <strong>{dateLabel(player.stats_through_date)}</strong>
+          <strong>{asOf(player.stats_through_date)}</strong>
         </div>
       </div>
       <p className="subline profile-source">
-        Past three months at collection time. Values retain their original
-        source date. A missing value is not zero.
+        Three-month sample. A dash means no recorded value.
+        {playerPortraitFor(player) && (
+          <>
+            {" "}
+            <a
+              href={playerPortraitFor(player)!.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Profile source ↗
+            </a>
+          </>
+        )}
       </p>
-      {playerPortraitFor(player) && (
-        <p className="subline">
-          <a
-            href={playerPortraitFor(player)!.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            HLTV profile and image source ↗
-          </a>
-        </p>
-      )}
       <Tabs defaultValue="profile">
         <TabsList aria-label="Player view">
           <TabsTrigger value="profile">Profile</TabsTrigger>
@@ -134,8 +112,8 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
           <div className="section-heading">
             <h2>Playing style</h2>
             <p>
-              Traits through {dateLabel(player.traits_through_date)}. Closing
-              and clutching are separate source fields.
+              Source date · {asOf(player.traits_through_date)}. Scores out of
+              100.
             </p>
           </div>
           {traits.length ? (
@@ -194,7 +172,7 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
         <TabsContent value="maps">
           <div className="section-heading">
             <h2>Map profile</h2>
-            <p>Ratings from the stored map sample.</p>
+            <p>Average rating and last recorded date on each map.</p>
           </div>
           {player.map_profile?.length ? (
             <div className="data-table">
@@ -205,7 +183,10 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
               </div>
               {player.map_profile.map((row) => (
                 <div className="data-row" key={row.map_name}>
-                  <span>{row.map_name}</span>
+                  <span>
+                    {row.map_name}
+                    <small className="map-stamp">{asOf(row.last_date)}</small>
+                  </span>
                   <span>{stat(row.maps)} maps</span>
                   <strong>{stat(row.average_rating, 2)}</strong>
                 </div>
@@ -222,62 +203,13 @@ function PlayerDetail({ player, data }: { player: Player; data: DeskData }) {
     </>
   );
 }
-function Comparison({
-  players,
-  onRemove,
-}: {
-  players: Player[];
-  onRemove: (id: string) => void;
-}) {
-  const read =
-    players.length === 2 ? comparePlayerProfiles(players[0], players[1]) : null;
-  return (
-    <section className="comparison">
-      <div className="section-heading">
-        <h2>Compare players</h2>
-        <p>Each side keeps its own statistics date and map sample.</p>
-      </div>
-      <div className="comparison-head">
-        <span>Metric</span>
-        {players.map((p) => (
-          <div key={p.player_id}>
-            <Portrait player={p} />
-            <Link to={"/players/" + encodeURIComponent(p.player_id)}>
-              {p.nickname}
-            </Link>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={"Remove " + p.nickname + " from comparison"}
-              onClick={() => onRemove(p.player_id)}
-            >
-              <X />
-            </Button>
-            <span className="subline">{dateLabel(p.stats_through_date)}</span>
-          </div>
-        ))}
-      </div>
-      {read ? (
-        <div className="data-table">
-          {[...read.metrics, ...read.traits].map((row) => (
-            <div className="data-row" key={row.key}>
-              <span>{row.label}</span>
-              <strong>{stat(row.left, row.digits)}</strong>
-              <strong>{stat(row.right, row.digits)}</strong>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p className="subline">Choose one more player from the directory.</p>
-      )}
-    </section>
-  );
-}
 export function Players({ data }: { data: DeskData }) {
   const { "*": selected } = useParams(),
     [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(""),
     [limit, setLimit] = useState(36);
+  const [editing, setEditing] = useState<number | null>(null);
+  const [order, setOrder] = useState("rating");
   const current = data.players.find((p) => p.player_id === selected);
   const compare = data.players.length
     ? parsePlayerCompare(
@@ -287,23 +219,47 @@ export function Players({ data }: { data: DeskData }) {
     : [];
   const rows = data.players
     .filter((p) =>
-      (p.nickname + " " + p.team_name)
+      (p.nickname + " " + (p.team_name || ""))
         .toLowerCase()
-        .includes(query.toLowerCase()),
+        .includes(query.trim().toLowerCase()),
     )
     .sort(
       (a, b) =>
-        (number(b.rating_3_0) ?? -1) - (number(a.rating_3_0) ?? -1) ||
+        (order === "name"
+          ? 0
+          : order === "maps"
+            ? (number(b.maps_3m) ?? -1) - (number(a.maps_3m) ?? -1)
+            : (number(b.rating_3_0) ?? -1) - (number(a.rating_3_0) ?? -1)) ||
         a.nickname.localeCompare(b.nickname),
     );
-  useEffect(() => setLimit(36), [query]);
-  function toggleCompare(id: string) {
-    const ids = compare.includes(id)
-      ? compare.filter((x) => x !== id)
-      : [...compare, id].slice(-2);
+  useEffect(() => setLimit(36), [query, order]);
+  const duel = compare.map((id) =>
+    data.players.find((p) => p.player_id === id)!,
+  );
+  const slot = duel.length === 2 ? editing : null;
+  function focusPicker() {
+    requestAnimationFrame(() =>
+      document.getElementById("player-search")?.focus(),
+    );
+  }
+  function update(ids: string[]) {
+    setQuery("");
+    setEditing(null);
     const next = new URLSearchParams(params);
     ids.length ? next.set("compare", ids.join(",")) : next.delete("compare");
     setParams(next, { replace: true });
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>("main h1")
+        ?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  }
+  function toggleCompare(id: string) {
+    if (compare.includes(id)) return update(compare.filter((x) => x !== id));
+    if (slot !== null)
+      return update(compare.map((x, i) => (slot === i ? id : x)));
+    if (compare.length < 2) update([...compare, id]);
   }
   if (!data.players.length)
     return (
@@ -323,7 +279,13 @@ export function Players({ data }: { data: DeskData }) {
     );
   if (current)
     return (
-      <PlayerDetail key={current.player_id} player={current} data={data} />
+      <PlayerDetail
+        key={current.player_id}
+        player={current}
+        comparison={
+          duel.length ? "?compare=" + encodeURIComponent(compare.join(",")) : ""
+        }
+      />
     );
   if (selected)
     return (
@@ -338,99 +300,173 @@ export function Players({ data }: { data: DeskData }) {
     );
   return (
     <>
-      <header className="page-heading">
+      {duel.length > 0 && (
+        <Link
+          className="back-link"
+          to="/players"
+          onClick={() => {
+            setEditing(null);
+            setQuery("");
+          }}
+        >
+          <ArrowLeft />
+          All players
+        </Link>
+      )}
+      <header className="page-heading" data-comparing={!!duel.length}>
         <div>
-          <h1 tabIndex={-1}>Players</h1>
-          <p>Compare ratings, map performance and recent form.</p>
-        </div>
-        <span className="count">{data.players.length} profiles</span>
-      </header>
-      <Field className="player-search">
-        <FieldLabel htmlFor="player-search">Find a player or team</FieldLabel>
-        <div className="search-input">
-          <Search />
-          <Input
-            id="player-search"
-            placeholder="For example, ZywOo or Vitality"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-      </Field>
-      {compare.length > 0 && (
-        <Comparison
-          players={compare.map((id) =>
-            data.players.find((p) => p.player_id === id)!,
+          <h1 tabIndex={-1}>{duel.length ? "Compare players" : "Players"}</h1>
+          {!duel.length && (
+            <p>Open a profile or choose two players to compare.</p>
           )}
-          onRemove={toggleCompare}
+        </div>
+        {!duel.length && (
+          <span className="count">{data.players.length} profiles</span>
+        )}
+      </header>
+      {duel.length > 0 && (
+        <Comparison
+          players={duel}
+          onChange={update}
+          editing={slot}
+          onPick={(i) => {
+            setEditing(i);
+            focusPicker();
+          }}
         />
       )}
-      <p className="results-count" role="status">
-        {rows.length} profiles by Rating 3.0 · Check the map count and date for
-        each player.
-      </p>
-      <div className="player-grid">
-        {rows.slice(0, limit).map((player) => (
-          <article className="player-card" key={player.player_id}>
-            <Link
-              className="player-profile-link"
-              to={"/players/" + encodeURIComponent(player.player_id)}
-            >
-              <Portrait player={player} />
-              <div>
-                <h2>{player.nickname}</h2>
-                <p>{player.team_name || "Team not confirmed"}</p>
-              </div>
-              <ArrowRight />
-            </Link>
-            <div className="player-card-stats">
-              <div>
-                <span>Rating 3.0</span>
-                <strong>{stat(player.rating_3_0, 2)}</strong>
-              </div>
-              <div>
-                <span>Maps</span>
-                <strong>{stat(player.maps_3m)}</strong>
-              </div>
-            </div>
-            <p className="subline">
-              Statistics through {dateLabel(player.stats_through_date)}
-            </p>
-            <Button
-              variant="ghost"
-              aria-pressed={compare.includes(player.player_id)}
-              onClick={() => toggleCompare(player.player_id)}
-            >
-              {compare.includes(player.player_id) ? (
-                <Check data-icon="inline-start" />
-              ) : (
-                <Plus data-icon="inline-start" />
+      {(duel.length < 2 || slot !== null) && (
+        <>
+          {duel.length > 0 && (
+            <div className="picker-heading">
+              <h2>
+                {slot === null
+                  ? "Choose an opponent"
+                  : "Replace " + duel[slot].nickname}
+              </h2>
+              {slot !== null && (
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setQuery("");
+                    setEditing(null);
+                  }}
+                >
+                  Cancel
+                </Button>
               )}
-              {compare.includes(player.player_id)
-                ? "Remove from comparison"
-                : "Compare player"}
+            </div>
+          )}
+          <div className="directory-tools">
+            <SearchField
+              id="player-search"
+              label="Find a player or team"
+              value={query}
+              onChange={setQuery}
+            />
+            <select
+              aria-label="Sort players by"
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+            >
+              <option value="rating">Highest rating</option>
+              <option value="maps">Most maps</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <p className="results-count" role="status">
+            {rows.length} {rows.length === 1 ? "profile" : "profiles"} ·
+            Three-month samples
+          </p>
+          {!!rows.length && (
+            <div className="player-grid">
+              <div className="directory-columns" aria-hidden="true">
+                <span>Player / Team</span>
+                <span>Rating 3.0</span>
+                <span>Maps</span>
+                <span>Stats through</span>
+                <span>Compare</span>
+              </div>
+              {rows.slice(0, limit).map((player) => {
+                const chosen = compare.includes(player.player_id);
+                return (
+                  <article className="player-card" key={player.player_id}>
+                    <Link
+                      className="player-profile-link"
+                      to={
+                        "/players/" +
+                        encodeURIComponent(player.player_id) +
+                        (duel.length
+                          ? "?compare=" + encodeURIComponent(compare.join(","))
+                          : "")
+                      }
+                    >
+                      <Portrait player={player} />
+                      <div>
+                        <h2 id={"profile-name-" + player.player_id}>
+                          {player.nickname}
+                        </h2>
+                        <p>{player.team_name || "Team unknown"}</p>
+                      </div>
+                    </Link>
+                    <strong>
+                      <span className="sr-only">Rating 3.0 </span>
+                      {stat(player.rating_3_0, 2)}
+                    </strong>
+                    <span>
+                      <span className="sr-only">Maps </span>
+                      {stat(player.maps_3m)}
+                    </span>
+                    <span className="stat-date">
+                      <span className="sr-only">Stats through </span>
+                      {asOf(player.stats_through_date)}
+                    </span>
+                    <Button
+                      variant={chosen ? "default" : "outline"}
+                      size="icon"
+                      aria-label={
+                        chosen
+                          ? "Remove from comparison"
+                          : slot !== null
+                            ? "Choose " + player.nickname
+                            : "Compare player"
+                      }
+                      title={
+                        chosen
+                          ? "Remove " + player.nickname
+                          : "Compare " + player.nickname
+                      }
+                      aria-pressed={chosen}
+                      aria-describedby={"profile-name-" + player.player_id}
+                      onClick={() => toggleCompare(player.player_id)}
+                    >
+                      {chosen ? <Check /> : <Plus />}
+                    </Button>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+          {!rows.length && (
+            <State
+              title="No matching player profiles"
+              description="Try a different nickname or team."
+            >
+              <Button variant="outline" onClick={() => setQuery("")}>
+                Clear search
+              </Button>
+            </State>
+          )}
+          {rows.length > limit && (
+            <Button
+              className="load-more"
+              variant="outline"
+              onClick={() => setLimit(limit + 36)}
+            >
+              Show more players ({rows.length - limit} remaining)
             </Button>
-          </article>
-        ))}
-      </div>
-      {!rows.length && (
-        <State
-          title="No matching player profiles"
-          description="Try a different nickname or team."
-        >
-          <Button variant="outline" onClick={() => setQuery("")}>
-            Clear search
-          </Button>
-        </State>
-      )}
-      {rows.length > limit && (
-        <Button
-          className="load-more"
-          variant="outline"
-          onClick={() => setLimit(limit + 36)}
-        >
-          Show more players ({rows.length - limit} remaining)
-        </Button>
+          )}
+        </>
       )}
     </>
   );

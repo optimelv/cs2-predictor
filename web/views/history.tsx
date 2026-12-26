@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/search-field";
+import { Scoreboard, MapResults } from "@/components/scoreboard";
+import { MatchRow } from "@/components/match-row";
 import { State } from "@/components/common";
-import { dateLabel, number, record, type Match } from "@/lib/data";
+import { dateLabel, type DeskData, record, type Match } from "@/lib/data";
 
 type HistoricalMatch = Omit<Match, "maps"> & {
   match_date?: string;
   maps?: { map_name: string; score1?: number; score2?: number }[];
   map_results?: Match["map_results"];
 };
-export function History() {
+export function History({ data }: { data: DeskData | null }) {
   const { "*": id } = useParams();
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
@@ -21,11 +22,23 @@ export function History() {
   const displayed = loadedId === id ? rows : [];
   const [next, setNext] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [attempt, retry] = useState(0);
+  function submit(value: string) {
+    if (value.trim() === search && !error) return;
+    setRows([]);
+    setNext(null);
+    setCursor("");
+    setSearch(value.trim());
+    retry((n) => n + 1);
+  }
   const [error, setError] = useState("");
   useEffect(() => {
     setCursor("");
     setRows([]);
+    setNext(null);
+    setLoadedId(undefined);
+    setTotal(0);
   }, [id]);
   useEffect(() => {
     const controller = new AbortController();
@@ -35,7 +48,7 @@ export function History() {
       resource: "matches",
       history: "1",
       limit: "40",
-      q: search,
+      q: id ? "" : search,
     });
     if (cursor && !id) params.set("cursor", cursor);
     if (id) {
@@ -50,6 +63,7 @@ export function History() {
         return response.json();
       })
       .then((raw) => {
+        if (controller.signal.aborted) return;
         if (
           !record(raw) ||
           raw.ok !== true ||
@@ -85,7 +99,7 @@ export function History() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [id, search, cursor]);
+  }, [id, search, cursor, attempt]);
   return (
     <>
       <Link className="back-link" to={id ? "/history" : "/matches"}>
@@ -96,32 +110,35 @@ export function History() {
           <h1 tabIndex={-1}>
             {id ? "Stored match result" : "Results archive"}
           </h1>
-          <p>
-            Preserved Tier 1 and selected Tier 2 results. No new historical
-            collection.
-          </p>
+          {!id && (
+            <p>
+              Search recorded Tier 1 and selected Tier 2 matches by team or
+              event.
+            </p>
+          )}
         </div>
-        <span className="count">{total} series</span>
+        {!id && !loading && !error && (
+          <span className="count">{total.toLocaleString("en-GB")} series</span>
+        )}
       </header>
       {!id && (
         <form
-          className="component-row"
+          className="archive-tools"
           onSubmit={(e) => {
             e.preventDefault();
-            setRows([]);
-            setCursor("");
-            setSearch(query.trim());
+            submit(query);
           }}
         >
-          <Field className="search-field">
-            <FieldLabel htmlFor="history-search">Team or tournament</FieldLabel>
-            <Input
-              id="history-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search stored results"
-            />
-          </Field>
+          <SearchField
+            label="Team or tournament"
+            placeholder="Team or event"
+            id="history-search"
+            value={query}
+            onChange={(v) => {
+              setQuery(v);
+              if (!v) submit("");
+            }}
+          />
           <Button type="submit" disabled={loading}>
             Search archive
           </Button>
@@ -129,7 +146,7 @@ export function History() {
       )}
       {error && (
         <State title="Archive unavailable" description={error}>
-          <Button variant="outline" onClick={() => location.reload()}>
+          <Button variant="outline" onClick={() => retry((n) => n + 1)}>
             Retry archive
           </Button>
         </State>
@@ -148,37 +165,22 @@ export function History() {
       <div className="match-list">
         {displayed.map((m) =>
           id ? (
-            <section className="evidence-section" key={m.match_id}>
-              <h2>
-                {m.team1_name} {number(m.score1) ?? "—"} :{" "}
-                {number(m.score2) ?? "—"} {m.team2_name}
-              </h2>
+            <section
+              className="evidence-section archive-entry"
+              key={m.match_id}
+            >
+              <h2>{m.event_name}</h2>
               <p>
-                {m.event_name} · {dateLabel(m.match_date || m.starts_at)}
+                {dateLabel(m.match_date || m.starts_at)}
+                {m.round_name ? " · " + m.round_name : ""}
               </p>
-              <p>Recorded winner: {m.winner_name || "Not recorded"}</p>
-              {m.maps?.length ? (
-                <div className="table-scroll">
-                  <table>
-                    <caption>Recorded maps</caption>
-                    <thead>
-                      <tr>
-                        <th>Map</th>
-                        <th>{m.team1_name}</th>
-                        <th>{m.team2_name}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {m.maps.map((map, i) => (
-                        <tr key={map.map_name + i}>
-                          <th>{map.map_name}</th>
-                          <td>{number(map.score1) ?? "—"}</td>
-                          <td>{number(map.score2) ?? "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+              <Scoreboard match={{ ...m, status: "finished" }} data={data} />
+              {m.winner_name && <p>Winner · {m.winner_name}</p>}
+              {m.maps?.length || m.map_results?.length ? (
+                <MapResults
+                  match={m}
+                  maps={m.maps?.length ? m.maps : m.map_results!}
+                />
               ) : null}
               <p className="subline">
                 Stored source result. No pre-match forecast is reconstructed
@@ -204,31 +206,16 @@ export function History() {
                 )}
             </section>
           ) : (
-            <Link
+            <MatchRow
               key={m.match_id}
-              className="match-row"
-              to={"/history/" + encodeURIComponent(m.match_id)}
-            >
-              <div className="match-time">
-                <span>{dateLabel(m.match_date || m.starts_at)}</span>
-                <strong>Recorded result</strong>
-              </div>
-              <div className="match-pair">
-                <div>
-                  <span>{m.team1_name}</span>
-                  <strong>{number(m.score1) ?? "—"}</strong>
-                </div>
-                <div>
-                  <span>{m.team2_name}</span>
-                  <strong>{number(m.score2) ?? "—"}</strong>
-                </div>
-              </div>
-              <div className="match-context">{m.event_name}</div>
-            </Link>
+              data={data}
+              archive
+              match={{ ...m, status: "finished", maps: undefined }}
+            />
           ),
         )}
       </div>
-      {!id && next && (
+      {!id && next && !error && (
         <Button
           className="load-more"
           variant="outline"
