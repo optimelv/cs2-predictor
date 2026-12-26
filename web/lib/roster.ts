@@ -40,9 +40,10 @@ const portraits: Record<string, [string, string]> = {
     "https://assets.blast.tv/images/players/d17500ea-1e48-47a0-a760-1ea1fce6a302?height=384&format=auto",
     "https://blast.tv/cs/team/92355c19/gosh",
   ],
+  // PandaScore player 23805, Tyson Paterson (AU), listed under BC.Game Esports.
   "bc game|asap": [
-    "https://assets.blast.tv/images/players/90bb0f27-f7cf-4a64-b97d-dcbc70d3d37d?height=384&format=auto",
-    "https://blast.tv/cs/team/92355c19/gosh",
+    "https://cdn-api.pandascore.co/images/player/image/23805/z_yw_lyw_ue_o_cnb_e744_f_ek0_bj.png",
+    "https://cdn-api.pandascore.co/images/player/image/23805/z_yw_lyw_ue_o_cnb_e744_f_ek0_bj.png",
   ],
   "bc game|mzinho": [
     "https://assets.blast.tv/images/players/3e0349bd-231e-48cd-a126-09334094bc8c?height=384&format=auto",

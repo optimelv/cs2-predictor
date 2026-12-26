@@ -393,6 +393,11 @@ assert.equal(desk.probability({ ...match, status: "delayed" }), null);
   vrs.as_of = "2027-01-01";
   assert.equal(rosterFor(source, "Astralis").members.length, 4);
   assert.ok(rosterPortrait({ team_name: "FURIA", nickname: "FalleN" })?.source);
+  assert.match(
+    rosterPortrait({ team_name: "GOSH", nickname: "asap" }).src,
+    /\/player\/image\/23805\//,
+  );
+  assert.equal(desk.clubKey("GOSH"), desk.clubKey("BC.Game Esports"));
   assert.equal(
     rosterPortrait({ team_name: "FURIA Academy", nickname: "FalleN" }),
     undefined,

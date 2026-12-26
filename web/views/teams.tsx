@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowDown,
   ArrowLeft,
@@ -106,10 +106,15 @@ const headers: [Column, string, string][] = [
 ];
 function buildRanking(data: DeskData) {
   const official = data.snapshot.coverage.vrs;
-  const names = participantNames([
+  const tracked = [
     ...(data.circuit?.teams || []).filter((t) => t?.name).map((t) => t.name),
-    ...data.snapshot.coverage.events.flatMap((e) => e.participants || []),
+    ...(official?.teams || []).map((t) => t.team_name),
     ...allMatches(data).flatMap((m) => [m.team1_name, m.team2_name]),
+  ];
+  const circuit = new Set(tracked.map(clubKey));
+  const names = participantNames([
+    ...tracked,
+    ...data.snapshot.coverage.events.flatMap((e) => e.participants || []),
     ...(data.snapshot.model_state?.teams || []).map((t) => t.team_name),
     ...(official?.teams || []).map((t) => t.team_name),
   ]);
@@ -118,6 +123,7 @@ function buildRanking(data: DeskData) {
     const vrs = number(t?.vrs_rank);
     return {
       name,
+      tracked: circuit.has(clubKey(name)),
       vrs,
       points: vrs ? number(t?.vrs_points) : null,
       elo: number(t?.elo),
@@ -377,8 +383,20 @@ function TeamSeries({ name, data }: { name: string; data: DeskData }) {
 }
 export function Teams({ data }: { data: DeskData }) {
   const { "*": selected } = useParams();
-  const [query, setQuery] = useState(""),
-    [limit, setLimit] = useState(50);
+  const [params, setParams] = useSearchParams();
+  const [query, setQuery] = useState(params.get("q") || "");
+  const [limit, setLimit] = useState(50);
+  // Keep the text field synchronous during typing. Link navigation carries its value.
+  const filters = new URLSearchParams(params);
+  if (query) filters.set("q", query);
+  else filters.delete("q");
+  function setScope(scope: "all" | "circuit") {
+    if (scope === "all") filters.set("scope", "all");
+    else filters.delete("scope");
+    setLimit(50);
+    setParams(filters, { replace: true, preventScrollReset: true });
+  }
+  const suffix = filters.size ? "?" + filters.toString() : "";
   const [order, sort] = useState<{ field: Column; direction: 1 | -1 }>({
     field: "vrs",
     direction: 1,
@@ -397,9 +415,9 @@ export function Teams({ data }: { data: DeskData }) {
     const rating = teamRating(data, name);
     return (
       <>
-        <Link className="back-link" to="/teams">
+        <Link className="back-link" to={"/teams" + suffix}>
           <ArrowLeft />
-          All teams
+          Team rankings
         </Link>
         <header className="object-header">
           <div>
@@ -447,12 +465,16 @@ export function Teams({ data }: { data: DeskData }) {
         </Link>
       </State>
     );
-  const rows = board
-    .filter(
-      (n) =>
-        n.name.toLowerCase().includes(query.trim().toLowerCase()) ||
-        clubKey(n.name) === clubKey(query),
-    )
+  const all = params.get("scope") === "all" || !board.some((n) => n.tracked);
+  const search = query.trim().toLowerCase();
+  const searchKey = clubKey(query);
+  const found = board.filter(
+    (n) =>
+      n.name.toLowerCase().includes(search) ||
+      (searchKey && clubKey(n.name) === searchKey),
+  );
+  const rows = found
+    .filter((n) => all || n.tracked)
     .sort((a, b) => {
       const x = a[order.field],
         y = b[order.field];
@@ -491,7 +513,23 @@ export function Teams({ data }: { data: DeskData }) {
           <ArrowRight />
         </Link>
       </header>
-      <div className="directory-tools">
+      <div className="directory-tools ranking-tools">
+        <div className="ranking-scope" role="group" aria-label="Team coverage">
+          <button
+            type="button"
+            aria-pressed={!all}
+            onClick={() => setScope("circuit")}
+          >
+            Circuit teams
+          </button>
+          <button
+            type="button"
+            aria-pressed={all}
+            onClick={() => setScope("all")}
+          >
+            All teams
+          </button>
+        </div>
         <SearchField
           id="team-search"
           label="Find a team"
@@ -502,13 +540,15 @@ export function Teams({ data }: { data: DeskData }) {
           }}
         />
         <p className="subline" role="status">
-          {rows.length} teams
+          {rows.length} {rows.length === 1 ? "team" : "teams"}
         </p>
       </div>
       <p className="rank-guide">
-        Elo ranks {board.filter((n) => n.rank).length} teams by model strength.
-        An up arrow means the team ranks higher in Elo than in Valve’s
-        standings.
+        {all
+          ? "Includes historical teams with limited roster data."
+          : "Teams from the latest Valve top 30 and tracked matches."}{" "}
+        Elo ranks cover all {board.filter((n) => n.rank).length} rated teams. An
+        up arrow means a higher rank in Elo.
       </p>
       <table className="team-directory rank-table">
         <caption className="sr-only">
@@ -553,7 +593,7 @@ export function Teams({ data }: { data: DeskData }) {
           {rows.slice(0, limit).map((row) => (
             <tr key={row.name}>
               <th scope="row">
-                <Link to={"/teams/" + encodeURIComponent(row.name)}>
+                <Link to={"/teams/" + encodeURIComponent(row.name) + suffix}>
                   <Team name={row.name} data={data} />
                 </Link>
               </th>
@@ -586,8 +626,18 @@ export function Teams({ data }: { data: DeskData }) {
       {!rows.length && (
         <State
           title="No matching teams"
-          description="Try another team name or clear the search."
-        />
+          description={
+            !all && found.length
+              ? "This team appears in the wider directory."
+              : "Try another team name or clear the search."
+          }
+        >
+          {!all && found.length > 0 && (
+            <Button variant="outline" onClick={() => setScope("all")}>
+              Search all teams
+            </Button>
+          )}
+        </State>
       )}
     </>
   );
