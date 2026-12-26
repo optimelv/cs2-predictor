@@ -48,3 +48,14 @@ for (const age of [120_000, 30_000]) {
   assert.equal(calls, 1, "Invalid methods must not contact the worker");
 }
 console.log("live snapshot handler fallback tests ok");
+
+for (const override of [
+  { matches: [] }, { matches: [...published.matches, published.matches[0]] },
+  { matches: [{ ...published.matches[0], score1: false, status: "finished" }] },
+  { source: "other" }, { model_eligible_since_utc: undefined },
+]) {
+  const worker = createLiveSnapshotHandler({workerUrl:"https://worker.invalid", readPublished:async()=>published,
+    fetchUpstream:async()=>({ok:true,json:async()=>({...published, ...override, fetched_at_utc:new Date().toISOString()})})});
+  await worker({},response);
+  assert.equal(body, published);
+}

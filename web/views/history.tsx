@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { SearchField } from "@/components/search-field";
-import { Scoreboard, MapResults } from "@/components/scoreboard";
+import { ResultDetail } from "@/components/result-detail";
+import { Scoreboard } from "@/components/scoreboard";
 import { MatchRow } from "@/components/match-row";
 import { State } from "@/components/common";
 import { dateLabel, type DeskData, record, type Match } from "@/lib/data";
@@ -14,8 +15,19 @@ type HistoricalMatch = Omit<Match, "maps"> & {
 };
 export function History({ data }: { data: DeskData | null }) {
   const { "*": id } = useParams();
-  const [query, setQuery] = useState("");
+  const [params, setParams] = useSearchParams();
+  const team = !id ? params.get("team") || "" : "";
+  const [query, setQuery] = useState(team);
   const [search, setSearch] = useState("");
+  useEffect(() => {
+    if (team) {
+      setQuery(team);
+      setSearch("");
+      setCursor("");
+      setRows([]);
+      setNext(null);
+    }
+  }, [team]);
   const [cursor, setCursor] = useState("");
   const [rows, setRows] = useState<HistoricalMatch[]>([]);
   const [loadedId, setLoadedId] = useState<string | undefined>(undefined);
@@ -25,7 +37,10 @@ export function History({ data }: { data: DeskData | null }) {
   const [loading, setLoading] = useState(true);
   const [attempt, retry] = useState(0);
   function submit(value: string) {
-    if (value.trim() === search && !error) return;
+    if (value.trim() === search && !team && !error) return;
+    if (team) {
+      setParams({});
+    }
     // Clear the previous result and enter the loading state in the same render.
     setLoading(true);
     setError("");
@@ -51,7 +66,8 @@ export function History({ data }: { data: DeskData | null }) {
       resource: "matches",
       history: "1",
       limit: "40",
-      q: id ? "" : search,
+      q: id || team ? "" : search,
+      team,
     });
     if (cursor && !id) params.set("cursor", cursor);
     if (id) {
@@ -102,7 +118,7 @@ export function History({ data }: { data: DeskData | null }) {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [id, search, cursor, attempt]);
+  }, [id, team, search, cursor, attempt]);
   return (
     <>
       <Link className="back-link" to={id ? "/history" : "/matches"}>
@@ -111,7 +127,11 @@ export function History({ data }: { data: DeskData | null }) {
       <header className="page-heading">
         <div>
           <h1 tabIndex={-1}>
-            {id ? "Stored match result" : "Results archive"}
+            {id
+              ? "Stored match result"
+              : team
+                ? team + " results"
+                : "Results archive"}
           </h1>
           {!id && (
             <p>
@@ -175,38 +195,10 @@ export function History({ data }: { data: DeskData | null }) {
               <h2>{m.event_name}</h2>
               <p>
                 {dateLabel(m.match_date || m.starts_at)}
-                {m.round_name ? " · " + m.round_name : ""}
+                {m.round_name ? ", " + m.round_name : ""}
               </p>
               <Scoreboard match={{ ...m, status: "finished" }} data={data} />
-              {m.winner_name && <p>Winner · {m.winner_name}</p>}
-              {m.maps?.length || m.map_results?.length ? (
-                <MapResults
-                  match={m}
-                  maps={m.maps?.length ? m.maps : m.map_results!}
-                />
-              ) : null}
-              <p className="subline">
-                Stored source result. No pre-match forecast is reconstructed
-                here.
-              </p>
-              {Array.isArray(m.lineups?.team1) &&
-                m.lineups.team1.length > 0 && (
-                  <p>
-                    {m.team1_name}:{" "}
-                    {m.lineups.team1
-                      .map((p) => (typeof p === "string" ? p : p.nickname))
-                      .join(", ")}
-                  </p>
-                )}
-              {Array.isArray(m.lineups?.team2) &&
-                m.lineups.team2.length > 0 && (
-                  <p>
-                    {m.team2_name}:{" "}
-                    {m.lineups.team2
-                      .map((p) => (typeof p === "string" ? p : p.nickname))
-                      .join(", ")}
-                  </p>
-                )}
+              <ResultDetail match={m} data={data} stored />
             </section>
           ) : (
             <MatchRow

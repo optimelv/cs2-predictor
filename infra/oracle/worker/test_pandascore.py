@@ -59,6 +59,32 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(fresh["match_id"], "pandascore:1")
 
 
+    def test_independent_results_and_game_evidence(self):
+        import server
+        fixture = {**match(), "status": "finished", "winner_id": 101, "results": [{"team_id":101,"score":2},{"team_id":102,"score":0}],
+                   "games": [{"position":n,"winner":{"id":101},"finished":True,"status":"finished","length":1200} for n in (2,1)]}
+        value = pandascore.normalize_match(fixture, {10:tournament()})
+        self.assertEqual([x["position"] for x in value["game_results"]], [1,2])
+        with TemporaryDirectory() as d:
+            path = Path(d)/"db"
+            self.assertEqual(server.record_results([value],path),1)
+            self.assertEqual(server.record_results([{**value,"match_id":"hltv:7","game_results":[]}],path),0)
+            self.assertEqual(server.record_results([{**value,"score1":False}],path),0)
+            data = server.archive_payload(path)
+            self.assertFalse(data["matches"])
+            self.assertEqual(len(data["pandascore"]["matches"][0]["game_results"]),2)
+        fixture["games"][0]["winner"]["id"]=102
+        self.assertFalse(pandascore.normalize_match(fixture,{10:tournament()})["game_results"])
+        fixture["winner_id"]=102
+        with self.assertRaises(ValueError):
+            pandascore.normalize_match(fixture,{10:tournament()})
+
+    def test_verified_directory_and_unshortened_pause(self):
+        team = pandascore.team_directory([{"id":123,"name":"Alpha","players":[{"id":12,"name":"X","image_url":"https://unrelated.invalid/x"}]}])[0]
+        self.assertIsNone(team["players"][0]["image_url"])
+        self.assertEqual(pandascore.PandaScoreAccessError(429,"90000").retry_seconds,90000)
+
+
 class CollectionTests(unittest.IsolatedAsyncioTestCase):
     async def test_pagination_finishes_or_fails_without_partial_success(self):
         with patch("pandascore.get_page", new=AsyncMock(side_effect=[[{}] * 100, [{"id": 2}]])) as get:

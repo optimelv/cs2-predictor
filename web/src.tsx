@@ -88,7 +88,7 @@ function RouteFocus() {
     const compare =
       pathname === "/players" && new URLSearchParams(search).has("compare");
     document.title =
-      "StrikeSignal — " +
+      "StrikeSignal | " +
       (compare
         ? "Compare players"
         : titles[pathname.split("/")[1]] || "CS2 intelligence");
@@ -114,7 +114,7 @@ function RouteFocus() {
 }
 function App() {
   const { pathname } = useLocation();
-  const needsProfiles = /^\/(?:players|teams|evidence|matches\/)/.test(
+  const needsProfiles = /^\/(?:players|teams\/|evidence|matches\/)/.test(
     pathname,
   );
   const [dark, setDark] = useState(
@@ -417,7 +417,7 @@ function App() {
           </Suspense>
         </div>
         <footer className="site-footer">
-          <span>StrikeSignal · Counter-Strike 2</span>
+          <span>StrikeSignal</span>
           <NavLink to="/evidence">Data & model</NavLink>
           <NavLink to="/history">Results archive</NavLink>
           <NavLink to="/system">Interface system</NavLink>

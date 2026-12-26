@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Undo2, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchField } from "@/components/search-field";
+import { ResultDetail } from "@/components/result-detail";
 import { MapResults, Scoreboard } from "@/components/scoreboard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -100,7 +101,7 @@ function Veto({ match, data }: { match: Match; data: DeskData }) {
   return (
     <>
       <p className="subline">
-        Scenario only ·{" "}
+        Scenario only{" "}
         {event?.map_pool?.length
           ? "Published event map pool"
           : "Stored model map pool; may differ from this event"}
@@ -122,7 +123,7 @@ function Veto({ match, data }: { match: Match; data: DeskData }) {
               onClick={() => setSelected(map)}
             >
               {map}
-              {action && <span> · {action.action}</span>}
+              {action && <span> {action.action}</span>}
             </Button>
           );
         })}
@@ -153,7 +154,7 @@ function Veto({ match, data }: { match: Match; data: DeskData }) {
             i: number,
           ) => (
             <li key={i}>
-              {a.actor === "system" ? "Decider" : `${a.actor} ${a.action}`} ·{" "}
+              {a.actor === "system" ? "Decider" : `${a.actor} ${a.action}`}{" "}
               {a.map_name}
             </li>
           ),
@@ -161,7 +162,7 @@ function Veto({ match, data }: { match: Match; data: DeskData }) {
       </ol>
       {read && (
         <p className="subline">
-          Scenario estimate: {match.team1_name} {percent(read.prob_team1)} ·
+          Scenario estimate: {match.team1_name} {percent(read.prob_team1)}
           Based on stored map history, not an official veto.
         </p>
       )}
@@ -240,11 +241,16 @@ function MatchDetail({
           <h1 tabIndex={-1}>
             {match.team1_name} vs {match.team2_name}
           </h1>
-          <p>
-            {dateLabel(match.starts_at || match.match_date)}
-            {(!done || timeLabel(match.starts_at) !== "Time pending") &&
-              " · " + timeLabel(match.starts_at)}{" "}
-            · {match.series_format?.toUpperCase() || "Format pending"}
+          <p className="match-kickoff">
+            <time dateTime={match.starts_at || match.match_date}>
+              {dateLabel(match.starts_at || match.match_date)}
+            </time>
+            {(!done || timeLabel(match.starts_at) !== "Time pending") && (
+              <span>{timeLabel(match.starts_at)}</span>
+            )}
+            <span>
+              {match.series_format?.toUpperCase() || "Format pending"}
+            </span>
           </p>
         </div>
         <Button variant="outline" onClick={share}>
@@ -268,7 +274,7 @@ function MatchDetail({
               >
                 <Team name={name} data={data} linked />
                 <strong>
-                  {p !== null ? percent(i === 0 ? p : 1 - p) : "—"}
+                  {p !== null ? percent(i === 0 ? p : 1 - p) : "N/A"}
                 </strong>
               </div>
             ))
@@ -280,12 +286,15 @@ function MatchDetail({
                 : (match.model_coverage === "partial"
                     ? "Limited-data estimate"
                     : "Model estimate") +
-                  " · Evidence as of " +
+                  ". Evidence as of " +
                   dateLabel(data.snapshot.generated_at_utc) +
                   ". Probabilities are not guarantees."}
             </p>
           )}
-          {!!match.map_results?.length && (
+          {done && (
+            <ResultDetail key={match.match_id} match={match} data={data} />
+          )}
+          {!done && !!match.map_results?.length && (
             <MapResults match={match} maps={match.map_results} />
           )}
           {match.lineups?.team1?.length || match.lineups?.team2?.length ? (
@@ -338,9 +347,11 @@ function MatchDetail({
               </div>
             </>
           ) : (
-            <p className="lineup-note subline">
-              No confirmed lineups for this series.
-            </p>
+            !done && (
+              <p className="lineup-note subline">
+                Lineups are still unconfirmed.
+              </p>
+            )
           )}
           <Dialog>
             <DialogTrigger render={<Button variant="outline" />}>
@@ -348,7 +359,7 @@ function MatchDetail({
             </DialogTrigger>
             <DialogContent className="veto-dialog">
               <DialogTitle>
-                Map veto ·{" "}
+                Map veto{" "}
                 {match.series_format?.toUpperCase() || "Format pending"}
               </DialogTitle>
               <DialogDescription>
@@ -371,6 +382,16 @@ function MatchDetail({
                   Tournament bracket <ArrowRight />
                 </Link>
               )}
+              {[match.team1_name, match.team2_name].map((n) => (
+                <Link
+                  className="related-link"
+                  key={n}
+                  to={"/teams/" + encodeURIComponent(n)}
+                >
+                  <Team name={n} data={data} />
+                  <ArrowRight />
+                </Link>
+              ))}
               <Link className="related-link" to="/history">
                 Results archive <ArrowRight />
               </Link>
@@ -410,7 +431,7 @@ function MatchDetail({
                   ? "Correct call"
                   : "Missed call"
                 : `Saved: ${saved.team_name}`}{" "}
-              · {dateLabel(saved.saved_at)}
+              {dateLabel(saved.saved_at)}
             </p>
           )}
           {saved && (
@@ -709,7 +730,7 @@ export function Matches({
               .map(([id, p]) => (
                 <div className="saved-archive" key={id}>
                   <span>
-                    {p.team_name} vs {p.opponent_name} · {p.event_name}
+                    {p.team_name} vs {p.opponent_name} {p.event_name}
                   </span>
                   <Button
                     variant="ghost"

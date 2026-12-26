@@ -66,7 +66,7 @@ Keep horizontal scrolling inside the labeled draw. A stage change resets the hor
 | Header/navigation | 320px, desktop, current route, keyboard | Brand and controls first. Phone nav on second row. One current-route indicator |
 | Page/object heading | long title, one action, narrow viewport | Shared gap. Action moves below on phone. No manual per-title offset |
 | Landing | empty feed, failed load, live/final/unknown forecast, phone | Five series at most. Use results between tournaments. Load the player archive on demand |
-| Rankings | official-only team, stale model rank, ambiguous rosters, absent forecast | Dated official VRS and model Elo stay separate. Unknown predicted VRS explicit |
+| Rankings | official-only team, stale model rank, ambiguous rosters, absent forecast | Dated official VRS and model Elo stay separate. Sort by either rank. Show the difference only when both ranks exist. The table header stays in view while scrolling |
 | Match row | fixture, result, missing forecast, cancelled, long team, failed crest | Two team rows, numeric column, separate context. Genuine zero stays zero. Missing stays dash |
 | Match list | multiple days, empty filter, more results, saved picks | Day separators. Schedule and Results are disjoint. Following is explicitly personal |
 | Event list | current, archived, undated, search empty, long event name | Current/Archive/Dates pending are disjoint. No duplicate All view |
@@ -78,7 +78,7 @@ Keep horizontal scrolling inside the labeled draw. A stage change resets the hor
 | Data recovery | initial load, refresh, API failure, retry, older snapshot | Keep verified content. Visible retry. Never relabel old data as fresh |
 | Comparison | one player, two players, swap, replace either, incomplete map, profile round trip | One shared 25% centre column, 30% on small screens. Portrait centres line up with table values. Dates belong to each source, including individual maps. No automatic third selection |
 | Directory | long names, source date, sort by rating, sample or name | Keep touch targets 44px. Pair text and portrait. Small screens keep rating, maps and the compare action. Open a profile to inspect dates |
-| Team search | alias, empty, zero points, missing forecast | One row per club. Align official rank, VRS points and Elo separately. Give missing forecast context once beside the list |
+| Team search | alias, empty, zero points, missing forecast | One row per club. Align official rank, VRS points and Elo separately. Hide points and raw Elo first on narrow screens. Keep both rankings and the difference visible |
 | Scoreboard | final, no lineup, zero, maps present or unavailable | Scores between team identities. Emphasize only a known winner. Finished series link to results and tournament, with existing picks preserved |
 | Archive | repeated search, pagination, retry after failure, clear, result deep link | An identical query retains rows. Retry a failed page in place. Drop the text filter from a detail fetch |
 | Tournament | one stage, Swiss, multiple lanes, placement, unassigned | Stage counts describe slots. Show a single lane and scope scroll and arrows to it. Keep all verified results searchable by team and round in Matches |
@@ -90,6 +90,13 @@ The same page mounts real long-name, score-zero, unknown-score, TBD and connecte
 bracket compositions. The gallery imports the production components.
 New cases must first extend this matrix and the rendered reference. New layout
 exceptions require a shared composition or token. do not add one-off offsets.
+
+## Roster and result details
+
+- Five roster cards stay on one row. On narrow screens slide the row horizontally or tab to the next linked profile. Keep the date and source visible. Display the coach separately with a source and the relevant tournament. Never infer a coach from an extra player.
+- Keep transparent artwork centered in both themes. A narrow, neutral outline follows the silhouette. Use initials only if artwork is missing or fails. Keep text readable when motion is reduced.
+- Keep series score, map winners, time played, round scores, recorded lineups and pre-match forecast independent. Do not infer missing maps, substitute an updated roster or display a retrospective calculation as an earlier pick.
+- Use the S mark for the browser tab and page header. Use spacing, commas or separate rows for metadata. The footer follows all content and reaches the viewport bottom on short pages.
 
 ## Draw, ranking and freshness rules
 

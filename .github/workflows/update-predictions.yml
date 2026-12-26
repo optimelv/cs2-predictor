@@ -62,10 +62,14 @@ jobs:
           echo "available=false" >> "$GITHUB_OUTPUT"
           echo "ephemeral=false" >> "$GITHUB_OUTPUT"
 
+      - name: Report a missing feed
+        if: steps.snapshot.outputs.available != 'true'
+        run: exit 1
+
       - name: Validate freshness and source health
         if: steps.snapshot.outputs.available == 'true'
         run: |
-          python - "$RUNNER_TEMP/live-snapshot.json" <<'PY'
+          python - "$RUNNER_TEMP/live-snapshot.json" docs/data/live-snapshot.json <<'PY'
           import json
           import sys
           from datetime import datetime, timedelta, timezone
@@ -80,6 +84,12 @@ jobs:
           now = datetime.now(timezone.utc)
           if fetched > now + timedelta(minutes=5):
               raise SystemExit("Snapshot timestamp is in the future; refusing promotion.")
+          if len(sys.argv) > 2 and Path(sys.argv[2]).exists():
+              previous = json.loads(Path(sys.argv[2]).read_text())
+              if fetched < datetime.fromisoformat(previous["fetched_at_utc"].replace("Z", "+00:00")):
+                  raise SystemExit("Source timestamp regressed. Keeping the last release.")
+              if previous.get("source") == "pandascore" and any(payload.get(k) != previous.get(k) for k in ("source", "model_eligible_since_utc")):
+                  raise SystemExit("Source or activation changed. Review before publishing.")
           age_hours = (now - fetched).total_seconds() / 3600
           if age_hours > 12:
               raise SystemExit(f"Snapshot is {age_hours:.1f} hours old; refusing fake freshness.")
@@ -114,6 +124,7 @@ jobs:
         run: |
           node scripts/filter-live-snapshot.mjs "$RUNNER_TEMP/live-snapshot.json"
           cp "$RUNNER_TEMP/live-snapshot.json" docs/data/live-snapshot.json
+          node scripts/circuit-data.mjs capture "$RUNNER_TEMP/observed-results.json" "$RUNNER_TEMP/training-results.jsonl"
 
       - name: Backfill one overlap-checked HLTV results page
         if: steps.snapshot.outputs.source == 'github-actions'
@@ -122,6 +133,8 @@ jobs:
 
       - name: Refresh official Valve standings
         if: steps.snapshot.outputs.available == 'true'
+        env:
+          VALVE_GITHUB_TOKEN: ${{ github.token }}
         run: python -m work.cs2_predictor.refresh_rankings
 
       - name: Evaluate and safely promote the production model
@@ -129,6 +142,7 @@ jobs:
         run: >
           python -m work.cs2_predictor.promote_portable_model
           --live-feed "$RUNNER_TEMP/live-snapshot.json"
+          --result-archive "$RUNNER_TEMP/training-results.jsonl"
 
       - name: Refresh predictions and online team state
         if: steps.snapshot.outputs.available == 'true'
@@ -145,22 +159,23 @@ jobs:
             node scripts/build-player-snapshot.mjs "$RUNNER_TEMP/player-profiles.json"
           fi
           node scripts/promote-live-snapshot.mjs "$RUNNER_TEMP/live-snapshot.json"
+          node scripts/circuit-data.mjs verify
           npm run check
-
-      - name: Save private training and model data
-        if: steps.snapshot.outputs.available == 'true'
-        run: bash scripts/private-data-sync.sh save-refresh
 
       - name: Guard public model payloads
         if: steps.snapshot.outputs.available == 'true'
         run: node scripts/guard-public-model.mjs
+
+      - name: Save private training and model data
+        if: steps.snapshot.outputs.available == 'true'
+        run: bash scripts/private-data-sync.sh save-refresh
 
       - name: Commit verified Tier 1/2 data
         if: steps.snapshot.outputs.available == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/predictions.json docs/data/predictions.js docs/data/coverage.json docs/data/coverage.js docs/data/players.json docs/data/players.js docs/data/history.json docs/data/live-snapshot.json docs/data/model-registry.json
+          git add docs/data/circuit.json docs/data/predictions.json docs/data/predictions.js docs/data/coverage.json docs/data/coverage.js docs/data/players.json docs/data/players.js docs/data/history.json docs/data/live-snapshot.json docs/data/model-registry.json
           git diff --cached --quiet || git commit -m "Refresh verified CS2 results and projections"
           git push
 

@@ -152,7 +152,7 @@ try {
   checks.push(
     "A failed player request preserves the comparison link and recovers on refresh",
   );
-  await page.route(origin + "/data/predictions.json", (r) => r.abort(), {
+  await page.route(origin + "/next/desk.json", (r) => r.abort(), {
     times: 1,
   });
   await page.goto(origin + "/");
@@ -251,15 +251,14 @@ try {
       fullPage: true,
     });
     await open("teams");
-    assert.ok(
-      await page.getByText("Predicted VRS rank", { exact: true }).count(),
-    );
+    assert.ok(await page.getByText("Model Elo rank", { exact: true }).count());
     assert.ok(
       await page.getByText("Official VRS rank", { exact: true }).count(),
     );
     const teamNames = await page
       .locator(".team-directory .team bdi")
       .allTextContents();
+    assert.ok(teamNames.length > 10, "Ranking contains real club rows");
     const keys = teamNames.map((s) =>
       s
         .normalize("NFKD")
@@ -278,7 +277,48 @@ try {
       path: `${output}/teams-${width}.png`,
       fullPage: true,
     });
+    await page.getByRole("button", { name: "Sort by Model Elo rank" }).click();
+    const sorted = page.locator('thead th[data-column="rank"]');
+    assert.equal(await sorted.getAttribute("aria-sort"), "ascending");
+    await page.evaluate(() =>
+      window.scrollTo({ top: 820, behavior: "instant" }),
+    );
+    await page.waitForFunction(
+      () =>
+        Math.abs(
+          document.querySelector(".rank-table thead th").getBoundingClientRect()
+            .top,
+        ) < 2,
+    );
+    await open("teams/FURIA");
+    await page.locator(".roster-member").first().waitFor();
+    const positions = await page
+      .locator(".roster-member")
+      .evaluateAll((rows) =>
+        rows.map((e) => Math.round(e.getBoundingClientRect().top)),
+      );
+    assert.equal(positions.length, 5);
+    assert.equal(new Set(positions).size, 1, "Five players on one row");
+    await page.getByRole("link", { name: /coach sidde/i }).waitFor();
+    await fits();
+    await open("history/pandascore%3A1817185");
+    await page.getByRole("heading", { name: "Recorded lineups" }).waitFor();
+    assert.deepEqual(
+      await page.locator(".map-timeline strong").allTextContents(),
+      ["Dust2", "Ancient", "Inferno", "Cache"],
+    );
+    assert.equal(
+      await page.locator(".forecast-sides").count(),
+      0,
+      "No invented pre-match prediction",
+    );
+    assert.doesNotMatch(
+      await page.locator("body").innerText(),
+      /[\u00b7\u2014]/,
+    );
+    await fits();
     checks.push(
+      `Five roster slots, coach, final maps and lineups, sortable sticky Elo header at ${width}px`,
       `Landing, switchable match preview, rounded match/event cards, date bounds, rankings at ${width}px`,
     );
   }

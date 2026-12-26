@@ -218,7 +218,7 @@ try {
             (await sample.locator(".score").allTextContents()).includes("0"),
           );
           assert.ok(
-            (await sample.locator(".score").allTextContents()).includes("—"),
+            (await sample.locator(".score").allTextContents()).includes("N/A"),
           );
           if (width === 320) {
             await sample.getByRole("button", { name: "Next rounds" }).click();

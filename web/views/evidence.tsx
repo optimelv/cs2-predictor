@@ -47,7 +47,7 @@ export function Evidence({ data }: { data: DeskData }) {
                 {data.snapshot.coverage.last_verified_utc ? (
                   <>
                     {dateLabel(data.snapshot.coverage.last_verified_utc)}
-                    {" · "}
+                    {" at "}
                     {timeLabel(data.snapshot.coverage.last_verified_utc)}
                   </>
                 ) : (

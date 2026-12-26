@@ -6,7 +6,7 @@ body { font-variant-numeric:tabular-nums; }
 .embed-card,.bracket-embed { background:var(--bg); box-shadow:none; border-radius:14px; }
 .embed-card::before,.bracket-embed::before { display:none; }
 .brand { font-size:12px; }
-.brand i { background: center / contain no-repeat url("../favicon.svg"); width:22px; height:22px; transform:none; border-radius:0; }
+.brand i { background: center / contain no-repeat url("../strikesignal.svg"); width:22px; height:22px; transform:none; border-radius:0; }
 header > span,.embed-head > span { border-color:var(--line); font-size:10px; text-transform:none; }
 .event-line { font-size:11px; text-transform:none; padding-block:12px; }
 .event-line span { color:var(--muted); white-space:normal; }

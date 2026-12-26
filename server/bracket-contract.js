@@ -78,7 +78,7 @@ function normalizeMatch(match, roundLabel, groupLabel = "") {
     round_name: clean(
       match.round_name || match.round || match.stage_name || roundLabel,
     ),
-    group_label: clean(groupLabel),
+    group_label: displayLabel(groupLabel),
     score1: finite(match.score1),
     score2: finite(match.score2),
     score_label: clean(match.score_label),
@@ -97,14 +97,15 @@ function normalizeMatch(match, roundLabel, groupLabel = "") {
   };
 }
 
+const displayLabel = (label) => clean(label).replace(/\s*[\u00b7\u2014\u2022]\s*/g, ", ");
 function lane(id, label, rounds, kind = id) {
   return {
     id,
-    label,
+    label: displayLabel(label),
     kind,
     rounds: rounds.map((round, index) => ({
       id: clean(round.id) || `${id}:${index + 1}`,
-      label: clean(round.label || round.name) || `Round ${index + 1}`,
+      label: displayLabel(round.label || round.name) || `Round ${index + 1}`,
       order: Number.isFinite(Number(round.order))
         ? Number(round.order)
         : index + 1,

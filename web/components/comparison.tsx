@@ -8,7 +8,7 @@ import { comparePlayerProfiles } from "../../docs/lib/player-compare.js";
 
 export const stat = (n: unknown, digits = 0) =>
   number(n) === null
-    ? "—"
+    ? "N/A"
     : new Intl.NumberFormat("en-GB", {
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,

@@ -141,7 +141,7 @@ globalThis.fetch = async (path) => {
 };
 try {
   replies = {
-    "/data/predictions.json": data.snapshot,
+    "/next/desk.json": data.snapshot,
     "/data/players.json": new Error("offline"),
     "/data/team-assets.json": new Error("offline"),
   };
@@ -149,7 +149,7 @@ try {
   assert.equal(partial.snapshot.coverage.daily_matches.length, 1);
   assert.equal(partial.warnings.length, 2);
   assert.deepEqual(partial.players, []);
-  replies["/data/predictions.json"] = { coverage: { events: null } };
+  replies["/next/desk.json"] = { coverage: { events: null } };
   await assert.rejects(() => desk.loadDesk(new AbortController().signal));
   replies["/api/live-snapshot"] = {
     ok: true,

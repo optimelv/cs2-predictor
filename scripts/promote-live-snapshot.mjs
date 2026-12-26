@@ -14,11 +14,15 @@ export function historyRowsFromLive(live) {
   if (live.source === "pandascore" && !Number.isFinite(minimum)) throw new Error("PandaScore activation time is required before result promotion.");
   return (live.matches || [])
   .filter((match) => minimum === null || resultTimestamp(match) >= minimum)
-  .filter((match) => /finished|completed|final|ended/i.test(String(match.status || "")))
+  .filter((match) => /^(finished|completed|final|ended)$/i.test(String(match.status || "")))
   .filter((match) => eventIsProductEligible({ name: match.event_name, product_tier: match.product_tier }))
   .filter((match) => resultTimestamp(match) !== null)
   .filter((match) => match.match_id && match.team1_name && match.team2_name && match.winner_name)
+  .filter((match) => [match.score1, match.score2].every(n => Number.isInteger(n) && n >= 0)
+    && match.score1 !== match.score2 && match.winner_name === (match.score1 > match.score2 ? match.team1_name : match.team2_name))
   .map((match) => ({
+    ...(match.source === "pandascore" ? { source: match.source, source_match_id: match.source_match_id,
+      starts_at: match.starts_at, event_id: match.event_id, ...(match.forfeit ? {forfeit: true} : {}), ...(match.game_results?.length ? {game_results: match.game_results} : {}) } : {}),
     match_id: match.match_id,
     match_date: String(match.starts_at || live.fetched_at_utc || "").slice(0, 10),
     event_name: match.event_name || "CS2 circuit",
@@ -35,7 +39,7 @@ export function historyRowsFromLive(live) {
     is_playoff: /playoff|quarter|semi|final/i.test(String(match.stage_name || "")),
     is_elimination: /elimination/i.test(String(match.stage_name || "")),
     maps: (match.map_results || []).filter((map) => (!map.status || /^(finished|completed|final|ended)$/i.test(map.status))
-      && [map.score1, map.score2].every((score) => score != null && typeof score !== "boolean" && String(score).trim() !== "" && Number.isInteger(Number(score)) && Number(score) >= 0)).map((map) => ({
+      && Number(map.score1) !== Number(map.score2) && [map.score1, map.score2].every((score) => score != null && typeof score !== "boolean" && String(score).trim() !== "" && Number.isInteger(Number(score)) && Number(score) >= 0)).map((map) => ({
       map_name: map.map_name,
       score1: map.score1,
       score2: map.score2,

@@ -71,7 +71,7 @@ const specimen: Match = {
 const sampleLanes = [
   {
     id: "specimen",
-    label: "Connected path · fictional results",
+    label: "Connected path  fictional results",
     rounds: [
       {
         id: "sf",
@@ -126,7 +126,7 @@ export function Showcase() {
             Matchday combines live scores, dated rankings and tournament draws.
           </p>
         </div>
-        <Badge variant="secondary">React · TypeScript · shadcn</Badge>
+        <Badge variant="secondary">React TypeScript shadcn</Badge>
       </header>
       <section>
         <h2>Match cards and date groups</h2>
@@ -186,7 +186,7 @@ export function Showcase() {
             their own place.
           </p>
           <span className="subline">
-            Source checked 1 November · Statistics retain their own date.
+            Source checked 1 November Statistics retain their own date.
           </span>
           <div className="probability-specimen">
             <span>Spirit</span>
@@ -194,7 +194,7 @@ export function Showcase() {
             <div>
               <span style={{ width: "62.4%" }} />
             </div>
-            <span>Model estimate · example composition</span>
+            <span>Model estimate example composition</span>
           </div>
         </div>
       </section>
@@ -211,7 +211,7 @@ export function Showcase() {
               className="sample-panel"
               style={{ borderRadius: Number(radius) }}
             >
-              {label} · {radius}px radius
+              {label} {radius}px radius
             </div>
           ))}
         </div>
@@ -227,7 +227,7 @@ export function Showcase() {
           <Search size={16} />
           <Search size={20} />
           <Search size={24} />
-          <span>Lucide · 16 / 20 / 24px</span>
+          <span>Lucide 16 / 20 / 24px</span>
         </div>
       </section>
       <section>
@@ -463,9 +463,9 @@ export function Showcase() {
         <div className="sample-grid">
           <div className="sample-panel">
             <h3>Do</h3>
-            <p>Rating 1.21 · 43 maps · statistics through 23 October.</p>
+            <p>Rating 1.21 43 maps statistics through 23 October.</p>
             <p>
-              Unknown score: —. Unconfirmed pairing: TBD. Original crest or
+              Unknown score: N/A. Unconfirmed pairing: TBD. Original crest or
               initials.
             </p>
           </div>

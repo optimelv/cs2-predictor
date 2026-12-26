@@ -37,7 +37,7 @@ const stamp = (m: Match) => Date.parse(m.starts_at || m.match_date || "") || 0;
 const stage = (m: Match) =>
   [m.stage_name, m.round_name]
     .filter((s, i, a) => s && a.indexOf(s) === i)
-    .join(" · ");
+    .join(", ");
 function Spotlight({
   entries,
   data,
@@ -97,7 +97,7 @@ function Spotlight({
                 <p>
                   {[stage(match), match.series_format?.toUpperCase()]
                     .filter(Boolean)
-                    .join(" · ") || "Series"}
+                    .join(", ") || "Series"}
                 </p>
               </div>
               <div className="hero-match-teams">
@@ -125,12 +125,12 @@ function Spotlight({
               </div>
               <p className="featured-date">
                 {matchState(match)}
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true"></span>
                 {dateLabel(match.starts_at || match.match_date)}
               </p>
               {!final && odds !== null && (
                 <p>
-                  Model forecast · {percent(odds)} / {percent(1 - odds)}
+                  Model forecast {percent(odds)} / {percent(1 - odds)}
                 </p>
               )}
             </div>
@@ -337,7 +337,7 @@ export function Home({ data }: { data: DeskData | null }) {
                     <span>{String(t.rank).padStart(2, "0")}</span>
                     <Team name={t.team_name} data={data} />
                     <strong>
-                      {number(t.points)?.toLocaleString("en-GB") ?? "—"}{" "}
+                      {number(t.points)?.toLocaleString("en-GB") ?? "N/A"}{" "}
                       <small>pts</small>
                     </strong>
                   </Link>
@@ -372,7 +372,7 @@ export function Home({ data }: { data: DeskData | null }) {
                         {eventPhase(e) === "archive"
                           ? "Archive"
                           : "On the calendar"}{" "}
-                        · {dateLabel(e.start_date)}
+                        {dateLabel(e.start_date)}
                       </span>
                       <h3>{e.name}</h3>
                     </div>
@@ -410,7 +410,7 @@ export function Home({ data }: { data: DeskData | null }) {
                   </h3>
                   <p>
                     {data?.snapshot.major_projection?.event_name
-                      ? "Model replay · " +
+                      ? "Model replay for " +
                         data.snapshot.major_projection.event_name
                       : "Open the classic event desk."}
                   </p>

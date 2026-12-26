@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Crest } from "./crest";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "./ui/empty";
-import { teamKey, type DeskData } from "@/lib/data";
+import { clubKey, teamKey, type DeskData } from "@/lib/data";
 export function State({
   title,
   description,
@@ -32,7 +32,13 @@ export function Team({
 }) {
   const content = (
     <>
-      <Crest name={name} src={data?.assets[teamKey(name)]?.logo_url} />
+      <Crest
+        name={name}
+        src={
+          data?.assets[clubKey(name)]?.logo_url ??
+          data?.assets[teamKey(name)]?.logo_url
+        }
+      />
       <bdi>{name}</bdi>
     </>
   );

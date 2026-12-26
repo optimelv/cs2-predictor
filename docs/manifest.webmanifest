@@ -7,7 +7,7 @@
   "theme_color": "#101113",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/strikesignal.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

@@ -111,7 +111,16 @@ export function mergeHistoryMatches(snapshot, incomingMatches = []) {
   const byId = new Map((base.matches || []).map((match) => [String(match.match_id), match]));
   for (const match of incomingMatches) {
     if (!match?.match_id || !["tier_1", "tier_2"].includes(match.tier)) continue;
-    const existing = byId.get(String(match.match_id)) || {};
+    const previous = byId.get(String(match.match_id));
+    const sameSides = previous && ["team1_name", "team2_name"].every((key) => previous[key] === match[key]);
+    const existing = sameSides ? { ...previous } : {};
+    if (sameSides && (previous.score1 !== match.score1 || previous.score2 !== match.score2)) {
+      // A corrected score can invalidate the previous map sequence.
+      for (const key of ["maps", "game_results", "map_source"]) delete existing[key];
+    }
+    if (match.maps?.length && !match.map_source) delete existing.map_source;
+    if (match.lineups?.team1?.length && match.lineups?.team2?.length && !match.lineup_source) delete existing.lineup_source;
+    if (match.forfeit || (existing.forecast && !(Date.parse(existing.forecast.recorded_at) < Date.parse(match.starts_at || existing.starts_at)))) delete existing.forecast;
     const merged = { ...existing, ...match };
     if (!(match.maps || []).length && (existing.maps || []).length) merged.maps = existing.maps;
     const incomingLineups = match.lineups || {};

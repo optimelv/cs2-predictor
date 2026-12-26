@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { playerPortraitFor } from "../../docs/lib/player-portraits.js";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { type Player } from "@/lib/data";
@@ -14,10 +15,17 @@ const bundledPortraits: Record<string, string> = {
 };
 export function Portrait({ player }: { player: Player }) {
   const file = bundledPortraits[player.player_id];
+  const [failed, setFailed] = useState("");
+  const primary = file ? "/assets/players/" + file : player.provider_image;
+  const src =
+    primary && primary !== failed ? primary : playerPortraitFor(player)?.src;
   return (
     <Avatar className="player-portrait" data-bundled={!!file}>
       <AvatarImage
-        src={file ? "/assets/players/" + file : playerPortraitFor(player)?.src}
+        src={src}
+        onError={() => {
+          if (primary && src === primary) setFailed(primary);
+        }}
         alt=""
         referrerPolicy="no-referrer"
         loading="lazy"
