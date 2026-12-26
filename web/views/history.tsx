@@ -26,6 +26,9 @@ export function History({ data }: { data: DeskData | null }) {
   const [attempt, retry] = useState(0);
   function submit(value: string) {
     if (value.trim() === search && !error) return;
+    // Clear the previous result and enter the loading state in the same render.
+    setLoading(true);
+    setError("");
     setRows([]);
     setNext(null);
     setCursor("");

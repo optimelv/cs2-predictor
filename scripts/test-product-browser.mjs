@@ -468,30 +468,56 @@ try {
       await p
         .getByRole("textbox", { name: "Team or tournament" })
         .fill("natus vincere");
-      await p
-        .getByRole("button", { name: "Search archive", exact: true })
-        .click();
-      await p
-        .getByRole("button", { name: "Search archive", exact: true })
-        .waitFor({ state: "visible" });
-      await p.waitForFunction(
-        () => !document.querySelector('button[type="submit"]').disabled,
+      const archive = (q) =>
+        p.waitForResponse((response) => {
+          const url = new URL(response.url());
+          return (
+            url.pathname === "/api/catalog" &&
+            url.searchParams.get("history") === "1" &&
+            url.searchParams.get("q") === q
+          );
+        });
+      const search = p.getByRole("button", {
+        name: "Search archive",
+        exact: true,
+      });
+      const rows = p.locator(".match-row");
+      const [filtered] = await Promise.all([
+        archive("natus vincere"),
+        search.click(),
+      ]);
+      assert.equal(filtered.status(), 200);
+      const pageSize = (await filtered.json()).data.length;
+      assert.ok(pageSize > 0, "A known archive query returns results");
+      await rows.nth(pageSize - 1).waitFor();
+      const links = () =>
+        rows.evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+      const found = await links();
+      assert.equal(found.length, pageSize);
+
+      await search.click();
+      await p.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
       );
-      const found = await p.locator(".match-row").count();
-      assert.ok(found > 0, "A known archive query returns results");
-      await p
-        .getByRole("button", { name: "Search archive", exact: true })
-        .click();
-      assert.equal(
-        await p.locator(".match-row").count(),
+      assert.deepEqual(
+        await links(),
         found,
-        "Repeated search preserves results",
+        "Repeated search preserves all result links",
       );
-      await p
-        .getByRole("button", { name: "Clear search", exact: true })
-        .click();
+      const [cleared] = await Promise.all([
+        archive(""),
+        p.getByRole("button", { name: "Clear search", exact: true }).click(),
+      ]);
+      assert.equal(cleared.status(), 200);
       await p.waitForFunction(
-        () => document.querySelectorAll(".match-row").length === 40,
+        (initial) =>
+          document.querySelectorAll(".match-row").length === 40 &&
+          document.querySelector(".match-row")?.getAttribute("href") ===
+            initial,
+        first,
       );
       await noOverflow(p);
       await audit(p);
