@@ -84,6 +84,12 @@ def merge_archive(path: Path, rows: list[dict[str, str]]) -> tuple[int, int]:
             continue
         prior = existing.get(item["observation_id"])
         if prior and (prior["score1"], prior["score2"]) != (item["score1"], item["score2"]):
+            # Observation identity excludes the score. Preserve discrepant readings
+            # for review without promoting either one as an independent match.
+            alternatives = prior.setdefault("score_conflicts", [])
+            variant = {key: item[key] for key in ("score1", "score2", "winner_name")}
+            if variant not in alternatives:
+                alternatives.append(variant)
             conflicts += 1
             continue
         if prior is None:

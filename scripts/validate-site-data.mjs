@@ -1,3 +1,4 @@
+import { reconcileHistory, compatibleSlot, historyMatchFingerprint } from "../docs/lib/history-identity.js";
 import { readFile } from "node:fs/promises";
 import { eventIsProductEligible, normalizePlatformSnapshot, productTierForEvent } from "../docs/lib/snapshot.js";
 
@@ -95,12 +96,28 @@ invariant(playerSnapshot.map_history_through_date, "Player map history needs a v
 
 invariant(String(historySnapshot.contract_version).startsWith("1."), "Unsupported history snapshot contract.");
 invariant((historySnapshot.matches || []).length >= 900, "Tier 1/2 history coverage regressed below 900 matches.");
+const resolvedHistory = reconcileHistory(historySnapshot.matches);
+invariant(resolvedHistory.matches.length === historySnapshot.matches.length, "Unreconciled or disputed history result.");
 const historyIds = new Set();
 for (const match of historySnapshot.matches || []) {
   invariant(["tier_1", "tier_2"].includes(match.tier), `History leaked an ineligible tier: ${match.match_id}`);
   invariant(match.match_id && match.match_date && match.team1_name && match.team2_name && match.winner_name, `Malformed history match: ${match.match_id}`);
   invariant(!historyIds.has(match.match_id), `Duplicate history match: ${match.match_id}`);
   historyIds.add(match.match_id);
+}
+for (const match of [...historySnapshot.matches, ...(historySnapshot.quarantined_matches || [])]) {
+  if (match.reason) {
+    invariant(!historyIds.has(match.match_id), "Quarantined series was also counted: " + match.match_id);
+    historyIds.add(match.match_id);
+  }
+  for (const source of match.alternate_sources || []) {
+    invariant(source.match_id && !historyIds.has(source.match_id), "Source ID was counted twice: " + source.match_id);
+    historyIds.add(source.match_id);
+    if (!match.reason && source.resolution) {
+      invariant(historyMatchFingerprint(match) === historyMatchFingerprint(source) && compatibleSlot(match, source),
+        "Source evidence belongs to another match: " + source.match_id);
+    }
+  }
 }
 
 invariant(String(modelRegistry.contract_version).startsWith("1."), "Unsupported model registry contract.");
@@ -152,4 +169,4 @@ for (const [teamKey, profile] of Object.entries(vetoProfiles)) {
 }
 
 invariant(productEventCount > 0, "The public Tier 1/2 circuit cannot be empty.");
-console.log(`site data ok: ${productEventCount}/${eventIds.size} public Tier 1/2 events, ${matchIds.size} current matches, ${historyIds.size} historical matches, ${rankingRanks.size} VRS lineups, ${playerIds.size} players, ${playerTimelineCount} timelines, ${Object.keys(mapProfiles).length} map profiles, ${Object.keys(vetoProfiles).length} veto profiles`);
+console.log(`site data ok: ${productEventCount}/${eventIds.size} public Tier 1/2 events, ${matchIds.size} current matches, ${historySnapshot.matches.length} historical matches, ${rankingRanks.size} VRS lineups, ${playerIds.size} players, ${playerTimelineCount} timelines, ${Object.keys(mapProfiles).length} map profiles, ${Object.keys(vetoProfiles).length} veto profiles`);

@@ -191,11 +191,18 @@ class PortableModelTests(unittest.TestCase):
                 {"team_name": "Alpha", "elo": 1300}, {"team_name": "Beta", "elo": 1800},
             ]}}), encoding="utf-8")
             live.write_text(json.dumps({"fetched_at_utc": "2026-09-22T13:00:00Z", "matches": []}), encoding="utf-8")
+            for change in ({"score1": 1}, {"forfeit": True}, {"series_format": "bo5"},
+                           {"winner_name": "Beta"}, {"source": "Liquipedia MediaWiki API"}):
+                result = {**match, "status": "finished", "score1": 2, "score2": 0, **change}
+                archive.write_text(json.dumps(result) + "\n", encoding="utf-8")
+                self.assertEqual(append_live_training_rows(live, predictions, rows, prematch_path=prematch,
+                                                           result_archive_path=archive), 0, change)
             archive.write_text(json.dumps({**match, "status": "finished", "score1": 2, "score2": 0}) + "\n", encoding="utf-8")
             self.assertEqual(append_live_training_rows(live, predictions, rows, prematch_path=prematch, result_archive_path=archive), 1)
             self.assertEqual(rows[0]["elo_diff"], 200)
             self.assertEqual(rows[0]["feature_observed_at_utc"], "2026-09-22T10:00:00Z")
             self.assertTrue(verified_online_row(rows[0]))
+            self.assertFalse(verified_online_row({**rows[0], "match_id": "liquipedia:ambiguous"}))
             self.assertEqual(append_live_training_rows(live, predictions, rows, prematch_path=prematch, result_archive_path=archive), 0)
 
     def test_online_row_without_prematch_provenance_is_rejected(self) -> None:

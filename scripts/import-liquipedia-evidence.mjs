@@ -19,8 +19,19 @@ export async function importEvidence(inputPath, { archivePath = "models/liquiped
   let added = 0;
   for (const row of data.matches) {
     if (!String(row.observation_id || "").startsWith("liquipedia:") || !/Z$/.test(String(row.starts_at || "")) || !String(row.source_url || "").startsWith("https://liquipedia.net/counterstrike/") || !Number.isInteger(row.score1) || !Number.isInteger(row.score2) || row.score1 === row.score2) continue;
-    if (!rows.has(row.observation_id)) added += 1;
-    rows.set(row.observation_id, row);
+    const previous = rows.get(row.observation_id);
+    if (!previous) {
+      rows.set(row.observation_id, row);
+      added += 1;
+      continue;
+    }
+    const variants = [...(previous.score_conflicts || []), ...(row.score_conflicts || []), row];
+    for (const { score1, score2, winner_name } of variants) {
+      if (score1 === previous.score1 && score2 === previous.score2) continue;
+      const conflicts = (previous.score_conflicts ||= []);
+      if (!conflicts.some(s => s.score1 === score1 && s.score2 === score2))
+        conflicts.push({ score1, score2, winner_name });
+    }
   }
   const ordered = [...rows.values()].sort((a, b) => a.starts_at.localeCompare(b.starts_at) || a.observation_id.localeCompare(b.observation_id));
   await writeFile(archivePath, ordered.map((row) => JSON.stringify(row)).join("\n") + "\n");

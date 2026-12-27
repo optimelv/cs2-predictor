@@ -9,6 +9,17 @@ from .collect_liquipedia_team_history import parse_team_history_html
 
 
 class LiquipediaGapTests(unittest.TestCase):
+    def test_archive_preserves_disputed_readings_under_one_id(self):
+        partial = {"team_name": "Butterfly", "opponent_name": "Lavked", "score_text": "1 : 0",
+                   "match_timestamp": "1792668300", "tournament_name": "CCT EU 2026 Series #11 - Playoffs"}
+        final = {**partial, "score_text": "1 : 2"}
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / "evidence.jsonl"
+            self.assertEqual(merge_archive(archive, [partial, final, final]), (1, 2))
+            row = json.loads(archive.read_text())
+            self.assertEqual((row["score1"],row["score2"]), (1,0))
+            self.assertEqual(row["score_conflicts"], [{"score1": 1, "score2": 2, "winner_name": "Lavked"}])
+
     def test_exhausted_queue_restarts_with_current_match_teams(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)

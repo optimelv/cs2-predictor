@@ -1,3 +1,5 @@
+import { canonicalHistory, historyTeamKey, historyTeamName, reconcileHistory, validMap } from "./history-identity.js";
+export { historyMatchFingerprint } from "./history-identity.js";
 import { eventIsProductEligible } from "./snapshot.js";
 
 const keyOf = (value) => String(value || "")
@@ -9,13 +11,6 @@ const keyOf = (value) => String(value || "")
 
 const matchDateValue = (match) => new Date(`${match.match_date || "1970-01-01"}T12:00:00Z`).getTime();
 
-export function historyMatchFingerprint(match) {
-  const normalize = (name) => keyOf(name).replaceAll(" ", "").replace(/^natusvincere$/, "navi");
-  if (!match.team1_name || !match.team2_name || [match.score1, match.score2].some((score) => score == null || String(score).trim() === "" || typeof score === "boolean" || !Number.isInteger(Number(score)) || Number(score) < 0)) return String(match.match_id);
-  const sides = [[normalize(match.team1_name), Number(match.score1)], [normalize(match.team2_name), Number(match.score2)]].sort((a, b) => a[0].localeCompare(b[0]));
-  return `${String(match.match_date || match.starts_at || "").slice(0, 10)}|${sides.map((side) => side.join(":" )).join("|")}`;
-}
-
 const slugOf = (value) => keyOf(value).replaceAll(" ", "-") || "event";
 
 const phaseLabel = (value) => {
@@ -24,23 +19,22 @@ const phaseLabel = (value) => {
 };
 
 export function historyMatchesForTeam(snapshot, teamName) {
-  const teamKey = keyOf(teamName);
-  return (snapshot?.matches || [])
+  return canonicalHistory(snapshot).matches
     .filter((match) => eventIsProductEligible({ name: match?.event_name, tier: match?.tier }))
-    .filter((match) => [match.team1_name, match.team2_name].some((name) => keyOf(name) === teamKey))
+    .filter((match) => [match.team1_name, match.team2_name].some((name) => historyTeamKey(match, name) === historyTeamKey(match, teamName)))
     .sort((a, b) => matchDateValue(b) - matchDateValue(a));
 }
 
 function opponentFor(match, teamName) {
-  return keyOf(match.team1_name) === keyOf(teamName) ? match.team2_name : match.team1_name;
+  return historyTeamKey(match, match.team1_name) === historyTeamKey(match, teamName) ? match.team2_name : match.team1_name;
 }
 
 function teamWon(match, teamName) {
-  return keyOf(match.winner_name) === keyOf(teamName);
+  return historyTeamKey(match, match.winner_name) === historyTeamKey(match, teamName);
 }
 
 function lineupFor(match, teamName) {
-  return keyOf(match.team1_name) === keyOf(teamName) ? match.lineups?.team1 || [] : match.lineups?.team2 || [];
+  return historyTeamKey(match, match.team1_name) === historyTeamKey(match, teamName) ? match.lineups?.team1 || [] : match.lineups?.team2 || [];
 }
 
 function lineupContinuity(match, teamName, currentRoster) {
@@ -52,7 +46,7 @@ function lineupContinuity(match, teamName, currentRoster) {
 export function historyOpponents(snapshot, teamName) {
   const rows = new Map();
   for (const match of historyMatchesForTeam(snapshot, teamName)) {
-    const opponent = opponentFor(match, teamName);
+    const opponent = historyTeamName(match, opponentFor(match, teamName));
     const key = keyOf(opponent);
     if (!key) continue;
     const row = rows.get(key) || { team_name: opponent, matches: 0, wins: 0, losses: 0, last_date: "" };
@@ -66,8 +60,7 @@ export function historyOpponents(snapshot, teamName) {
 }
 
 export function summarizeHeadToHead(snapshot, teamName, opponentName, currentRoster = []) {
-  const opponentKey = keyOf(opponentName);
-  const matches = historyMatchesForTeam(snapshot, teamName).filter((match) => keyOf(opponentFor(match, teamName)) === opponentKey);
+  const matches = historyMatchesForTeam(snapshot, teamName).filter((match) => historyTeamKey(match, opponentFor(match, teamName)) === historyTeamKey(match, opponentName));
   const threshold = currentRoster.length >= 3 ? 3 : currentRoster.length;
   const currentEraMatches = threshold
     ? matches.filter((match) => lineupContinuity(match, teamName, currentRoster) >= threshold)
@@ -75,13 +68,14 @@ export function summarizeHeadToHead(snapshot, teamName, opponentName, currentRos
   const maps = new Map();
   for (const match of matches) {
     for (const map of match.maps || []) {
+      if (!validMap(match, map)) continue;
       const mapName = map.map_name || "Unknown";
       const row = maps.get(mapName) || { map_name: mapName, maps: 0, wins: 0, losses: 0, round_diff: 0 };
       row.maps += 1;
-      const won = keyOf(map.winner_name) === keyOf(teamName);
+      const won = historyTeamKey(match, map.winner_name) === historyTeamKey(match, teamName);
       if (won) row.wins += 1;
       else row.losses += 1;
-      const isTeam1 = keyOf(match.team1_name) === keyOf(teamName);
+      const isTeam1 = historyTeamKey(match, match.team1_name) === historyTeamKey(match, teamName);
       const teamScore = Number(isTeam1 ? map.score1 : map.score2);
       const opponentScore = Number(isTeam1 ? map.score2 : map.score1);
       if (Number.isFinite(teamScore) && Number.isFinite(opponentScore)) row.round_diff += teamScore - opponentScore;
@@ -109,9 +103,21 @@ export function mergeHistoryMatches(snapshot, incomingMatches = []) {
     ? structuredClone(snapshot)
     : { contract_version: "1.0", generated_at_utc: null, through_date: null, scope: {}, matches: [] };
   const byId = new Map((base.matches || []).map((match) => [String(match.match_id), match]));
+  const held = new Map((base.quarantined_matches || []).map(row => [row.match_id, row]));
   for (const match of incomingMatches) {
     if (!match?.match_id || !["tier_1", "tier_2"].includes(match.tier)) continue;
     const previous = byId.get(String(match.match_id));
+    if (held.has(match.match_id)) continue; // An explicit review is required before reinstatement.
+    // Revalidate earlier links when the primary is corrected. Never orphan the
+    // other provider's evidence or leave a stale score labelled as confirmed.
+    if (previous?.alternate_sources?.length && ["match_date","event_name","team1_name","team2_name","score1","score2",
+      "winner_name","best_of","starts_at","stage_name","round_name","phase"].some(k => k in match && match[k] !== previous[k])) {
+      for (const {resolution, ...source} of previous.alternate_sources) {
+        if (source.event_name && !byId.has(source.match_id)) byId.set(source.match_id, source);
+      }
+      previous.alternate_sources = previous.alternate_sources.filter(source => !source.event_name);
+      if (!previous.alternate_sources.length) delete previous.alternate_sources;
+    }
     const sameSides = previous && ["team1_name", "team2_name"].every((key) => previous[key] === match[key]);
     const existing = sameSides ? { ...previous } : {};
     if (sameSides && (previous.score1 !== match.score1 || previous.score2 !== match.score2)) {
@@ -152,23 +158,10 @@ export function mergeHistoryMatches(snapshot, incomingMatches = []) {
     if (["", "Series", "regular"].includes(String(match.phase || "")) && existing.phase) merged.phase = existing.phase;
     byId.set(String(match.match_id), merged);
   }
-  const byResult = new Map();
-  for (const match of byId.values()) {
-    const fingerprint = historyMatchFingerprint(match);
-    byResult.set(fingerprint, [...(byResult.get(fingerprint) || []), match]);
-  }
-  for (const group of byResult.values()) {
-    const hltv = group.filter((match) => String(match.match_id).startsWith("hltv:"));
-    const liquipedia = group.filter((match) => String(match.match_id).startsWith("liquipedia:"));
-    // Keep ambiguous same-day rematches separate; reconcile only one observation per source.
-    if (hltv.length !== 1 || liquipedia.length !== 1) continue;
-    const primary = hltv[0], duplicate = liquipedia[0];
-    if ((duplicate.maps || []).length || (duplicate.lineups?.team1 || []).length || (duplicate.lineups?.team2 || []).length) continue;
-    primary.alternate_sources = [...(primary.alternate_sources || []).filter((source) => source.match_id !== duplicate.match_id),
-      { match_id: duplicate.match_id, source: duplicate.source, source_url: duplicate.source_url, starts_at: duplicate.starts_at }];
-    byId.delete(String(duplicate.match_id));
-  }
-  base.matches = [...byId.values()].sort((a, b) => matchDateValue(b) - matchDateValue(a));
+  const resolved = reconcileHistory([...byId.values()]);
+  for (const row of resolved.quarantined_matches) held.set(row.match_id, row);
+  if (held.size) base.quarantined_matches = [...held.values()];
+  base.matches = resolved.matches.sort((a, b) => matchDateValue(b) - matchDateValue(a));
   const dates = base.matches.map((match) => match.match_date).filter(Boolean).sort();
   base.through_date = dates.at(-1) || base.through_date;
   base.scope = {
@@ -261,7 +254,7 @@ function isDeclaredFinal(match) {
 
 export function historyEvents(snapshot) {
   const grouped = new Map();
-  for (const match of (snapshot?.matches || []).filter((row) => ["tier_1", "tier_2"].includes(row.tier))) {
+  for (const match of canonicalHistory(snapshot).matches.filter((row) => ["tier_1", "tier_2"].includes(row.tier))) {
     const name = String(match.event_name || "Historical event").trim();
     if (/showmatch/i.test(name)) continue;
     const key = keyOf(name);
@@ -275,9 +268,9 @@ export function historyEvents(snapshot) {
   return [...grouped.values()].map((row) => {
     const matches = [...row.matches].sort((a, b) => matchDateValue(a) - matchDateValue(b)).map((match) => ({
       ...match,
-      starts_at: `${match.match_date}T12:00:00Z`,
+      starts_at: match.starts_at || null,
       status: "finished",
-      series_format: `bo${match.best_of || 3}`,
+      series_format: match.best_of ? "bo" + match.best_of : null,
       stage_name: phaseLabel(match.stage_name || match.phase),
       round_name: phaseLabel(match.round_name || match.phase),
       map_results: match.maps || [],

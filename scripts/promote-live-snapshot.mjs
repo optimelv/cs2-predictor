@@ -1,6 +1,7 @@
 import { eventIsProductEligible } from "../docs/lib/snapshot.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { completeSeries, seriesLength } from "../docs/lib/history-identity.js";
 import { mergeHistoryMatches } from "../docs/lib/history.js";
 import { mergePlayerProfile } from "../docs/lib/player-history.js";
 
@@ -20,6 +21,7 @@ export function historyRowsFromLive(live) {
   .filter((match) => match.match_id && match.team1_name && match.team2_name && match.winner_name)
   .filter((match) => [match.score1, match.score2].every(n => Number.isInteger(n) && n >= 0)
     && match.score1 !== match.score2 && match.winner_name === (match.score1 > match.score2 ? match.team1_name : match.team2_name))
+  .filter(completeSeries)
   .map((match) => ({
     ...(match.source === "pandascore" ? { source: match.source, source_match_id: match.source_match_id,
       starts_at: match.starts_at, event_id: match.event_id, ...(match.forfeit ? {forfeit: true} : {}), ...(match.game_results?.length ? {game_results: match.game_results} : {}) } : {}),
@@ -32,7 +34,7 @@ export function historyRowsFromLive(live) {
     score2: match.score2,
     winner_name: match.winner_name,
     tier: match.product_tier,
-    best_of: Number(String(match.series_format || "bo3").match(/\d+/)?.[0]) || 3,
+    best_of: seriesLength(match),
     phase: match.stage_name || "Series",
     stage_name: match.stage_name || "",
     round_name: match.round_name || "",

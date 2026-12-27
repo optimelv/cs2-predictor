@@ -1,3 +1,4 @@
+import { canonicalHistory, completeSeries, historyTeamName } from "../docs/lib/history-identity.js";
 import { organization } from "../docs/lib/club-aliases.js";
 import { collectEventResults } from "./event-results.js";
 import eventAliases from "../docs/lib/event-aliases.json" with { type: "json" };
@@ -44,11 +45,15 @@ function matchSummary(row) {
   return summary;
 }
 
+function teamMatches(row, name, query) {
+  return organization(historyTeamName(row, name)) === organization(historyTeamName(row, query));
+}
+
 // A profile request may only see its own team's player line, not all ten.
 function appearanceSummary(row, params) {
   const summary = matchSummary(row);
   if (!params.history || !params.team || !params.player || !row.box_scores?.by_map) return summary;
-  const side = organization(row.team1_name) === organization(params.team) ? "team1" : "team2";
+  const side = teamMatches(row, row.team1_name, params.team) ? "team1" : "team2";
   const nick = params.player.trim().toLowerCase();
   const player_maps = row.box_scores.by_map.flatMap((box, i) => {
     const lines = box?.[side]?.filter(r => r.nickname.toLowerCase() === nick);
@@ -133,11 +138,20 @@ function currentMatches(datasets) {
 function rowsFor(resource, datasets, params) {
   if (resource === "matches") {
     if (!params.history) return currentMatches(datasets);
-    const rows = datasets.history.matches.filter((row) =>
+    const history = canonicalHistory(datasets.history);
+    const rows = history.matches.filter((row) =>
       eventIsProductEligible({ name: row.event_name, tier: row.tier }),
     );
     if (!params.id || rows.some((m) => String(m.match_id) === params.id))
       return rows;
+    // A former source URL must open the canonical result, never another win.
+    const targets = rows.filter(row => row.alternate_sources?.some(source => source.match_id === params.id));
+    if (targets.length === 1) {
+      params.id = targets[0].match_id;
+      return targets;
+    }
+    if (targets.length || history.quarantined_matches.some(row => row.match_id === params.id ||
+      row.alternate_sources?.some(source => source.match_id === params.id))) return [];
     // A newly published final can precede its inclusion in the historical export.
     const events = [
       ...datasets.live.events,
@@ -154,7 +168,10 @@ function rowsFor(resource, datasets, params) {
       })),
     );
     const match = [...currentMatches(datasets), ...published].find(
-      (m) => String(m.match_id) === params.id && matchHasRecordedResult(m),
+      (m) => String(m.match_id) === params.id && !/^liquipedia:/.test(m.match_id)
+        && (!m.status || /^(finished|completed|final|ended|locked)$/i.test(m.status))
+        && completeSeries({ ...m, winner_name: m.winner_name || m.winner ||
+          (m.score1 > m.score2 ? m.team1_name : m.team2_name) }),
     );
     return match ? [{ ...match, status: "finished" }] : rows;
   }
@@ -182,7 +199,7 @@ function eventMatches(datasets, event) {
       ...(datasets.predictions?.coverage?.events || []),
       ...datasets.live.events,
     ],
-    datasets.history.matches,
+    canonicalHistory(datasets.history).matches,
     currentMatches(datasets),
   );
 }
@@ -251,10 +268,10 @@ function filteredRows(resource, rows, params) {
       const rowId = String(row.match_id || row.id || row.player_id || "");
       if (rowId !== id) return false;
     }
-    if (team && ![row.team_name, row.team1_name, row.team2_name].some((value) => organization(value) === team)) return false;
+    if (team && ![row.team_name, row.team1_name, row.team2_name].some((value) => teamMatches(row, value, params.team))) return false;
     if (player && resource === "matches") {
       const confirmed = ["team1", "team2"].some((side) =>
-        (!team || organization(row[side + "_name"]) === team)
+        (!team || teamMatches(row, row[side + "_name"], params.team))
         && Array.isArray(row.lineups?.[side])
         && row.lineups[side].some((entry) => {
           const nick = typeof entry === "string" ? entry : entry?.nickname;

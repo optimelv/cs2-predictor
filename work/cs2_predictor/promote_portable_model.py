@@ -17,6 +17,7 @@ except ImportError:  # The lightweight seed builder does not require scikit-lear
     GradientBoostingClassifier = None
 
 from .build_model_dataset import safe_float, safe_int
+from .result_eligibility import eligible_result, excluded_history_ids, known_best_of
 from infra.oracle.worker.event_policy import product_tier
 from .validation import accuracy_at_threshold, brier_score, log_loss, make_purged_time_folds, reliability_bins
 
@@ -175,7 +176,7 @@ def chronological_training_rows(rows: list[dict[str, Any]]) -> list[dict[str, An
 
 def verified_online_row(row: dict[str, Any]) -> bool:
     """Online features must have been observed before this match began."""
-    if row.get("feature_source") != "prematch_snapshot_v1":
+    if str(row.get("match_id", "")).lower().startswith("liquipedia:") or row.get("feature_source") != "prematch_snapshot_v1":
         return False
     try:
         observed = datetime.fromisoformat(str(row["feature_observed_at_utc"]).replace("Z", "+00:00"))
@@ -233,6 +234,7 @@ def append_live_training_rows(
     product = json.loads(predictions_path.read_text(encoding="utf-8"))
     state_rows = product.get("model_state", {}).get("teams", [])
     state = {str(row.get("team_name") or row.get("team_key") or "").casefold(): dict(row) for row in state_rows}
+    excluded = excluded_history_ids(history_path)
     already_applied = set(product.get("model_state", {}).get("applied_result_ids") or [])
     existing_ids = {str(row.get("match_id")) for row in existing_rows}
     prematch = {str(row.get("match_id")): row for row in load_online_rows(prematch_path) if row.get("match_id")}
@@ -279,7 +281,7 @@ def append_live_training_rows(
             "vrs_rank_advantage": bounded(rank2 - rank1, -40, 40) if rank1 and rank2 else 0,
             "vrs_points_diff": bounded(safe_float(team1.get("vrs_points")) - safe_float(team2.get("vrs_points")), -650, 650),
             "recent_win_rate_10_diff": bounded(safe_float(team1.get("recent_win_rate_10"), 0.5) - safe_float(team2.get("recent_win_rate_10"), 0.5), -0.5, 0.5),
-            "best_of": safe_int(str(item.get("series_format") or "bo3").replace("bo", ""), 3) or 3,
+            "best_of": known_best_of(item),
             "phase_order": phase_order,
             "is_lan": int(str(item.get("event_type") or "").casefold() == "lan"),
             "is_playoff": is_playoff,
@@ -298,7 +300,7 @@ def append_live_training_rows(
                     or item.get("source_match_id") != f"pandascore:{item['pandascore_match_id']}"
                     or match_id != item["source_match_id"] and not match_id.startswith("hltv:")):
                 continue
-        if ((not provider and not match_id.startswith("hltv:")) or match_id in prematch or match_id in already_applied
+        if ((not provider and not match_id.startswith("hltv:")) or match_id in excluded or match_id in prematch or match_id in already_applied
                 or str(item.get("status") or "").casefold() != "upcoming"
                 or not item.get("team1_name") or not item.get("team2_name") or live_product_tier(item) is None):
             continue
@@ -331,10 +333,13 @@ def append_live_training_rows(
         saved = prematch.get(match_id)
         score1 = safe_int(item.get("score1"), None)
         score2 = safe_int(item.get("score2"), None)
-        if saved and saved.get("source_match_id") and (saved["source_match_id"] != item.get("source_match_id")
+        if not saved or not eligible_result(item, match_id, score1, score2, str(item.get("team1_name") or ""),
+                                             str(item.get("team2_name") or ""), excluded, known_best_of(saved)):
+            continue
+        if saved.get("source_match_id") and (saved["source_match_id"] != item.get("source_match_id")
                 or item.get("forfeit") or item.get("winner_name") != item.get("team1_name" if (score1 or 0) > (score2 or 0) else "team2_name")):
             continue
-        if (not saved or match_id in existing_ids or str(item.get("status") or "").casefold() not in {"finished", "completed", "final", "ended"}
+        if (match_id in existing_ids or str(item.get("status") or "").casefold() not in {"finished", "completed", "final", "ended"}
                 or score1 is None or score2 is None or score1 == score2
                 or saved["team1_name"].casefold() != str(item.get("team1_name") or "").casefold()
                 or saved["team2_name"].casefold() != str(item.get("team2_name") or "").casefold()):
@@ -647,7 +652,8 @@ def run(args) -> dict[str, Any]:
     appended = append_live_training_rows(Path(args.live_feed) if args.live_feed else None, Path(args.predictions), online_rows, Path(args.history), Path(args.prematch_rows), Path(args.result_archive))
     if appended or repaired or repaired_risk:
         write_online_rows(Path(args.online_rows), online_rows)
-    verified_rows = [row for row in online_rows if verified_online_row(row)]
+    excluded = excluded_history_ids(Path(args.history))
+    verified_rows = [row for row in online_rows if row.get("match_id") not in excluded and verified_online_row(row)]
     chronological_rows = chronological_training_rows([*seed_rows, *verified_rows])
     skipped_unanchored_rows = len(seed_rows) + len(verified_rows) - len(chronological_rows)
     skipped_unverified_online_rows = len(online_rows) - len(verified_rows)
