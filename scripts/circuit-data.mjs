@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { requireUsableFeed } from "../docs/lib/live-feed.js";
 import { historyRowsFromLive } from "./promote-live-snapshot.mjs";
 import { mergeHistoryMatches } from "../docs/lib/history.js";
+import { readArchive, reconcileForecasts } from "./archive-forecasts.mjs";
 
 const read = async (path) => JSON.parse(await readFile(path, "utf8"));
 const data = "docs/data/";
@@ -13,51 +14,11 @@ const dated = (x) =>
   typeof x === "string" &&
   /(Z|[+-]\d\d:\d\d)$/.test(x) &&
   Number.isFinite(Date.parse(x));
-export function rememberForecasts(store, predictions, published) {
-  const generated = predictions.generated_at_utc;
+// Prior entries lack a production receipt. Only validate links that already exist.
+function validateLegacyLink(row) {
+  const forecast = row.forecast;
+  if (!forecast || forecast.forecast_id) return;
   if (
-    !dated(generated) ||
-    !dated(published) ||
-    Date.parse(published) < Date.parse(generated)
-  )
-    return;
-  for (const m of predictions.upcoming_predictions || []) {
-    if (
-      !/^(upcoming|scheduled|not_started)$/i.test(m.status) ||
-      !/^(?:pandascore|hltv):\d+$/.test(m.match_id) ||
-      !dated(m.starts_at) ||
-      Date.parse(published) >= Date.parse(m.starts_at) ||
-      !m.team1_name ||
-      !m.team2_name ||
-      !Number.isFinite(m.prob_team1) ||
-      m.prob_team1 < 0 ||
-      m.prob_team1 > 1
-    )
-      continue;
-    const saved = store[m.match_id];
-    if (
-      saved &&
-      (Date.parse(saved.recorded_at) >= Date.parse(published) ||
-        (saved.team1_name === m.team1_name &&
-          saved.team2_name === m.team2_name &&
-          saved.prob_team1 === m.prob_team1 &&
-          saved.starts_at === m.starts_at &&
-          saved.model === (m.model_version || m.model)))
-    )
-      continue;
-    store[m.match_id] = {
-      team1_name: m.team1_name,
-      team2_name: m.team2_name,
-      recorded_at: published,
-      starts_at: m.starts_at,
-      prob_team1: m.prob_team1,
-      model: m.model_version || m.model,
-    };
-  }
-}
-export function attachForecast(row, forecast) {
-  if (
-    !forecast ||
     row.forfeit ||
     !Number.isFinite(forecast.prob_team1) ||
     forecast.prob_team1 < 0 ||
@@ -68,8 +29,7 @@ export function attachForecast(row, forecast) {
     forecast.team1_name !== row.team1_name ||
     forecast.team2_name !== row.team2_name
   )
-    return;
-  row.forecast = forecast;
+    delete row.forecast;
 }
 function git(...args) {
   return execFileSync("git", args, {
@@ -102,89 +62,72 @@ async function run() {
     circuit = await read(data + "circuit.json"),
     history = await read(data + "history.json");
   const live = await read(data + "live-snapshot.json");
-  const journal = circuit.forecasts;
-  if (mode === "capture" || mode === "recover") {
-    const commits =
-      mode === "recover"
-        ? git(
-            "log",
-            "--since=2026-11-02T01:34:46Z",
-            "--format=%H",
-            "--",
-            data + "predictions.json",
-          ).split("\n")
-        : ["HEAD"];
+  if (mode === "recover") {
+    // Recovery may restore missing result times, never pre-match evidence.
+    const commits = git(
+      "log",
+      "--since=2026-11-02T01:34:46Z",
+      "--format=%H",
+      "--",
+      data + "live-snapshot.json",
+    )
+      .split("\n")
+      .filter(Boolean);
+    const byId = new Map(history.matches.map((m) => [m.match_id, m]));
     for (const sha of commits) {
-      const stamp = git("show", "-s", "--format=%cI", sha);
-      const pred = JSON.parse(
-        git("show", sha + ":" + data + "predictions.json"),
+      const feeds = JSON.parse(
+        git("show", sha + ":" + data + "live-snapshot.json"),
       );
-      rememberForecasts(journal, pred, stamp);
-      if (mode === "recover") {
-        const feeds = JSON.parse(
-          git("show", sha + ":" + data + "live-snapshot.json"),
-        );
-        const byId = new Map(history.matches.map((m) => [m.match_id, m]));
-        for (const row of historyRowsFromLive(feeds)) {
-          const old = byId.get(row.match_id);
-          if (
-            row.source === "pandascore" &&
-            old &&
-            old.team1_name === row.team1_name &&
-            old.team2_name === row.team2_name &&
-            !old.starts_at
-          )
-            Object.assign(old, {
-              starts_at: row.starts_at,
-              source: row.source,
-              source_match_id: row.source_match_id,
-              event_id: row.event_id,
-            });
-        }
+      for (const row of historyRowsFromLive(feeds)) {
+        const old = byId.get(row.match_id);
+        if (
+          row.source === "pandascore" &&
+          old &&
+          old.team1_name === row.team1_name &&
+          old.team2_name === row.team2_name &&
+          !old.starts_at
+        )
+          Object.assign(old, {
+            starts_at: row.starts_at,
+            source: row.source,
+            source_match_id: row.source_match_id,
+            event_id: row.event_id,
+          });
       }
     }
-    if (mode === "capture" && live.source === "pandascore") {
-      const archive = process.argv[3]
-        ? (await read(process.argv[3])).pandascore
-        : null;
-      const snapshot = combine(live, archive);
-      const rows = historyRowsFromLive(snapshot);
-      const merged = mergeHistoryMatches(history, rows);
-      await save("history.json", merged);
-      const training = process.argv[4];
-      if (training) {
-        const prior = await readFile(
-          "models/observed-hltv-results.jsonl",
-          "utf8",
-        );
-        const verified = new Set(rows.map((r) => r.source_match_id));
-        await writeFile(
-          training,
-          prior.trimEnd() +
-            "\n" +
-            snapshot.matches
-              .filter((m) => verified.has(m.source_match_id) && !m.forfeit)
-              .map((m) => JSON.stringify(m))
-              .join("\n") +
-            "\n",
-        );
-      }
+    await save("history.json", history);
+    return;
+  }
+  if (mode === "capture") {
+    if (live.source !== "pandascore") return;
+    const archive = process.argv[3]
+      ? (await read(process.argv[3])).pandascore
+      : null;
+    const snapshot = combine(live, archive);
+    const rows = historyRowsFromLive(snapshot);
+    const merged = mergeHistoryMatches(history, rows);
+    await save("history.json", merged);
+    const training = process.argv[4];
+    if (training) {
+      const prior = await readFile(
+        "models/observed-hltv-results.jsonl",
+        "utf8",
+      );
+      const verified = new Set(rows.map((r) => r.source_match_id));
+      await writeFile(
+        training,
+        prior.trimEnd() +
+          "\n" +
+          snapshot.matches
+            .filter((m) => verified.has(m.source_match_id) && !m.forfeit)
+            .map((m) => JSON.stringify(m))
+            .join("\n") +
+          "\n",
+      );
     }
-    if (mode === "recover") {
-      for (const m of history.matches) attachForecast(m, journal[m.match_id]);
-      await save("history.json", history);
-    }
-    await save("circuit.json", circuit);
-    console.log("Recorded pre-match observations", Object.keys(journal).length);
     return;
   }
   if (mode !== "verify") throw Error("Expected capture, recover or verify");
-  // Store every forecast in its own release, even if the next run sees a final.
-  rememberForecasts(
-    journal,
-    await read(data + "predictions.json"),
-    new Date().toISOString(),
-  );
   if (
     live.team_directory?.teams?.length &&
     dated(live.team_directory.checked_at_utc) &&
@@ -200,8 +143,7 @@ async function run() {
   for (const m of history.matches) {
     if (seen.has(m.match_id)) throw Error("Duplicate history ID");
     seen.set(m.match_id, m);
-    if (m.forecast) delete m.forecast;
-    attachForecast(m, journal[m.match_id]);
+    validateLegacyLink(m);
   }
   const finals = historyRowsFromLive(live);
   for (const m of finals) {
@@ -214,8 +156,31 @@ async function run() {
     )
       throw Error("Result not preserved: " + m.match_id);
   }
+  const journal = await readArchive();
+  const known = new Set(journal.map((f) => f.forecast_id));
+  if (
+    history.matches.some(
+      (m) => m.forecast?.forecast_id && !known.has(m.forecast.forecast_id),
+    )
+  )
+    throw Error("Missing private archive for existing production forecasts");
+  const { outcomes, series, tier2 } = reconcileForecasts(history, journal);
+  // Private, replaceable index only. A changed result must not change the journal.
+  if (journal.length)
+    await writeFile(
+      "models/published-forecast-outcomes.json",
+      JSON.stringify(outcomes, null, 2) + "\n",
+    );
   const message = [
     "## StrikeSignal release",
+    outcomes.length +
+      " of " +
+      journal.length +
+      " production observations linked to " +
+      series +
+      " unique finals, " +
+      tier2 +
+      " Tier 2 finals with at least 15 minutes' notice.",
     "Feed checked " + live.fetched_at_utc,
     finals.length +
       " eligible finals checked against " +

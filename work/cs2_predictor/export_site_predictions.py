@@ -29,6 +29,8 @@ BEST_PRE_MODEL = ("rolling_in_event", "logistic")
 BEST_POST_VETO_MODEL = ("rolling_in_event", "post_veto_map_tuned")
 STATE_POLICY = "ranked_top120"
 MAP_STATE_POLICY = "clean_only"
+# Bump when projection_probability's feature definitions or transforms change.
+PROJECTION_FEATURE_VERSION = "elo-vrs-form-context-v1"
 LEGACY_MATCH_DETAILS_PATH = DATA_ROOT / "raw" / "hltv" / "flaresolverr_match_details_stage2_deciders_2026_06_09.json"
 MANUAL_TEAM_MAP_BANS = {
     "pain": {"Ancient"},
@@ -1516,6 +1518,7 @@ def prediction_from_snapshot_match(item: dict[str, Any], model_state: dict[str, 
         "predicted_winner": predicted_winner,
         "model": "live_snapshot_power_bounded",
         "model_version": portable_model.get("version"),
+        "feature_version": PROJECTION_FEATURE_VERSION,
         "calibration_version": calibration.get("version"),
         "calibration_shrink": calibration.get("tier_2_shrink") if product_tier_from_feed(item) == "tier_2" else None,
         "mode": "api_feed_snapshot_state",

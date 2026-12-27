@@ -1,0 +1,49 @@
+name: Archive published forecasts
+
+on: deployment_status
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    if: >-
+      github.repository == 'optimelv/cs2-predictor' &&
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production' &&
+      github.event.deployment_status.environment == 'Production' &&
+      github.event.deployment.creator.id == 35613825 &&
+      github.event.deployment_status.creator.id == 35613825 &&
+      github.event.deployment.sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: strikesignal-data-publish
+      queue: max
+    steps:
+      # Run trusted code only. The deployed SHA supplies two data files, never scripts.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Read the exact release, even if the default branch has advanced
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir published
+          for name in predictions live-snapshot; do
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/docs/data/$name.json?ref=$GITHUB_SHA" > "published/$name.json"
+          done
+      - name: Load the private archive
+        env:
+          PRIVATE_DATA_DEPLOY_KEY: ${{ secrets.PRIVATE_DATA_DEPLOY_KEY }}
+        run: bash scripts/private-data-sync.sh load
+      - name: Freeze eligible forecasts, without recomputing probabilities
+        run: node scripts/archive-forecasts.mjs
+      - name: Persist the private archive only
+        run: bash scripts/private-data-sync.sh save-forecasts
