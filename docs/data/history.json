@@ -1,6 +1,6 @@
 {
   "contract_version": "1.0",
-  "generated_at_utc": "2026-12-27T01:33:02Z",
+  "generated_at_utc": "2026-12-27T08:53:53Z",
   "through_date": "2026-12-13",
   "scope": {
     "tiers": [
@@ -11489,14 +11489,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-14T06:34:19Z",
-        "starts_at": "2026-11-14T10:30:00Z",
-        "prob_team1": 0.5517,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:4a46f93ff4893f83931e",
@@ -11516,7 +11508,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Playoffs",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-14T06:34:19Z",
+        "starts_at": "2026-11-14T10:30:00Z",
+        "prob_team1": 0.5517,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762447",
@@ -11742,14 +11742,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Spirit",
-        "team2_name": "MOUZ",
-        "recorded_at": "2026-11-14T06:34:19Z",
-        "starts_at": "2026-11-14T08:00:00Z",
-        "prob_team1": 0.4053,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:6aa2b9f9a6beb2b863a8",
@@ -11769,7 +11761,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Playoffs",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Spirit",
+        "team2_name": "MOUZ",
+        "recorded_at": "2026-11-14T06:34:19Z",
+        "starts_at": "2026-11-14T08:00:00Z",
+        "prob_team1": 0.4053,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762446",
@@ -12082,14 +12082,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "G2",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-13T09:38:15Z",
-        "starts_at": "2026-11-13T10:30:00Z",
-        "prob_team1": 0.265,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:5cb0dc9153713a1ef2d5",
@@ -12109,7 +12101,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Playoffs",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "G2",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-13T09:38:15Z",
+        "starts_at": "2026-11-13T10:30:00Z",
+        "prob_team1": 0.265,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762445",
@@ -12335,14 +12335,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Vitality",
-        "team2_name": "MOUZ",
-        "recorded_at": "2026-11-13T01:53:25Z",
-        "starts_at": "2026-11-13T08:00:00Z",
-        "prob_team1": 0.6032,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:fcb8d423129ded777e56",
@@ -12362,7 +12354,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Playoffs",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Vitality",
+        "team2_name": "MOUZ",
+        "recorded_at": "2026-11-13T01:53:25Z",
+        "starts_at": "2026-11-13T08:00:00Z",
+        "prob_team1": 0.6032,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:c8c0b555d618810dcb89",
@@ -13193,14 +13193,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "Vitality",
-        "recorded_at": "2026-11-12T03:51:51Z",
-        "starts_at": "2026-11-12T04:30:00Z",
-        "prob_team1": 0.2437,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:5a37a5e8a49916b2a938",
@@ -13220,7 +13212,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "Vitality",
+        "recorded_at": "2026-11-12T03:51:51Z",
+        "starts_at": "2026-11-12T04:30:00Z",
+        "prob_team1": 0.2437,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762452",
@@ -13446,14 +13446,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-11T22:44:31Z",
-        "starts_at": "2026-11-12T02:00:00Z",
-        "prob_team1": 0.268,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:964d87d3f77a97055672",
@@ -13473,7 +13465,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-11T22:44:31Z",
+        "starts_at": "2026-11-12T02:00:00Z",
+        "prob_team1": 0.268,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762462",
@@ -13786,14 +13786,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Spirit",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-12T03:51:51Z",
-        "starts_at": "2026-11-12T09:30:00Z",
-        "prob_team1": 0.7947,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:82f8f6fe83ecf9d7fbcd",
@@ -13813,7 +13805,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Spirit",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-12T03:51:51Z",
+        "starts_at": "2026-11-12T09:30:00Z",
+        "prob_team1": 0.7947,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:f3af37421a966de020db",
@@ -14259,14 +14259,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Vitality",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-10T23:27:54Z",
-        "starts_at": "2026-11-11T04:30:00Z",
-        "prob_team1": 0.7754,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:6047a8e8de068bfe4163",
@@ -14286,7 +14278,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Vitality",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-10T23:27:54Z",
+        "starts_at": "2026-11-11T04:30:00Z",
+        "prob_team1": 0.7754,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762450",
@@ -14512,14 +14512,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "FURIA",
-        "recorded_at": "2026-11-10T23:27:54Z",
-        "starts_at": "2026-11-11T02:00:00Z",
-        "prob_team1": 0.2488,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:b269481bbefc988846f9",
@@ -14539,7 +14531,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "FURIA",
+        "recorded_at": "2026-11-10T23:27:54Z",
+        "starts_at": "2026-11-11T02:00:00Z",
+        "prob_team1": 0.2488,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762460",
@@ -14852,14 +14852,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-11T06:35:29Z",
-        "starts_at": "2026-11-11T09:30:00Z",
-        "prob_team1": 0.8716,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:0e03bc20518f5bc49d86",
@@ -14879,7 +14871,15 @@
           "source_url": "https://liquipedia.net/counterstrike/BLAST/Rivals/2026/Fall#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-11T06:35:29Z",
+        "starts_at": "2026-11-11T09:30:00Z",
+        "prob_team1": 0.8716,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1762459",
@@ -18132,14 +18132,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "HEROIC",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T04:30:00Z",
-        "prob_team1": 0.1456,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:bc7e7337579da1421e47",
@@ -18159,7 +18151,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "HEROIC",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T04:30:00Z",
+        "prob_team1": 0.1456,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781466",
@@ -18385,14 +18385,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "B8",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T04:30:00Z",
-        "prob_team1": 0.7553,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:f18e3cc8f10625ed7c82",
@@ -18412,7 +18404,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "B8",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T04:30:00Z",
+        "prob_team1": 0.7553,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781475",
@@ -18871,14 +18871,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Liquid",
-        "team2_name": "TYLOO",
-        "recorded_at": "2026-11-04T01:27:25Z",
-        "starts_at": "2026-11-04T02:00:00Z",
-        "prob_team1": 0.5786,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:59628fc56ffaae8bac20",
@@ -18898,7 +18890,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Liquid",
+        "team2_name": "TYLOO",
+        "recorded_at": "2026-11-04T01:27:25Z",
+        "starts_at": "2026-11-04T02:00:00Z",
+        "prob_team1": 0.5786,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "liquipedia:e75dcff854de4b17b186",
@@ -19233,14 +19233,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-04T09:24:15Z",
-        "starts_at": "2026-11-04T09:30:00Z",
-        "prob_team1": 0.4895,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:b78ab7aa1e1216a813be",
@@ -19260,7 +19252,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-04T09:24:15Z",
+        "starts_at": "2026-11-04T09:30:00Z",
+        "prob_team1": 0.4895,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781463",
@@ -20272,14 +20272,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "TYLOO",
-        "team2_name": "9z",
-        "recorded_at": "2026-11-02T23:38:27Z",
-        "starts_at": "2026-11-03T04:30:00Z",
-        "prob_team1": 0.2861,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:661a322ddd696f7a79d9",
@@ -20299,7 +20291,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "TYLOO",
+        "team2_name": "9z",
+        "recorded_at": "2026-11-02T23:38:27Z",
+        "starts_at": "2026-11-03T04:30:00Z",
+        "prob_team1": 0.2861,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781473",
@@ -20612,14 +20612,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Aurora",
-        "team2_name": "G2",
-        "recorded_at": "2026-11-02T23:38:27Z",
-        "starts_at": "2026-11-03T02:00:00Z",
-        "prob_team1": 0.6816,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:7ceac92c2dfa3e690a78",
@@ -20639,7 +20631,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Aurora",
+        "team2_name": "G2",
+        "recorded_at": "2026-11-02T23:38:27Z",
+        "starts_at": "2026-11-03T02:00:00Z",
+        "prob_team1": 0.6816,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781470",
@@ -21207,14 +21207,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Legacy",
-        "team2_name": "B8",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T09:30:00Z",
-        "prob_team1": 0.5501,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:9ca470a83eb27c272687",
@@ -21234,7 +21226,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Legacy",
+        "team2_name": "B8",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T09:30:00Z",
+        "prob_team1": 0.5501,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781462",
@@ -21547,14 +21547,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "NAVI",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T09:30:00Z",
-        "prob_team1": 0.5475,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:8f2ced3f2c9bfc13b31a",
@@ -21574,7 +21566,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "NAVI",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T09:30:00Z",
+        "prob_team1": 0.5475,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781461",
@@ -22120,14 +22120,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "FaZe",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-03T06:55:16Z",
-        "starts_at": "2026-11-03T07:00:00Z",
-        "prob_team1": 0.2492,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:92c008a20aa34b6ec46d",
@@ -22147,7 +22139,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FaZe",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-03T06:55:16Z",
+        "starts_at": "2026-11-03T07:00:00Z",
+        "prob_team1": 0.2492,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "pandascore:1781469",
@@ -22650,14 +22650,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "Aurora",
-        "team2_name": "Liquid",
-        "recorded_at": "2026-11-02T02:04:47Z",
-        "starts_at": "2026-11-02T04:30:00Z",
-        "prob_team1": 0.7636,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:7d88705aa73d5de1c797",
@@ -22677,7 +22669,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "Aurora",
+        "team2_name": "Liquid",
+        "recorded_at": "2026-11-02T02:04:47Z",
+        "starts_at": "2026-11-02T04:30:00Z",
+        "prob_team1": 0.7636,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399856",
@@ -22903,14 +22903,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "HEROIC",
-        "team2_name": "B8",
-        "recorded_at": "2026-11-02T01:39:12Z",
-        "starts_at": "2026-11-02T02:00:00Z",
-        "prob_team1": 0.2837,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:6a296ce5ad2679a24b85",
@@ -22930,7 +22922,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "HEROIC",
+        "team2_name": "B8",
+        "recorded_at": "2026-11-02T01:39:12Z",
+        "starts_at": "2026-11-02T02:00:00Z",
+        "prob_team1": 0.2837,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399855",
@@ -23498,14 +23498,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "NAVI",
-        "team2_name": "Falcons",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T09:30:00Z",
-        "prob_team1": 0.4127,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:4a95405d3650168dc07b",
@@ -23525,7 +23517,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "NAVI",
+        "team2_name": "Falcons",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T09:30:00Z",
+        "prob_team1": 0.4127,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399859",
@@ -23751,14 +23751,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "MOUZ",
-        "team2_name": "TYLOO",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T09:30:00Z",
-        "prob_team1": 0.8917,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:5a9b778cc2d7ff6210f7",
@@ -23778,7 +23770,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_B",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "MOUZ",
+        "team2_name": "TYLOO",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T09:30:00Z",
+        "prob_team1": 0.8917,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399857",
@@ -24091,14 +24091,6 @@
         ]
       },
       "lineup_source": "https://citoapi.com/cs2-dataset/",
-      "forecast": {
-        "team1_name": "FURIA",
-        "team2_name": "FaZe",
-        "recorded_at": "2026-11-02T06:16:44Z",
-        "starts_at": "2026-11-02T07:00:00Z",
-        "prob_team1": 0.7777,
-        "model": "bounded-elo-vrs-v1"
-      },
       "alternate_sources": [
         {
           "match_id": "liquipedia:5240b3e3918fe001a50a",
@@ -24118,7 +24110,15 @@
           "source_url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_A",
           "resolution": "confirmed"
         }
-      ]
+      ],
+      "forecast": {
+        "team1_name": "FURIA",
+        "team2_name": "FaZe",
+        "recorded_at": "2026-11-02T06:16:44Z",
+        "starts_at": "2026-11-02T07:00:00Z",
+        "prob_team1": 0.7777,
+        "model": "bounded-elo-vrs-v1"
+      }
     },
     {
       "match_id": "hltv:2399860",
