@@ -171,6 +171,16 @@ def form_summary(timeline: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def eligible_history_ids(history: dict[str, Any]) -> set[int]:
+    """The SQLite player tables are keyed exclusively by HLTV numbers."""
+    return {
+        int(row["match_id"][5:])
+        for row in history.get("matches", [])
+        if row.get("tier") in {"tier_1", "tier_2"}
+        and str(row.get("match_id", "")).startswith("hltv:") and row["match_id"][5:].isdigit()
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Attach historical HLTV series timelines to the public player snapshot.")
     parser.add_argument("--db", default="work/data/cs2_predictor.sqlite3")
@@ -183,11 +193,7 @@ def main() -> None:
     players_path = Path(args.players)
     payload = json.loads(players_path.read_text(encoding="utf-8"))
     history = json.loads(Path(args.history).read_text(encoding="utf-8"))
-    eligible_match_ids = {
-        int(str(row.get("match_id", "")).split(":")[-1])
-        for row in history.get("matches", [])
-        if row.get("tier") in {"tier_1", "tier_2"} and str(row.get("match_id", "")).split(":")[-1].isdigit()
-    }
+    eligible_match_ids = eligible_history_ids(history)
     connection = sqlite3.connect(args.db, timeout=10)
     covered = 0
     map_covered = 0

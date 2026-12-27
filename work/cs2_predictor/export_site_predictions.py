@@ -14,6 +14,7 @@ from typing import Any
 from .benchmark_event_holdouts import BENCHMARK_EVENTS, fetch_scored_matches, row_is_clean_training, should_update_state
 from .build_model_dataset import TeamState, elo_probability, make_feature_row, safe_float, safe_int, update_state_from_feature_row
 from .paths import DATA_ROOT
+from .result_eligibility import eligible_result, excluded_history_ids
 from infra.oracle.worker.event_policy import product_tier
 from .warehouse import WAREHOUSE_PATH, connect
 
@@ -1552,6 +1553,7 @@ def refresh_model_state_from_feed(payload: dict[str, Any], items: list[dict[str,
     by_name = {normalize_team_name(str(row.get("team_name") or row.get("team_key") or "")): row for row in teams}
     applied = list(model_state.get("applied_result_ids") or [])
     applied_set = set(applied)
+    excluded = excluded_history_ids()
     loaded = 0
     # A result without a source timestamp cannot be placed in the model's
     # chronological state. Do not order it at Unix epoch or stamp it with
@@ -1583,7 +1585,7 @@ def refresh_model_state_from_feed(payload: dict[str, Any], items: list[dict[str,
             continue
         team1_name = team_name_from_api_item(item, 1)
         team2_name = team_name_from_api_item(item, 2)
-        if not team1_name or not team2_name:
+        if not eligible_result(item, identity, score1, score2, team1_name, team2_name, excluded):
             continue
         rows = []
         for team_name in (team1_name, team2_name):

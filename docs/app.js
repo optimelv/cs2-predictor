@@ -9,8 +9,9 @@ import { installInputMode, motionDuration, confirmVetoStep, captureSelections, r
 import { tournamentBlueprint, tournamentPlayoffField, tournamentStageLabels } from "./lib/tournaments.js?v=20260728.1";
 import { generateFormatLanes } from "./lib/bracket-generator.js?v=20260728.1";
 import { explainMatch } from "./lib/explanations.js?v=20260726.1";
-import { historyEvents, historyOpponents, summarizeHeadToHead } from "./lib/history.js?v=20261014.2";
-import { matchRosterRead, rosterSignal } from "./lib/rosters.js?v=20260728.2";
+import { historyTeamKey } from "./lib/history-identity.js";
+import { historyEvents, historyOpponents, summarizeHeadToHead } from "./lib/history.js?v=20261227.1";
+import { matchRosterRead, rosterSignal } from "./lib/rosters.js?v=20261227.1";
 import { mergePlayerProfile, playerStatNumber, summarizePlayerEvents, summarizePlayerMaps, summarizePlayerRosterEras } from "./lib/player-history.js?v=20261014.2";
 import { buildPlayerCompareUrl, comparePlayerProfiles, parsePlayerCompare } from "./lib/player-compare.js?v=20260728.1";
 import {
@@ -3651,8 +3652,8 @@ function teamHistoryHtml(teamName) {
       }).join("") || `<p>Map samples are still building for this matchup.</p>`}
     </div>
     <div class="history-latest-series">${latest.map((match) => {
-      const won = normalizeName(match.winner_name) === normalizeName(teamName);
-      const isTeam1 = normalizeName(match.team1_name) === normalizeName(teamName);
+      const won = historyTeamKey(match, match.winner_name) === historyTeamKey(match, teamName);
+      const isTeam1 = historyTeamKey(match, match.team1_name) === historyTeamKey(match, teamName);
       const teamScore = isTeam1 ? match.score1 : match.score2;
       const opponentScore = isTeam1 ? match.score2 : match.score1;
       return `<article><span>${escapeHtml(match.match_date)}, ${escapeHtml(match.event_name)}</span><strong class="${won ? "is-win" : "is-loss"}">${won ? "W" : "L"} ${teamScore}-${opponentScore}</strong><small>${escapeHtml(match.phase || `BO${match.best_of || 3}`)}</small>${match.source === "Liquipedia MediaWiki API" && match.source_url ? `<a href="${escapeHtml(match.source_url)}" target="_blank" rel="noreferrer">Liquipedia source</a>` : ""}</article>`;

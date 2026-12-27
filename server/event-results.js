@@ -1,3 +1,4 @@
+import { compatibleSlot } from "../docs/lib/history-identity.js";
 import aliases from "../docs/lib/event-aliases.json" with { type: "json" };
 
 const key = (v) =>
@@ -13,6 +14,7 @@ const numeric = (v) =>
   typeof v !== "boolean" &&
   String(v).trim() !== "" &&
   Number.isFinite(Number(v));
+
 
 // Join only reviewed event identities; a similar tournament name is not evidence.
 export function collectEventResults(event, events, history, current) {
@@ -93,7 +95,7 @@ export function uniqueEventResults(matches) {
     const live = rows.filter((m) =>
       String(m.match_id).startsWith("pandascore:"),
     );
-    if (rows.length === 2 && old.length === 1 && live.length === 1) {
+    if (rows.length === 2 && old.length === 1 && live.length === 1 && compatibleSlot(old[0], live[0])) {
       removed.add(old[0].match_id);
       aliases.set(live[0].match_id, [old[0].match_id]);
     }

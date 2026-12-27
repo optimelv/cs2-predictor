@@ -123,6 +123,8 @@ assert.deepEqual(
   ["pandascore:2"],
 );
 assert.deepEqual(uniqueEventResults(cross)[0].alternate_match_ids, ["hltv:1"]);
+assert.equal(uniqueEventResults([{...cross[0],stage_name:"Upper Final"}, {...cross[1],stage_name:"Grand Final"}]).length,2);
+assert.equal(uniqueEventResults([{...cross[0],starts_at:"2026-01-01T10:00:00Z"}, {...cross[1],starts_at:"2026-01-01T17:00:00Z"}]).length,2);
 assert.equal(
   uniqueEventResults([...cross, m("hltv:3", "A", "B")]).length,
   3,
@@ -175,6 +177,12 @@ assert.equal(
 );
 assert.equal(detail.data[0].status, "finished");
 assert.equal(detail.data[0].score1, latestFinal.score1);
+for (const change of [{score1:1, winner_name:"Alpha"}, {score1:1, series_format:"bo3"}, {status:"live"}]) {
+  const lag = structuredClone(fixtureData);
+  Object.assign(lag.live.events[0].matches[0], change);
+  assert.equal(queryCatalog("matches", lag, {history:"1",id:fixtureFinal.match_id}).data.length, 0,
+    "The fallback must not turn a partial result into a historical win");
+}
 const stable = compileBracketContract(
   {
     id: "slots",

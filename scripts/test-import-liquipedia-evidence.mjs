@@ -25,4 +25,10 @@ await writeFile(input, JSON.stringify({ ok: true, source: "Liquipedia MediaWiki 
 assert.equal((await importEvidence(input, { archivePath, statePath, assetsPath, assetsJsPath })).next_index, 5);
 await writeFile(input, JSON.stringify({ ok: true, source: "Liquipedia MediaWiki API", state: { cycle: 0, next_index: 120 }, matches: [], assets: {} }));
 await assert.rejects(() => importEvidence(input, { archivePath, statePath, assetsPath, assetsJsPath }), /cursor moved backwards/);
+const conflicting = { ...row, score1: 0, score2: 2, winner_name: "Opponent" };
+await writeFile(input, JSON.stringify({ ok: true, source: "Liquipedia MediaWiki API", state: { cycle: 1, next_index: 6 }, matches: [conflicting, conflicting, row], assets: {} }));
+await importEvidence(input, { archivePath, statePath, assetsPath, assetsJsPath });
+const saved = JSON.parse((await readFile(archivePath, "utf8")).trim());
+assert.deepEqual(saved.score_conflicts, [{ score1: 0, score2: 2, winner_name: "Opponent" }]);
+assert.equal(saved.score1, 2);
 console.log("Liquipedia evidence import tests ok");

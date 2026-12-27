@@ -5,6 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 
+from .export_player_timelines import eligible_history_ids
 from .export_site_predictions import (
     api_items_from_feed,
     prediction_from_snapshot_match,
@@ -18,6 +19,26 @@ from .export_site_predictions import (
 
 
 class LivePromotionTests(unittest.TestCase):
+    def test_numeric_ids_only_enter_their_own_player_namespace(self):
+        rows = [{"tier": "tier_2", "match_id": key} for key in
+                ("pandascore:9001", "liquipedia:999", "hltv:2399328", "hltv:1:2")]
+        self.assertEqual(eligible_history_ids({"matches": rows}), {2399328})
+
+    def test_partial_conflicting_and_secondary_results_never_update_elo(self):
+        payload = {"model_state": {"teams": []}}
+        match = {"match_id": "hltv:2399328", "status": "finished", "event_name": "CCT 2026 Europe Series 11",
+                 "team1_name": "Butterfly", "team2_name": "Lavked", "winner_name": "Lavked",
+                 "starts_at": "2026-10-22T11:25:00Z", "score1": 1, "score2": 2, "series_format": "bo3"}
+        for change in ({"match_id": "liquipedia:33a941182333a56709f5"},
+                       {"score1": 0, "score2": 1}, {"score1": 0, "score2": 1, "series_format": None},
+                       {"forfeit": True}, {"winner_name": "Butterfly"}, {"score2": 2.5},
+                       {"score_conflicts": [{"score1": 1, "score2": 0}]}, {"series_format": "bo5"}):
+            self.assertEqual(refresh_model_state_from_feed(payload, [{**match, **change}]), 0, change)
+        self.assertEqual(payload["model_state"]["teams"], [])
+        self.assertEqual(refresh_model_state_from_feed(payload, [match, match]), 1)
+        self.assertEqual(refresh_model_state_from_feed(payload, [{**match, "match_id": "hltv:bo1",
+                                                                  "score1": 0, "score2": 1, "series_format": "bo1"}]), 1)
+
     def test_new_provider_replaces_current_board_and_published_rounds(self):
         old = {"match_id": "old", "event_name": "IEM Test", "product_tier": "tier_1", "team1_name": "A", "team2_name": "B", "starts_at": "2026-11-02T10:00:00Z"}
         new = {**old, "match_id": "new", "slot_id": "new-slot"}

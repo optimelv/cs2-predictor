@@ -82,7 +82,7 @@ def export_history(database: Path) -> dict[str, Any]:
             "score2": row["team2_score"],
             "winner_name": winner_name,
             "tier": tier_label(row["model_tier"]),
-            "best_of": int(row["best_of"] or 3),
+            "best_of": int(row["best_of"]) if row["best_of"] else None,
             "phase": row["match_phase"] or row["stage_name"] or "Series",
             "stage_name": row["stage_name"] or "",
             "round_name": row["round_name"] or "",

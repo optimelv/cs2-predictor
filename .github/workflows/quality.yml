@@ -55,7 +55,7 @@ jobs:
         run: python -m pip_audit -r infra/oracle/worker/requirements-scrapling.txt
 
       - name: Test live promotion
-        run: python -m unittest work.cs2_predictor.test_live_promotion work.cs2_predictor.test_portable_model work.cs2_predictor.test_roster_features work.cs2_predictor.test_refresh_rankings work.cs2_predictor.test_validation
+        run: python -m unittest work.cs2_predictor.test_live_promotion work.cs2_predictor.test_portable_model work.cs2_predictor.test_roster_features work.cs2_predictor.test_refresh_rankings work.cs2_predictor.test_validation work.cs2_predictor.test_liquipedia_gap
 
       - name: Test Oracle source adapters
         working-directory: infra/oracle/worker

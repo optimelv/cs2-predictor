@@ -1,3 +1,5 @@
+import { canonicalHistory, historyTeamKey } from "./history-identity.js";
+
 const keyOf = (value) => String(value || "")
   .normalize("NFKD")
   .replace(/[\u0300-\u036f]/g, "")
@@ -18,7 +20,7 @@ const rosterNames = (roster) => [...new Map((roster || [])
 
 const matchTime = (match) => new Date(`${match?.match_date || "1970-01-01"}T12:00:00Z`).getTime();
 
-const lineupFor = (match, teamName) => keyOf(match?.team1_name) === keyOf(teamName)
+const lineupFor = (match, teamName) => historyTeamKey(match, match.team1_name) === historyTeamKey(match, teamName)
   ? match?.lineups?.team1 || []
   : match?.lineups?.team2 || [];
 
@@ -41,11 +43,10 @@ function labelFor({ known, shared, eraMatches }) {
 }
 
 export function rosterHistoryForTeam(snapshot, teamName, { asOf } = {}) {
-  const teamKey = keyOf(teamName);
   const cutoff = asOf ? new Date(asOf).getTime() : Number.POSITIVE_INFINITY;
-  return (snapshot?.matches || [])
+  return canonicalHistory(snapshot).matches
     .filter((match) => ["tier_1", "tier_2"].includes(match?.tier))
-    .filter((match) => [match?.team1_name, match?.team2_name].some((name) => keyOf(name) === teamKey))
+    .filter((match) => [match?.team1_name, match?.team2_name].some((name) => historyTeamKey(match, name) === historyTeamKey(match, teamName)))
     .filter((match) => matchTime(match) <= cutoff)
     .map((match) => ({ ...match, team_lineup: rosterNames(lineupFor(match, teamName)) }))
     .filter((match) => match.team_lineup.length >= 3)
