@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-27T15:39:39Z",
+  "checked_at_utc": "2026-12-28T15:42:29Z",
   "teams": [
     {
       "id": 139565,
@@ -601,6 +601,11 @@
           "id": 35905,
           "name": "donk",
           "image_url": null
+        },
+        {
+          "id": 53407,
+          "name": "syph0",
+          "image_url": null
         }
       ]
     },
@@ -627,11 +632,6 @@
         {
           "id": 46302,
           "name": "robo",
-          "image_url": null
-        },
-        {
-          "id": 53407,
-          "name": "syph0",
           "image_url": null
         }
       ]
