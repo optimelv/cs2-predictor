@@ -1,7 +1,7 @@
 {
   "ok": true,
   "contract_version": "1.1",
-  "fetched_at_utc": "2026-12-28T02:10:53Z",
+  "fetched_at_utc": "2026-12-28T09:51:49Z",
   "poll_after_ms": 300000,
   "events": [
     {
@@ -8555,22 +8555,6 @@
         "type": "mixed",
         "label": "Published schedule"
       }
-    },
-    {
-      "id": "pandascore:series:11118",
-      "name": "PGL Masters Bucharest 2026",
-      "source": "pandascore",
-      "status": "finished",
-      "product_tier": "tier_1",
-      "publisher_tier": "a",
-      "start_date": "2026-10-24",
-      "end_date": "2026-10-31",
-      "participants": [],
-      "matches": [],
-      "format": {
-        "type": "mixed",
-        "label": "Published schedule"
-      }
     }
   ],
   "matches": [
@@ -12785,7 +12769,7 @@
     "source": "Valve Regional Standings",
     "source_url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/standings_global_2026_12_07.md",
     "as_of": "2026-12-07",
-    "checked_at_utc": "2026-12-28T02:12:23Z",
+    "checked_at_utc": "2026-12-28T09:53:39Z",
     "scope": "global",
     "status": "official_snapshot",
     "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
@@ -14436,7 +14420,7 @@
     "excluded_tournaments": 3,
     "access_error": null,
     "detail_coverage": "fixtures_only",
-    "last_attempt_utc": "2026-12-28T02:10:53Z"
+    "last_attempt_utc": "2026-12-28T09:51:48Z"
   },
   "product_filter": {
     "policy_version": "roman-imperium-floor-v1",
@@ -14444,14 +14428,13 @@
       "tier_1",
       "tier_2"
     ],
-    "events_kept": 4,
+    "events_kept": 3,
     "matches_kept": 100,
     "players_kept": 0,
     "event_tiers": {
       "pandascore:series:11176": "tier_1",
       "pandascore:series:11137": "tier_1",
-      "pandascore:series:11136": "tier_1",
-      "pandascore:series:11118": "tier_1"
+      "pandascore:series:11136": "tier_1"
     },
     "eligible_match_ids": [
       "pandascore:1817185",
