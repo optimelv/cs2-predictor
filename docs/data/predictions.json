@@ -46269,7 +46269,7 @@
       }
     ],
     "fixture_provider": "pandascore",
-    "last_verified_utc": "2026-12-28T20:48:03Z",
+    "last_verified_utc": "2026-12-29T03:38:58Z",
     "sources": [
       {
         "name": "HLTV events calendar",
@@ -46294,7 +46294,7 @@
     ],
     "vrs": {
       "as_of": "2026-12-07",
-      "checked_at_utc": "2026-12-28T20:51:25Z",
+      "checked_at_utc": "2026-12-29T03:43:52Z",
       "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
       "scope": "global",
       "source": "Valve Regional Standings",
@@ -46677,7 +46677,7 @@
       "team_count": 32
     }
   ],
-  "generated_at_utc": "2026-12-28T20:51:43Z",
+  "generated_at_utc": "2026-12-29T03:44:09Z",
   "major_projection": {
     "buckets": {
       "advance": [
@@ -48237,7 +48237,7 @@
       "version": "bounded-elo-vrs-v1"
     },
     "contract_version": "1.0",
-    "generated_at_utc": "2026-12-28T20:51:43Z",
+    "generated_at_utc": "2026-12-29T03:44:09Z",
     "history": [],
     "monitoring": {
       "baseline_slices": [
