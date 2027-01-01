@@ -86,6 +86,18 @@ class LivePromotionTests(unittest.TestCase):
         self.assertEqual(model["model_state"]["applied_result_ids"], ["pandascore:new"])
         self.assertEqual(refresh_model_state_from_feed(model, [old, new]), 0)
 
+    def test_published_forecast_identifies_features_and_calibration(self):
+        item = {"source": "pandascore", "match_id": "pandascore:34", "status": "upcoming",
+                "event_name": "CCT Europe Series 9", "product_tier": "tier_2",
+                "team1_name": "Alpha", "team2_name": "Beta", "starts_at": "2027-01-01T10:00:00Z"}
+        state = {"portable_model": {"version": "bounded-elo-vrs-v1", "kind": "heuristic",
+                                    "segment_calibration": {"version": "tier2-shrink-v1", "tier_2_shrink": 0.5}}}
+        row = prediction_from_snapshot_match(item, state)
+        self.assertEqual(row["feature_version"], "elo-vrs-form-context-v1")
+        self.assertEqual(row["model_version"], "bounded-elo-vrs-v1")
+        self.assertEqual((row["calibration_version"], row["calibration_shrink"]), ("tier2-shrink-v1", 0.5))
+        self.assertEqual(row["prob_team1"], 0.5)
+
     def test_cancelled_or_postponed_match_has_no_forecast(self):
         for status in ("cancelled", "canceled", "postponed"):
             self.assertIsNone(prediction_from_snapshot_match({"status": status, "team1_name": "A", "team2_name": "B"}, {}))

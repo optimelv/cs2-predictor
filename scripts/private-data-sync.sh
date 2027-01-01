@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mode="${1:?expected load, save-refresh, or save-liquipedia}"
+mode="${1:?expected load, save-refresh, save-forecasts, or save-liquipedia}"
 runtime="${RUNNER_TEMP:-/tmp}/strikesignal-private-sync"
 checkout="$runtime/data"
 ssh_command="ssh -i $runtime/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=$runtime/known_hosts -o StrictHostKeyChecking=yes"
@@ -28,7 +28,20 @@ if [ ! -d "$checkout/.git" ] || [ ! -s "$runtime/deploy_key" ]; then
 fi
 
 case "$mode" in
+  save-forecasts)
+    file=models/published-forecasts.jsonl
+    if [ ! -e "$file" ]; then exit 0; fi
+    # Guard the existing prefix, even if a future writer makes a mistake.
+    if [ -f "$checkout/$file" ]; then
+      head -c "$(wc -c < "$checkout/$file")" "$file" | cmp - "$checkout/$file"
+    fi
+    cp "$file" "$checkout/$file"
+    git -C "$checkout" add -- "$file"
+    ;;
   save-refresh)
+    # This job may update outcome links, never forecast observations.
+    file=models/published-forecasts.jsonl
+    if [ -e "$file" ] || [ -e "$checkout/$file" ]; then cmp "$file" "$checkout/$file"; fi
     cp -a models/. "$checkout/models/"
     cp docs/data/model-registry.json "$checkout/model-registry.internal.json"
     git -C "$checkout" add models model-registry.internal.json

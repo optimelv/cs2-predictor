@@ -24,6 +24,7 @@ export function historyRowsFromLive(live) {
   .filter(completeSeries)
   .map((match) => ({
     ...(match.source === "pandascore" ? { source: match.source, source_match_id: match.source_match_id,
+      scheduled_at: match.scheduled_at, team1_pandascore_id: match.team1_pandascore_id, team2_pandascore_id: match.team2_pandascore_id,
       starts_at: match.starts_at, event_id: match.event_id, ...(match.forfeit ? {forfeit: true} : {}), ...(match.game_results?.length ? {game_results: match.game_results} : {}) } : {}),
     match_id: match.match_id,
     match_date: String(match.starts_at || live.fetched_at_utc || "").slice(0, 10),

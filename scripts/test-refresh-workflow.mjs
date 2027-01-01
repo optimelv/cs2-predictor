@@ -19,6 +19,20 @@ const position = (needle) => {
   return index;
 };
 
+const forecasts = await readFile(".github/workflows/archive-forecasts.yml", "utf8");
+assert.match(forecasts, /on: deployment_status/);
+assert.match(forecasts, /deployment_status.state == 'success'/);
+assert.match(forecasts, /deployment.environment == 'Production'/);
+assert.match(forecasts, /deployment.sha == github.sha/);
+assert.match(forecasts, /ref: \$\{\{ github.event.repository.default_branch \}\}/);
+assert.match(forecasts, /\?ref=\$GITHUB_SHA/);
+assert.match(forecasts, /contents: read/);
+assert.doesNotMatch(forecasts, /git push|workflow_dispatch|save-refresh|contents: write/);
+assert.match(forecasts, /private-data-sync\.sh load[\s\S]*archive-forecasts\.mjs[\s\S]*private-data-sync\.sh save-forecasts/);
+for (const name of ["archive-forecasts", "update-predictions", "update-player-profiles", "collect-liquipedia-gap"]) {
+  const publisher = await readFile(".github/workflows/" + name + ".yml", "utf8");
+  assert.match(publisher, /group: strikesignal-data-publish\s+queue: max/);
+}
 assert.match(workflow, /cron: "17 \* \* \* \*"/);
 assert.doesNotMatch(workflow, /flaresolverr|docker run|ephemeral=true/i);
 assert.match(workflow, /preserving the last verified release/);
