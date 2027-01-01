@@ -46269,7 +46269,7 @@ window.__STRIKESIGNAL_DATA__ = {
       }
     ],
     "fixture_provider": "pandascore",
-    "last_verified_utc": "2027-01-01T11:13:24Z",
+    "last_verified_utc": "2027-01-01T18:54:17Z",
     "sources": [
       {
         "name": "HLTV events calendar",
@@ -46294,7 +46294,7 @@ window.__STRIKESIGNAL_DATA__ = {
     ],
     "vrs": {
       "as_of": "2026-12-07",
-      "checked_at_utc": "2027-01-01T11:15:11Z",
+      "checked_at_utc": "2027-01-01T18:54:43Z",
       "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
       "scope": "global",
       "source": "Valve Regional Standings",
@@ -46677,7 +46677,7 @@ window.__STRIKESIGNAL_DATA__ = {
       "team_count": 32
     }
   ],
-  "generated_at_utc": "2027-01-01T11:15:32Z",
+  "generated_at_utc": "2027-01-01T18:55:00Z",
   "major_projection": {
     "buckets": {
       "advance": [
@@ -48237,7 +48237,7 @@ window.__STRIKESIGNAL_DATA__ = {
       "version": "bounded-elo-vrs-v1"
     },
     "contract_version": "1.0",
-    "generated_at_utc": "2027-01-01T11:15:32Z",
+    "generated_at_utc": "2027-01-01T18:55:00Z",
     "history": [],
     "monitoring": {
       "baseline_slices": [
