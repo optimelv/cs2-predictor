@@ -46268,7 +46268,7 @@ window.__STRIKESIGNAL_COVERAGE__ = {
     }
   ],
   "fixture_provider": "pandascore",
-  "last_verified_utc": "2027-01-01T18:54:17Z",
+  "last_verified_utc": "2027-01-02T00:44:55Z",
   "sources": [
     {
       "name": "HLTV events calendar",
@@ -46293,7 +46293,7 @@ window.__STRIKESIGNAL_COVERAGE__ = {
   ],
   "vrs": {
     "as_of": "2026-12-07",
-    "checked_at_utc": "2027-01-01T18:54:43Z",
+    "checked_at_utc": "2027-01-02T00:45:53Z",
     "method_note": "Official ranks and points at the source date. Form indicators are separate model estimates.",
     "scope": "global",
     "source": "Valve Regional Standings",
